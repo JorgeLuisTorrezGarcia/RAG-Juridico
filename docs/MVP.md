@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.7 · 2026-11-28. Diseño lógico, modelo de datos, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.8 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -30,4 +30,4 @@ Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetr
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
 
-Pendientes: definición física del esquema (DDL, índices, restricciones), modelos definitivos, API, privacidad/retención, evaluación experta y publicación segura. No se ha implementado el sistema.
+Pendientes: validar dimensión de embeddings y ejecutar/pruebas de migraciones, modelos definitivos, detalles de API, privacidad/retención, evaluación experta y publicación segura. No se ha implementado el sistema.

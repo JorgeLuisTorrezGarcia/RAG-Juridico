@@ -1,5 +1,5 @@
 # Modelo de datos
-Versión 0.2.1 — modelo de datos lógico y búsqueda vectorial exacta inicial aprobados; DDL definitivo pendiente.
+Versión 0.3.0 — modelo lógico y físico aprobados; DDL de referencia aún no ejecutado.
 
 ```mermaid
 erDiagram
@@ -12,73 +12,79 @@ erDiagram
  RETRIEVAL_RESULTS ||--o| ARTICLE_FEEDBACK : receives
  DOCUMENTS {
  bigint id PK
- varchar name
- varchar type
+ text source_key UK
+ text name
+ text type
  text official_url
- timestamp created_at
- timestamp updated_at
+ timestamptz created_at
+ timestamptz updated_at
  }
  ARTICLES {
  bigint id PK
  bigint document_id FK
- varchar number
- varchar title
- timestamp created_at
+ text number
+ timestamptz created_at
  }
  ARTICLE_VERSIONS {
  bigint id PK
  bigint article_id FK
  integer version
+ text title
  text content
- varchar content_hash
- vector embedding
- varchar embedding_model
+ text source_url
+ text content_hash
+ vector embedding "1024 provisional"
+ text embedding_model
  boolean is_active
- timestamp created_at
+ tsvector search_vector
+ timestamptz created_at
  }
  QUERIES {
  uuid id PK
  text question
  text answer
- varchar generation_model
- varchar prompt_version
- varchar status
+ text generation_model
+ text prompt_version
+ text status
+ integer embedding_ms
  integer generation_ms
  integer total_ms
- timestamp created_at
+ timestamptz created_at
  }
  RETRIEVAL_RUNS {
  bigint id PK
  uuid query_id FK
- varchar strategy
- varchar embedding_model
+ text strategy
+ text embedding_model
  integer top_k
  integer duration_ms
  jsonb configuration
- timestamp created_at
+ timestamptz created_at
  }
  RETRIEVAL_RESULTS {
  bigint id PK
  bigint retrieval_run_id FK
  bigint article_version_id FK
  integer rank
- float semantic_score
- float lexical_score
- float final_score
+ double semantic_score
+ double lexical_score
+ double final_score
  boolean used_as_context
- timestamp displayed_at
+ timestamptz displayed_at
  }
  ANSWER_FEEDBACK {
  bigint id PK
  uuid query_id FK
  boolean is_useful
- timestamp created_at
+ timestamptz created_at
+ timestamptz updated_at
  }
  ARTICLE_FEEDBACK {
  bigint id PK
  bigint retrieval_result_id FK
  boolean is_relevant
- timestamp created_at
+ timestamptz created_at
+ timestamptz updated_at
  }
 ```
 ## Reglas
@@ -94,6 +100,12 @@ erDiagram
 - Búsqueda exacta de vecinos más cercanos con pgvector, sin índice vectorial aproximado HNSW ni IVFFlat inicialmente. Buscar sobre versiones activas y vectores compatibles con el modelo de consulta.
 - Utilizar la búsqueda exacta como referencia experimental. Medir latencia de recuperación, tamaño del corpus y consumo de recursos antes de considerar HNSW; comparar también recall@k de vecinos frente a la referencia exacta. La exactitud del ranking vectorial no garantiza relevancia jurídica.
 - HNSW queda fuera de la configuración inicial, no descartado permanentemente. Véase [ADR-010](../decisions/ADR-010-exact-vector-search.md).
-- El índice textual GIN, dimensión vectorial, campos nuevos y demás restricciones SQL del borrador físico se mantienen como propuestas pendientes de aprobación explícita.
+- El índice textual GIN y las restricciones del diseño físico fueron aprobados posteriormente mediante ADR-011. VECTOR(1024) permanece provisional.
 
-Pendientes de diseño físico: nulabilidad, unicidad, índices, dimensiones vectoriales, política de borrado/retención, autorización de feedback anónimo, evaluación experta y estrategia de cambio de modelo de embeddings. No es DDL definitivo.
+## Diseño físico aprobado (2026-11-28)
+
+Ver [DDL de referencia](08-database-schema.sql) y [ADR-011](../decisions/ADR-011-physical-data-model.md). Se mantienen ocho tablas. Todas las fechas del DDL usan TIMESTAMPTZ; BIGINT IDENTITY en identificadores internos y UUID para consultas. Se incorpora source_key único; title y source_url por versión; SHA-256; search_vector generado en español; embedding_ms; updated_at en valoraciones. Índice único parcial para máximo una versión activa; GIN parcial para búsqueda textual activa; índices adicionales en queries.created_at y retrieval_results.article_version_id. Sin HNSW inicial. Unicidad por consulta/estrategia, ranking y versión recuperada por ejecución, y valoración por consulta o resultado. RESTRICT protege conocimiento histórico; CASCADE elimina dependencias de consultas cuando proceda.
+
+Reglas de aplicación: activar versiones en una transacción; normalizar identidad de artículos; calcular hash de contenido y metadatos versionados relevantes; filtrar por modelo de embeddings y versión activa; asegurar top_k y top 5 de contexto híbrido; validar token y pertenencia del resultado, registrar primera exposición con actualización condicional; mantener updated_at desde aplicación. El SQL no impone todas las reglas entre tablas: deben verificarse mediante servicios y pruebas. Evitar mantener transacciones abiertas durante inferencia. Registrar solo ejecuciones completadas cuando haya fallo parcial, sin inventar puntuaciones o tiempos.
+
+Pendientes de implementación: comprobar el DDL con PostgreSQL/pgvector, traducir a Alembic/SQLAlchemy, confirmar dimensión de embeddings, política de retención, estrategia de cambio de modelo, sincronización de corpus durante consultas, evaluación experta. El borrado en cascada es una regla técnica, no un plazo de retención. No se ha ejecutado SQL.

@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.8 — 2026-11-28
+- Aprobado el diseño físico de las ocho tablas, tipos, restricciones, índices iniciales y reglas RESTRICT/CASCADE. Se incorpora DDL de referencia y ADR-011.
+- VECTOR(1024) permanece provisional; no se ha ejecutado SQL ni creado migraciones. Pendientes las pruebas y detalles de implementación.
+
 ## 0.2.7 — 2026-11-28
 - Aprobada búsqueda vectorial exacta inicial con pgvector; HNSW queda como optimización futura condicionada a mediciones. ADR-010 añadido.
 - DDL de las ocho tablas, otros índices y dimensión del vector continúan en revisión; no se ejecutaron migraciones.

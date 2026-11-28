@@ -7,4 +7,4 @@ Decisión: usar búsqueda exacta de vecinos más cercanos mediante pgvector, sin
 
 Alternativas: HNSW o IVFFlat desde el inicio.
 
-Consecuencias: ranking exacto según la métrica vectorial elegida, no garantía de pertinencia jurídica; potencial aumento de latencia a medida que crece el corpus. HNSW es una optimización posible, no un requisito del MVP. La dimensión del vector, índice textual y DDL detallado no se aprueban mediante este ADR.
+Consecuencias: ranking exacto según la métrica vectorial elegida, no garantía de pertinencia jurídica; potencial aumento de latencia a medida que crece el corpus. HNSW es una optimización posible, no un requisito del MVP. La dimensión del vector, índice textual y DDL detallado no se aprueban mediante este ADR; el diseño físico se aprobó posteriormente mediante [ADR-011](ADR-011-physical-data-model.md), con dimensión aún provisional.

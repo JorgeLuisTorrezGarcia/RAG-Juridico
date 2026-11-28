@@ -13,3 +13,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [008](ADR-008-python-project-structure.md) | Organización por funcionalidad y estándares Python | Aceptado |
 | [009](ADR-009-public-api.md) | Cuatro endpoints de negocio y token temporal | Aceptado |
 | [010](ADR-010-exact-vector-search.md) | Búsqueda vectorial exacta inicial | Aceptado |
+| [011](ADR-011-physical-data-model.md) | Diseño físico de las ocho tablas | Aceptado |
