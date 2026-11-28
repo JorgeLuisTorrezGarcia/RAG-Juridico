@@ -23,4 +23,4 @@ La ficha oficial indica 1024 dimensiones, longitud máxima de entrada de 8192 to
 5. Evaluar relevancia con consultas jurídicas en español y juicios independientes. Soporte multilingüe no garantiza calidad en normativa boliviana.
 6. Definir migración/reindexación al cambiar modelo, digest o serialización de entrada. No mezclar espacios vectoriales; preservar referencias históricas.
 
-No se selecciona el LLM generativo mediante esta decisión. Sin implementación, ejecución ni benchmark.
+El LLM generativo fue seleccionado posteriormente mediante [ADR-021](../decisions/ADR-021-qwen3-generation.md). Sin implementación, ejecución ni benchmark.

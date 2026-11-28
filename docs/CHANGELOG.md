@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.19 — 2026-11-28
+- Aprobado Qwen3 4B cuantizado mediante Ollama como único modelo generativo del MVP; Gemini queda como candidato para evaluación experimental futura con consultas sintéticas o no identificables, sin integración ni fallback externo inicial. Añadidos ADR-021 y diseño de generación.
+- Pendientes verificar instalación, cuantización, digest, contexto, calidad, latencias y recursos locales; parámetros de generación y prompt aún no definidos. Sin implementación ni pruebas.
+
 ## 0.2.18 — 2026-11-28
 - Aprobado BGE-M3 mediante Ollama para embeddings densos, dimensión nominal 1024, con recuperación exacta por coseno y RRF existente. El titular informa que ya tiene instalado el modelo. ADR-020 y diseño de embeddings añadidos.
 - Capacidad publicada de 8192 tokens; confirmar salida, contexto efectivo, digest, calidad y latencias locales. No se ha ejecutado el modelo ni implementado código. Qwen3 4B sigue como candidato generativo.
