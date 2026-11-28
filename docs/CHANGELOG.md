@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.12 — 2026-11-28
+- Registrada ruta de investigación personal solicitada por el titular: recuperación semántica, textual, RRF, alternativas de fusión y evaluación, con bibliografía, tareas y plantilla de conclusiones.
+- RRF y parámetros de fusión continúan pendientes; sin implementación ni resultados experimentales.
+
 ## 0.2.11 — 2026-11-28
 - Aprobada configuración centralizada con Pydantic Settings, prefijo RAG_, validación al inicio, protección de secretos y trazabilidad experimental. Añadidos especificación de configuración y ADR-014.
 - Valores de modelos, dimensión, concurrencia y timeouts sujetos a pruebas; no se ha implementado config.py ni creado archivos de entorno reales.

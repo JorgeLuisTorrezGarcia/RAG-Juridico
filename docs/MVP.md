@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.11 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.12 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -25,6 +25,10 @@ Configuración centralizada mediante Pydantic Settings en core/config.py, prefij
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.
 
+## Investigación personal pendiente
+
+El titular del proyecto realizará la [ruta de investigación sobre recuperación híbrida](research/01-hybrid-retrieval.md): fundamentos, comparación de fusión de rankings, ejercicio con el Código Penal y diseño de evaluación. RRF es candidato, no decisión aprobada; no se fijan sus parámetros ni se presume superioridad híbrida. Las conclusiones personales y pruebas se documentarán antes de acordar el algoritmo.
+
 ## Documentación
 - [Contexto](architecture/01-context.md)
 - [Módulos](architecture/02-modules.md)
@@ -35,6 +39,7 @@ Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetr
 - [Diseño de API](architecture/07-api-design.md)
 - [Entorno de desarrollo](architecture/09-development-environment.md)
 - [Configuración centralizada](architecture/10-configuration.md)
+- [Investigación personal: recuperación híbrida](research/01-hybrid-retrieval.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
 
