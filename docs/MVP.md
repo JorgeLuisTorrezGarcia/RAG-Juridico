@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.17 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.18 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -14,7 +14,7 @@ Buscador web público de normativa boliviana con respuestas fundamentadas en fue
 - Aviso de privacidad y filtrado básico de datos personales mediante expresiones regulares antes de persistir pregunta y respuesta; no guardar originales en logs. No es anonimización garantizada. Revisión, autorización y política de retención pendientes antes de explotación de datos. Límites básicos de solicitudes.
 
 ## Stack
-Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin colas, microservicios, React ni frameworks RAG inicialmente. Docker opcional. Modelos candidatos: BGE-M3 y Qwen3 4B Q4 (pendientes de pruebas).
+Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin colas, microservicios, React ni frameworks RAG inicialmente. Docker opcional. Modelo de embeddings inicial aprobado: BGE-M3 mediante Ollama, vectores densos de 1024 dimensiones; ver [diseño de embeddings](architecture/13-embedding-model.md). Qwen3 4B Q4 sigue como candidato generativo. Ambos requieren pruebas locales.
 
 Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno virtual. Python 3.15.2 es el objetivo inicial sujeto a comprobar compatibilidad conjunta e instalación en el equipo de desarrollo. Usar pyproject.toml, .python-version, uv.lock y .venv.
 
@@ -41,6 +41,7 @@ El titular del proyecto realizará la [ruta de investigación sobre recuperació
 - [Configuración centralizada](architecture/10-configuration.md)
 - [Recuperación híbrida](architecture/11-hybrid-retrieval.md)
 - [Ingestión y validación del corpus](architecture/12-ingestion.md)
+- [Modelo de embeddings](architecture/13-embedding-model.md)
 - [Investigación personal: recuperación híbrida](research/01-hybrid-retrieval.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)

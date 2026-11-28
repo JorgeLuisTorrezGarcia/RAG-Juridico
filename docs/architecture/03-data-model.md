@@ -33,7 +33,7 @@ erDiagram
  text content
  text source_url
  text content_hash
- vector embedding "1024 provisional"
+ vector embedding "1024 nominal"
  text embedding_model
  boolean is_active
  tsvector search_vector
@@ -100,7 +100,7 @@ erDiagram
 - Búsqueda exacta de vecinos más cercanos con pgvector, sin índice vectorial aproximado HNSW ni IVFFlat inicialmente. Buscar sobre versiones activas y vectores compatibles con el modelo de consulta.
 - Utilizar la búsqueda exacta como referencia experimental. Medir latencia de recuperación, tamaño del corpus y consumo de recursos antes de considerar HNSW; comparar también recall@k de vecinos frente a la referencia exacta. La exactitud del ranking vectorial no garantiza relevancia jurídica.
 - HNSW queda fuera de la configuración inicial, no descartado permanentemente. Véase [ADR-010](../decisions/ADR-010-exact-vector-search.md).
-- El índice textual GIN y las restricciones del diseño físico fueron aprobados posteriormente mediante ADR-011. VECTOR(1024) permanece provisional.
+- El índice textual GIN y las restricciones del diseño físico fueron aprobados posteriormente mediante ADR-011. VECTOR(1024) corresponde al BGE-M3 seleccionado (ADR-020); pendiente confirmar la salida efectiva en Ollama local antes de ejecutar migraciones.
 
 ## Diseño físico aprobado (2026-11-28)
 

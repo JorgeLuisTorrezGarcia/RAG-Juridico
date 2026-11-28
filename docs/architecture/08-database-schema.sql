@@ -1,5 +1,5 @@
 -- Especificación de diseño aprobada; no es una migración ejecutada.
--- VECTOR(1024) es provisional hasta validar el modelo de embeddings.
+-- VECTOR(1024) corresponde al modelo BGE-M3 seleccionado; verificar salida local antes de migrar.
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE documents (

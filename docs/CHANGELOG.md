@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.18 — 2026-11-28
+- Aprobado BGE-M3 mediante Ollama para embeddings densos, dimensión nominal 1024, con recuperación exacta por coseno y RRF existente. El titular informa que ya tiene instalado el modelo. ADR-020 y diseño de embeddings añadidos.
+- Capacidad publicada de 8192 tokens; confirmar salida, contexto efectivo, digest, calidad y latencias locales. No se ha ejecutado el modelo ni implementado código. Qwen3 4B sigue como candidato generativo.
+
 ## 0.2.17 — 2026-11-28
 - Aprobado chunking por artículo completo, un embedding por versión, sin división automática ni truncamiento silencioso. Añadido ADR-019; se mantienen ocho tablas.
 - Pendientes capacidad efectiva del modelo, análisis de longitudes, estrategia de excepciones y presupuesto del prompt; sin implementación ni pruebas.
