@@ -11,3 +11,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [006](ADR-006-query-traceability.md) | Estados y versiones de prompt | Aceptado |
 | [007](ADR-007-retrieval-limits.md) | Top 10 por estrategia, top 5 de contexto | Aceptado |
 | [008](ADR-008-python-project-structure.md) | Organización por funcionalidad y estándares Python | Aceptado |
+| [009](ADR-009-public-api.md) | Cuatro endpoints de negocio y token temporal | Aceptado |

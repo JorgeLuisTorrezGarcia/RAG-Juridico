@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.3 — 2026-11-28
+- Aprobados cuatro endpoints públicos de negocio bajo /api/v1, respuesta inicial con todos los resultados híbridos y token temporal por consulta para autorizar feedback y visualizaciones.
+- Añadidos diseño de API y ADR-009. Contratos JSON, códigos HTTP y detalles de autorización pendientes; sin implementación.
+
 ## 0.2.2 — 2026-11-28
 - Aprobado que únicamente Consultation y Feedback expongan endpoints públicos de negocio; Knowledge y Retrieval internos e Ingestion por CLI. Contratos HTTP concretos pendientes.
 

@@ -37,6 +37,6 @@ flowchart TD
 | Consultation | API pública de negocio |
 | Feedback | API pública de negocio |
 
-La interfaz web es pública; rutas de infraestructura y documentación OpenAPI se decidirán por separado. No habrá endpoints públicos de administración, recuperación directa o historial. Los contratos HTTP concretos siguen pendientes.
+La interfaz web es pública; rutas de infraestructura y documentación OpenAPI se decidirán por separado. No habrá endpoints públicos de administración, recuperación directa o historial. Las cuatro operaciones públicas están aprobadas en [07-api-design.md](07-api-design.md); los esquemas JSON y detalles de autorización siguen pendientes.
 
 Servicios compartidos sencillos: EmbeddingService, LLMService, PrivacyFilter. Un repositorio, paquetes Python, proceso web y CLI separados; sin microservicios ni abstracciones genéricas prematuras. La estructura de código por funcionalidad y capas internas está aprobada en [06-project-structure.md](06-project-structure.md). Los módulos colaboran preferentemente mediante servicios; los routers delegan la lógica y los repositorios no dependen de FastAPI. Los detalles transaccionales se definirán al implementar.
