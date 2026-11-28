@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.16 — 2026-11-28
+- Aprobada política de artículos nuevos, modificados, sin cambios y ausentes. Ausencia no causa desactivación; baja manual y explícita, conservando versiones históricas. Añadido ADR-018.
+- Comandos administrativos, reconciliación, reactivación y registro operativo pendientes de concreción; no se ha modificado el corpus ni ejecutado bajas.
+
 ## 0.2.15 — 2026-11-28
 - Aprobado metadata.json por normativa; estructura mínima alineada con documents (source_key, name, type, official_url), validación Pydantic y tratamiento de errores. ADR-017 añadido.
 - No se han creado archivos de corpus reales ni implementado el lector. Bajas y reconciliación pendientes.

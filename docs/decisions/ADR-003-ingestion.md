@@ -7,4 +7,4 @@ Decisión: CLI manual independiente; extraer metadatos del resumen/carpeta, dete
 
 Alternativa descartada: carga web, procesamiento PDF y colas permanentes.
 
-Consecuencias: menor complejidad; controlar contención y definir manejo de eliminaciones, cambios de modelos y vigencia.
+Consecuencias: menor complejidad; controlar contención; la política de bajas manuales se aprobó posteriormente en [ADR-018](ADR-018-article-lifecycle.md). Cambios de modelos y comprobación de vigencia pendientes.

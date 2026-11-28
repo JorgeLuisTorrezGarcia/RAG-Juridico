@@ -1,5 +1,5 @@
 # Ingestión y validación del corpus jurídico
-Versión 0.1.1 — 2026-11-28. Modos de ejecución, reglas básicas del parser y formato JSON de metadatos aprobados. Sin implementación.
+Versión 0.1.2 — 2026-11-28. Modos de ejecución, reglas básicas del parser, formato JSON de metadatos y política de actualización y bajas aprobados. Sin implementación.
 
 ## Entrada
 Una carpeta por normativa, un archivo metadata.json con metadatos generales (identificador estable, nombre, tipo y URL oficial) y un archivo Markdown UTF-8 por artículo. El corpus no se ha inspeccionado en su totalidad. No exigir reescritura del formato existente.
@@ -51,9 +51,27 @@ No se requieren metadatos individuales adicionales ni se modifica el Markdown or
 - Para nuevos o modificados, generar embedding y persistir versión mediante Knowledge. Activar nueva versión y desactivar la anterior en una transacción; no sustituir la versión activa si falla generación o persistencia.
 - Omitir sin cambios cuando sean compatibles el modelo y los parámetros de embeddings. Conservar versiones históricas.
 - Un embedding por artículo inicialmente, sujeto al límite real del modelo; detectar artículos demasiado largos y reportarlos sin truncamiento silencioso. Estrategia para casos largos y cambios de modelo pendiente.
-- No eliminar ni desactivar automáticamente artículos por ausencia de archivo hasta acordar política de bajas. Un archivo inválido o una carga parcial no equivale a derogación ni a desaparición autorizada.
+- No eliminar ni desactivar automáticamente artículos por ausencia de archivo. Un archivo inválido o una carga parcial no equivale a derogación ni a desaparición autorizada.
+
+## Política de actualización y bajas (aprobada)
+
+| Situación | Acción |
+|---|---|
+| Artículo nuevo | Crear identidad, generar embedding y persistir primera versión activa. |
+| Artículo modificado | Generar embedding y nueva versión; desactivar la anterior y activar la nueva de forma atómica. |
+| Artículo sin cambios | Omitir procesamiento si la versión activa, modelo y parámetros coinciden. |
+| Archivo ausente | Mantener estado en BD; emitir advertencia cuando la comparación con una carpeta completa y válida permita detectar la ausencia. |
+| Baja solicitada expresamente | Desactivar la versión activa mediante operación administrativa manual, sin borrar la identidad, versiones ni resultados históricos. |
+
+La ausencia de un archivo, una carga parcial o un error de lectura no constituye una derogación. Antes de una baja jurídica, comprobar la fuente oficial y el alcance del cambio. Los resultados de consultas previas conservan la referencia a su versión exacta. Retrieval solo recupera versiones activas para nuevas consultas. La desactivación es una operación de gestión del corpus, no una declaración de vigencia legal.
+
+Propuesta operativa para implementar: comando CLI administrativo explícito con source_key y número del artículo, revisión del objetivo y motivo de baja, confirmación antes de cambiar el estado y registro de la operación. No exponer endpoint público ni añadir tablas en esta decisión. Una repetición de la baja sobre un artículo ya inactivo no debe alterar el historial. La ingestión ordinaria no debe reactivar automáticamente artículos dados de baja; una reactivación requerirá autorización explícita. Acordar el mecanismo concreto y distinguir bajas de fallos de ingestión antes de implementar.
+
+El modo validación sigue siendo estructural y no depende de consultar la BD. Las advertencias por archivos ausentes respecto de la BD corresponden a la reconciliación de una ingestión de alcance completo o a una comprobación administrativa de solo lectura que se diseñará por separado.
+
+Véase [ADR-018](../decisions/ADR-018-article-lifecycle.md).
 
 ## Salida
 Informe de ejecución con archivos válidos, advertencias, errores y (solo ingestión) artículos nuevos, modificados, omitidos y fallidos. El formato de informe, nombres concretos de comandos y reglas de reconciliación se definirán después. La validación estructural no certifica vigencia ni fidelidad jurídica.
 
-Pendientes: manejo de archivos ausentes y derogaciones, límites de artículos largos, pruebas con corpus completo y estrategia de cambios de modelo. No hay código, carga ni resultados de validación todavía.
+Pendientes: detalles operativos de la reconciliación y baja/reactivación explícitas, límites de artículos largos, pruebas con corpus completo y estrategia de cambios de modelo. No hay código, carga ni resultados de validación todavía.

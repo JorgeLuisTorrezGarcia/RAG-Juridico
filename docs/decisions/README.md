@@ -20,3 +20,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [015](ADR-015-rrf-hybrid-retrieval.md) | Recuperación híbrida mediante RRF | Aceptado; parámetros por evaluar |
 | [016](ADR-016-ingestion-modes.md) | Parser y modos de ingestión | Aceptado |
 | [017](ADR-017-document-metadata-json.md) | Metadatos de normativa en JSON | Aceptado |
+| [018](ADR-018-article-lifecycle.md) | Actualización y bajas manuales de artículos | Aceptado |
