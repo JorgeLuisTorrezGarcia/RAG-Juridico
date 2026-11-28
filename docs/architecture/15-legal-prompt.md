@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.6 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection y estructura del contexto RAG aprobados; diseño completo pendiente.
+Versión documental 0.1.7 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -44,9 +44,27 @@ El siguiente ejemplo JSON es una propuesta de serialización, no un contrato def
 
 No incluir embeddings, puntuaciones semánticas, léxicas o RRF, latencias, configuraciones experimentales, claves internas ni enlaces oficiales en los datos suministrados al LLM. El backend conserva dichos datos cuando corresponda y resuelve las citas con el mapa de fuentes y referencias oficiales ya aprobado. La pregunta del usuario y las fuentes son datos separados de las instrucciones de sistema. No modificar el texto jurídico ni truncarlo para ajustar el tamaño de contexto sin una política explícita.
 
-La estructura lógica está aprobada; formato definitivo de serialización, delimitación segura y presupuesto de tokens siguen pendientes. El máximo de cinco es un límite, no una garantía de que cinco artículos completos siempre quepan. No se modifican tablas ni contratos públicos por esta decisión.
+La estructura lógica está aprobada; formato definitivo de serialización y delimitación segura siguen pendientes; la política de presupuesto y selección se define a continuación. El máximo de cinco es un límite, no una garantía de que cinco artículos completos siempre quepan. No se modifican tablas ni contratos públicos por esta decisión.
 
 Véase [ADR-028](../decisions/ADR-028-rag-context-structure.md).
+
+## Administración dinámica de la ventana de contexto (aprobada)
+
+El límite de cinco fuentes es un máximo, no una cantidad obligatoria. Consultation deberá construir un contexto que respete la ventana efectiva de Qwen3 en Ollama.
+
+1. Determinar la capacidad efectiva configurada y verificada del modelo. Contabilizar tokens de instrucciones de sistema, pregunta, estructura de mensajes, serialización, identificadores y demás sobrecarga de la plantilla.
+2. Reservar presupuesto para generación, incluyendo razonamiento si está habilitado, y margen para el reintento de corrección. No asumir que la capacidad máxima publicada coincide con la configuración local.
+3. Recorrer los resultados híbridos ya recuperados y registrados (hasta 10 en la configuración inicial), en orden ascendente de ranking. Incorporar cada artículo completo si cabe en el presupuesto restante. Si no cabe, omitirlo del contexto e intentar el siguiente. Detenerse al alcanzar cinco fuentes o agotar los candidatos. No truncar ni dividir automáticamente artículos.
+4. Asignar identificadores F1…Fn en el orden efectivo de inclusión y marcar used_as_context únicamente para los artículos efectivamente suministrados. Mantener el ranking original y los demás resultados disponibles para evaluación, aunque no se hayan enviado al LLM.
+5. Validar el presupuesto del mensaje final serializado antes de inferencia. El reintento de citas debe conservar las mismas fuentes; si no puede ejecutarse dentro del presupuesto o límite temporal, aplicar la salida controlada sin recortar el contexto silenciosamente.
+
+Si no se recuperaron artículos tras una búsqueda exitosa, aplicar el mensaje predeterminado de ADR-026. Si hubo resultados pero ninguno cabe completo, distinguir esa limitación de capacidad de la ausencia de fuentes; no ejecutar Qwen3 con evidencia vacía ni afirmar que no existen artículos relevantes. Mensaje y contrato HTTP concretos pendientes.
+
+Se propone contabilizar con un tokenizador compatible con el artefacto y plantilla reales, o utilizar una estimación conservadora validada cuando no haya recuento exacto disponible; no confundir caracteres con tokens. Capacidad efectiva, reserva numérica de salida, margen, parámetros de Ollama y registro de exclusiones son detalles pendientes de pruebas. No se han medido tokens ni probado el corpus.
+
+Esta política no cambia el número de resultados recuperados ni el orden de presentación original. Los cinco primeros resultados pueden seguir visibles inicialmente aunque alguno no se haya enviado al modelo; distinguir fuentes citadas, usadas como contexto y meramente recuperadas. La UI deberá hacer accesibles también las citas a resultados posteriores. No se agregan tablas ni endpoints.
+
+Véase [ADR-029](../decisions/ADR-029-dynamic-context-budget.md).
 
 ## Citación de fuentes administrada por el backend (aprobada)
 
@@ -113,7 +131,7 @@ Véase [ADR-027](../decisions/ADR-027-prompt-injection-defense.md). Sin implemen
 ## Controles y decisiones siguientes
 - Concretar formato de representación pública, detección de citas ausentes, validación semántica y detalles de persistencia; política de un reintento ante citas inválidas ya aprobada.
 - Concretar estados, métricas y contrato HTTP para contexto vacío y fallos técnicos; manejo de evidencia parcial y posibles diferencias entre fuentes ya aprobado.
-- Definir presupuesto de tokens, selección efectiva de artículos que caben, formato concreto de serialización/delimitación y controles restantes de salida; estructura del contexto y protección en tres niveles ya aprobadas.
+- Determinar valores efectivos del presupuesto, tokenización y reserva de generación mediante pruebas; concretar serialización/delimitación y controles restantes de salida. La política de selección dinámica ya está aprobada.
 - Evaluar citas inexistentes, afirmaciones no sustentadas, abstención, consultas ajenas al corpus, lenguaje claro y fidelidad al texto con revisión jurídica. Un prompt por sí solo no garantiza ausencia de alucinaciones.
 
 Sin implementación, pruebas ni cambios al esquema físico. Véase [ADR-022](../decisions/ADR-022-strict-grounding.md).

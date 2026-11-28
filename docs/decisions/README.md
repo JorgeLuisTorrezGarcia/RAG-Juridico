@@ -31,3 +31,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [026](ADR-026-insufficient-context.md) | Contexto vacío, insuficiente y diferencias entre fuentes | Aceptado |
 | [027](ADR-027-prompt-injection-defense.md) | Defensa frente a prompt injection | Aceptado |
 | [028](ADR-028-rag-context-structure.md) | Estructura del contexto RAG | Aceptado |
+| [029](ADR-029-dynamic-context-budget.md) | Selección dinámica por presupuesto de tokens | Aceptado |

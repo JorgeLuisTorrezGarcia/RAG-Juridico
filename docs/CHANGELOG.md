@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.27 — 2026-11-28
+- Aprobada administración dinámica del contexto: contabilizar entrada, reservar generación, recorrer ranking híbrido e incluir hasta cinco artículos completos que quepan, omitiendo los demasiado extensos sin truncarlos. Registrar fuentes efectivamente enviadas. Añadido ADR-029.
+- Valores numéricos, recuento efectivo, tratamiento de límites y pruebas locales pendientes; sin implementación ni cambios al esquema físico.
+
 ## 0.2.26 — 2026-11-28
 - Aprobada estructura lógica del contexto RAG: identificador temporal de fuente, normativa, número de artículo, título opcional y contenido íntegro. Embeddings, puntuaciones y métricas experimentales permanecen fuera del prompt. Añadido ADR-028.
 - Serialización, delimitación, presupuesto de tokens y selección efectiva pendientes; sin implementación, pruebas ni cambios en esquema o API.
