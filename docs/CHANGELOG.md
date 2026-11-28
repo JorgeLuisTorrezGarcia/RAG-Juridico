@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.46 — 2026-11-28
+- ADR-051: protocolo comparativo offline, muestra piloto y objetivo de prueba, relevancia experta, nDCG@10 principal, métricas secundarias y evaluación de respuesta separada.
+- ADR-052: feedback observacional, señales de exposición/utilidad, límites y condiciones para reranker futuro; se conserva ADR-050. Sin implementación, datos, experimentos ni cambios de esquema o endpoints.
+
 ## 0.2.45 — 2026-11-28
 - ADR-048: cuotas por red/globales, protección inicial contra abusos y condiciones de publicación segura.
 - ADR-049: JWT HS256 de feedback, una hora de vigencia, validación y rotación de clave.

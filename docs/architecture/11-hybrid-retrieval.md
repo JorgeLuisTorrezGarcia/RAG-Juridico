@@ -1,5 +1,5 @@
 # Recuperación híbrida mediante RRF
-Versión 0.1.0 — 2026-11-28. Algoritmo inicial aprobado; parámetros y rendimiento pendientes de pruebas. Sin implementación.
+Versión 0.1.1 — 2026-11-28. Algoritmo inicial aprobado; parámetros y rendimiento pendientes de pruebas. Sin implementación.
 
 ## Decisión
 Reciprocal Rank Fusion (RRF) sin ponderaciones: combinar ranking semántico exacto (pgvector, similitud coseno) y ranking léxico (PostgreSQL FTS en español, ts_rank_cd como propuesta inicial). No sumar directamente puntuaciones incompatibles. RRF(d) = sum(1/(k + rank_i(d))) para las listas donde aparece d; posiciones empiezan en 1 y contribución ausente es 0. k=60 inicial configurable, distinto de top_k.
@@ -26,3 +26,5 @@ Comparar con semántica sola usando mismas consultas y versiones, relevancia jur
 - [Cormack et al., SIGIR 2009](https://doi.org/10.1145/1571941.1572114).
 - [pgvector: Hybrid Search](https://github.com/pgvector/pgvector#hybrid-search).
 - [PostgreSQL: Controlling Text Search](https://www.postgresql.org/docs/current/textsearch-controls.html).
+
+Protocolo formal definido en [ADR-051](../decisions/ADR-051-retrieval-evaluation-protocol.md) y [evaluación](../research/02-evaluation-protocol.md): comparación offline pareada, nDCG@10 primaria y baseline FTS fuera del flujo público. [ADR-052](../decisions/ADR-052-feedback-research-reranker.md) separa feedback híbrido y juicios expertos. Sin cambios de algoritmo ni mediciones.

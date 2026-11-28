@@ -111,3 +111,5 @@ Reglas de aplicación: activar versiones en una transacción; normalizar identid
 Pendientes de implementación: comprobar el DDL con PostgreSQL/pgvector, traducir a Alembic/SQLAlchemy, confirmar dimensión de embeddings, implementación/pruebas de retención definida en ADR-050, estrategia de cambio de modelo, sincronización de corpus durante consultas, evaluación experta. El borrado en cascada es una regla técnica, no un plazo de retención. No se ha ejecutado SQL.
 
 ADR-050: conservar consultas filtradas y datos dependientes 90 días desde created_at y purgar diariamente en transacciones cortas mediante CLI; CASCADE elimina resultados/feedback, no corpus. Copias cifradas 30 días, logs mínimos 14. No almacenar originales ni IP; sin cambios a las ocho tablas. Validar purga y restauración antes de publicación.
+
+ADR-051/052: las ocho tablas mantienen trazabilidad operacional; benchmark sintético y juicios expertos se prepararán offline, sin nuevas tablas ni exportación de datos individuales de usuarios. Registrar configuración efectiva y tiempos de cada etapa; métricas de feedback con denominadores separados y agregados no identificables sujetos a ADR-050.

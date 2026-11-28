@@ -67,3 +67,6 @@ Pendientes.
 
 ## Criterio de cierre
 RRF sin ponderaciones y constante inicial 60 fueron aprobados posteriormente en [ADR-015](../decisions/ADR-015-rrf-hybrid-retrieval.md). La investigación personal sigue pendiente, no bloquea el MVP y podrá fundamentar ajustes o sustitución del algoritmo. Revisar las conclusiones del titular cuando estén disponibles. No se modifican código, esquema físico, configuración efectiva ni modelos de IA mediante esta ruta. No se han realizado experimentos.
+
+## Protocolo experimental formal
+El [protocolo de evaluación](02-evaluation-protocol.md) se define por delegación del titular en ADR-051 y ADR-052. No sustituye mis ejercicios, bitácora ni conclusiones personales, que continúan pendientes. No se realizaron experimentos.
