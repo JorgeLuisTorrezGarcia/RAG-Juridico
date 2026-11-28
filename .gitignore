@@ -1,0 +1,30 @@
+# Entorno y secretos locales
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python y herramientas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+# IDE y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Datos locales, registros y resultados sensibles
+data/
+logs/
+backups/
+exports/
+*.log

@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.48 — 2026-11-28
+- Añadida instrucción única AGENTS.md para configuración del entorno e implementación supervisada, con aprobación por bloque, pruebas y límites de alcance. Añadidos .gitignore y .env.example sin secretos.
+- Sin instalación local, resolución de dependencias, lockfile, código de negocio ni pruebas ejecutadas. Sin nueva decisión arquitectónica.
+
 ## 0.2.47 — 2026-11-28
 - ADR-053: cinco niveles de pruebas, casos y responsables, piloto jurídico de 3–5 personas, registro de defectos y criterios de aceptación por etapas.
 - Sin implementación, ejecución ni resultados; reclutamiento, entorno y objetivos de rendimiento medidos pendientes. No se añaden tablas ni endpoints.

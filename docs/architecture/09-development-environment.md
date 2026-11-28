@@ -58,3 +58,5 @@ Los dos últimos comandos requieren que existan los archivos del proyecto y las 
 - [uv: Project layout](https://docs.astral.sh/uv/concepts/projects/layout/)
 
 Pendientes: versiones de dependencias, backend de empaquetado, configuración Ruff/Pytest, instalación PostgreSQL/pgvector y Ollama, implementación de la configuración aprobada y validación del equipo. Este documento no acredita compatibilidad conjunta.
+
+La instrucción operativa para el agente está en [AGENTS.md](../../AGENTS.md). .gitignore y .env.example están versionados como preparación, sin configurar la computadora del titular. La disponibilidad de Python objetivo, la instalación, el lockfile y las pruebas siguen pendientes.

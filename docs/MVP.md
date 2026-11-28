@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.47 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.48 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -67,3 +67,6 @@ Véanse [ADR-048](decisions/ADR-048-security-rate-limiting.md), [ADR-049](decisi
 
 ## Estrategia de pruebas y aceptación
 [ADR-053](decisions/ADR-053-mvp-testing-acceptance.md) y [plan de pruebas](architecture/16-testing-acceptance.md): cinco niveles, pruebas manuales del titular, piloto jurídico de 3–5 personas y criterios de publicación; separar benchmark formal ADR-051/052. Ejecución, disponibilidad de participantes y objetivos de rendimiento medidos pendientes. No se ha implementado ni probado el sistema.
+
+## Implementación supervisada
+La instrucción única para el agente de programación está en [AGENTS.md](../AGENTS.md). Primero diagnosticar, configurar y verificar el entorno local con aprobación del titular; después implementar por bloques aprobados. Se versionaron .gitignore y .env.example sin secretos; no se ha instalado el entorno, generado lockfile ni implementado código.

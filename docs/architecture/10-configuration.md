@@ -91,3 +91,5 @@ Pendientes: implementación, pruebas, parámetros definitivos de recuperación, 
 Validar capacidad de cola no negativa, máximo de consultas en curso al menos igual a generaciones simultáneas, límites de tamaño y tiempos positivos. Ver ADR-046 y ADR-047.
 
 ADR-048 a ADR-050: valores positivos, límites y TTL coherentes; clave JWT base64 URL-safe con al menos 32 bytes aleatorios decodificados, sin default. Límite inicial de 10000 claves de red en memoria (rechazar nuevas claves de forma segura al alcanzar capacidad); valores operativos por medir. Retención y purga diaria gestionadas por CLI/planificador local; copias y logs también por infraestructura. Sin secretos reales ni archivo de entorno creado.
+
+La plantilla [.env.example](../../.env.example) ya está versionada sin secretos. No representa valores locales efectivos ni un .env real. Ver [AGENTS.md](../../AGENTS.md) para configuración supervisada.
