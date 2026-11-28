@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.35 — 2026-11-28
+- Aprobado guardado automático al valorar la relevancia de un artículo, sin botón de envío adicional y con posibilidad de modificar la valoración. Añadido ADR-037.
+- Propuestos estados de guardado, confirmación de éxito y recuperación ante errores; interfaz de utilidad de respuesta y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.
+
 ## 0.2.34 — 2026-11-28
 - Aprobado criterio inicial de exposición: 50 % de la tarjeta visible durante un segundo continuo mediante IntersectionObserver. Se solicita sustituir el botón genérico de expansión por una invitación a revisar y valorar más artículos; texto concreto propuesto, sujeto a revisión. Añadido ADR-036.
 - Se mantiene feedback voluntario y neutral; agrupación de impresiones, exposición del detalle, redacción final, implementación y pruebas pendientes. Sin cambios al esquema o endpoints.

@@ -41,7 +41,7 @@ Booleano obligatorio: true (útil) o false (no útil). Crear o actualizar la val
 {"is_relevant": true}
 ```
 
-Booleano obligatorio: true (relevante) o false (irrelevante). Crear o actualizar la valoración única en article_feedback. result_id debe corresponder a un resultado híbrido de la consulta autorizada y conserva el vínculo con la versión exacta del artículo. No evaluado es ausencia de registro, no false. No habrá comentarios, estrellas ni escalas numéricas en el MVP.
+Booleano obligatorio: true (relevante) o false (irrelevante). Crear o actualizar la valoración única en article_feedback. result_id debe corresponder a un resultado híbrido de la consulta autorizada y conserva el vínculo con la versión exacta del artículo. No evaluado es ausencia de registro, no false. La interfaz enviará el PUT automáticamente al seleccionar o cambiar la valoración, sin botón adicional; solo confirmará guardado tras éxito del servidor (ADR-037). No habrá comentarios, estrellas ni escalas numéricas en el MVP.
 
 ### POST /api/v1/consultations/{id}/impressions
 

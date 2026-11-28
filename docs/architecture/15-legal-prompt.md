@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.13 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.14 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -185,6 +185,16 @@ El titular solicita sustituir el botón genérico «Ver más artículos» por un
 La invitación debe ser clara y visible, sin bloquear el acceso a la respuesta ni exigir abrir o valorar todos los resultados. No preseleccionar valoraciones, premiar opiniones positivas ni interpretar ausencia de respuesta como irrelevancia. Mostrar la invitación a valorar también cuando no haya resultados adicionales, pero omitir el botón de expansión si no existen más. Mantener el ranking y el criterio de impresión. El feedback es voluntario para reducir sesgos de respuesta forzada; documentar la posible autoselección de quienes participan y diferenciar recuperación, exposición y valoración en el análisis. Los detalles de redacción, diseño y accesibilidad quedan sujetos a revisión.
 
 Véase [ADR-036](../decisions/ADR-036-impressions-and-feedback-invitation.md). Sin implementación ni pruebas.
+
+## Guardado automático de la valoración de artículos (aprobado)
+
+Al pulsar «Relevante» o «No relevante», enviar de inmediato la valoración al endpoint PUT existente, con el result_id exacto y el token de la consulta. No requerir un botón adicional de envío. Permitir modificar la valoración durante la vigencia del token; conservar una sola valoración por resultado, con fecha de creación y actualización conforme al modelo existente. No preseleccionar opciones ni enviar una valoración por el solo hecho de abrir o visualizar un artículo. Repetir la misma selección no crea registros adicionales. La ausencia de valoración sigue siendo un estado distinto de «No relevante».
+
+Pautas de interfaz propuestas: mostrar estado de guardado pendiente y confirmar visualmente la selección solo tras éxito del servidor; ante fallo, conservar la última valoración confirmada (o ninguna si no existía), informar del error y permitir reintentar. Evitar solicitudes concurrentes para el mismo resultado mediante bloqueo temporal de sus controles durante el guardado; no bloquear otros artículos. No presentar una modificación como guardada si el token expiró. Mantener la consulta y la posición de lectura. No registrar secretos ni generar nuevas consultas para guardar feedback. Los detalles de mensajes, manejo de errores y accesibilidad requieren implementación y pruebas.
+
+La regla se aprueba para la relevancia de artículos; se podrá reutilizar el patrón para la utilidad de la respuesta tras definir su interfaz. No se agrega historial de cambios, tablas, endpoints ni eliminación de valoración en esta decisión.
+
+Véase [ADR-037](../decisions/ADR-037-autosave-article-feedback.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.
