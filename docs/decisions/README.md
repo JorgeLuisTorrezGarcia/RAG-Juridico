@@ -35,3 +35,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [030](ADR-030-generation-parameters.md) | Parámetros iniciales de generación Qwen3 | Aceptado |
 | [031](ADR-031-context-json.md) | Serialización interna JSON del contexto RAG | Aceptado |
 | [032](ADR-032-markdown-output.md) | Salida Markdown y presentación segura | Aceptado |
+| [033](ADR-033-interactive-citations.md) | Presentación de citas jurídicas interactivas | Aceptado |

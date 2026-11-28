@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.31 — 2026-11-28
+- Aprobadas citas numéricas clicables dentro de la respuesta, vinculadas con el artículo completo y enlace oficial mediante referencias verificadas por el backend. Añadido ADR-033.
+- Diseño visual concreto, contrato JSON del mapa de citas, renderizado, medición de exposición y pruebas pendientes; sin implementación ni cambios al esquema.
+
 ## 0.2.30 — 2026-11-28
 - Aprobada salida de Qwen3 en Markdown estructurado y flexible, transportada mediante API JSON y convertida de forma segura a HTML en la vista. Añadido ADR-032 y actualizado el borrador del prompt.
 - Bibliotecas de renderizado/sanitización, representación de citas, contrato público y pruebas pendientes; sin implementación ni cambios al esquema.
