@@ -1,0 +1,93 @@
+# Modelo de datos
+Versión 0.1.1 — esquema preliminar; prompt_version y status aprobados.
+
+```mermaid
+erDiagram
+ DOCUMENTS ||--o{ ARTICLES : contains
+ ARTICLES ||--|{ ARTICLE_VERSIONS : has
+ QUERIES ||--o{ RETRIEVAL_RUNS : executes
+ RETRIEVAL_RUNS ||--o{ RETRIEVAL_RESULTS : returns
+ ARTICLE_VERSIONS ||--o{ RETRIEVAL_RESULTS : references
+ QUERIES ||--o| ANSWER_FEEDBACK : receives
+ RETRIEVAL_RESULTS ||--o| ARTICLE_FEEDBACK : receives
+ DOCUMENTS {
+ bigint id PK
+ varchar name
+ varchar type
+ text official_url
+ timestamp created_at
+ timestamp updated_at
+ }
+ ARTICLES {
+ bigint id PK
+ bigint document_id FK
+ varchar number
+ varchar title
+ timestamp created_at
+ }
+ ARTICLE_VERSIONS {
+ bigint id PK
+ bigint article_id FK
+ integer version
+ text content
+ varchar content_hash
+ vector embedding
+ varchar embedding_model
+ boolean is_active
+ timestamp created_at
+ }
+ QUERIES {
+ uuid id PK
+ text question
+ text answer
+ varchar generation_model
+ varchar prompt_version
+ varchar status
+ integer generation_ms
+ integer total_ms
+ timestamp created_at
+ }
+ RETRIEVAL_RUNS {
+ bigint id PK
+ uuid query_id FK
+ varchar strategy
+ varchar embedding_model
+ integer top_k
+ integer duration_ms
+ jsonb configuration
+ timestamp created_at
+ }
+ RETRIEVAL_RESULTS {
+ bigint id PK
+ bigint retrieval_run_id FK
+ bigint article_version_id FK
+ integer rank
+ float semantic_score
+ float lexical_score
+ float final_score
+ boolean used_as_context
+ timestamp displayed_at
+ }
+ ANSWER_FEEDBACK {
+ bigint id PK
+ uuid query_id FK
+ boolean is_useful
+ timestamp created_at
+ }
+ ARTICLE_FEEDBACK {
+ bigint id PK
+ bigint retrieval_result_id FK
+ boolean is_relevant
+ timestamp created_at
+ }
+```
+## Reglas
+- Una consulta completada normalmente tiene dos ejecuciones; hasta 20 resultados por estrategia. Pueden repetirse artículos entre estrategias.
+- Una versión activa como máximo por artículo; activo no significa jurídicamente vigente. Conservar versiones referenciadas.
+- prompt_version identifica una plantilla inmutable versionada en Git; no requiere tabla propia.
+- status solo COMPLETED o FAILED (decisión aprobada). Persistir al finalizar o capturar error, sin PROCESSING. Fallos abruptos pueden no quedar registrados; answer y tiempos parciales admiten ausencia cuando corresponda (propuesta).
+- configuration registra parámetros experimentales; RRF y sus valores concretos pendientes de validar. Distinguir tiempo compartido de embedding/búsqueda semántica al comparar latencias.
+- Ausencia de fila de feedback significa no evaluado; no equivale a irrelevante. Registrar qué resultados se usaron como contexto y cuáles se mostraron.
+- Pregunta y respuesta persistidas filtradas; no historial público.
+
+Pendientes: revisión tabla por tabla, nulabilidad, unicidad, índices, dimensiones vectoriales, política de borrado/retención, autorización de feedback anónimo, evaluación experta y estrategia de cambio de modelo de embeddings. No es DDL definitivo.

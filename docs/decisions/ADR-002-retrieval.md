@@ -1,0 +1,10 @@
+# ADR-002 — Doble recuperación
+Estado: aceptado · 2026-11-28.
+
+Contexto: comparar relevancia sobre las mismas preguntas.
+
+Decisión: ejecutar semántica e híbrida, reutilizar embedding y resultados semánticos; hasta 20 por estrategia y top 5 híbrido para una única respuesta. Hasta 20 híbridos evaluables, 5 visibles inicialmente. RRF propuesto, parámetros pendientes.
+
+Alternativas descartadas: selector público de estrategia y dos respuestas generadas.
+
+Consecuencias: resultados comparables por consulta; artículos exclusivos de la semántica necesitan evaluación interna, y feedback visible presenta sesgo de exposición.

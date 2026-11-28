@@ -1,0 +1,11 @@
+# Registro de decisiones arquitectónicas (ADR)
+Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas se sustituyen mediante otro ADR cuando cambien; no se borra el historial.
+
+| ADR | Decisión | Estado |
+|---|---|---|
+| [001](ADR-001-monolith.md) | Monolito modular | Aceptado |
+| [002](ADR-002-retrieval.md) | Doble recuperación y respuesta única | Aceptado |
+| [003](ADR-003-ingestion.md) | Ingestión manual versionada | Aceptado |
+| [004](ADR-004-privacy-feedback.md) | Acceso anónimo, privacidad y feedback | Aceptado |
+| [005](ADR-005-local-inference.md) | Inferencia local | Aceptado |
+| [006](ADR-006-query-traceability.md) | Estados y versiones de prompt | Aceptado |
