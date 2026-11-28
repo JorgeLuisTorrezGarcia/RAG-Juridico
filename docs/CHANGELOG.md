@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.11 — 2026-11-28
+- Aprobada configuración centralizada con Pydantic Settings, prefijo RAG_, validación al inicio, protección de secretos y trazabilidad experimental. Añadidos especificación de configuración y ADR-014.
+- Valores de modelos, dimensión, concurrencia y timeouts sujetos a pruebas; no se ha implementado config.py ni creado archivos de entorno reales.
+
 ## 0.2.10 — 2026-11-28
 - Aprobada programación síncrona para endpoints de negocio, servicios, repositorios, ingestión y cliente de Ollama; ADR-013 añadido. Transacciones cortas, liberación de conexiones durante inferencia y concurrencia controlada. Parámetros concretos y pruebas de carga pendientes; sin implementación.
 

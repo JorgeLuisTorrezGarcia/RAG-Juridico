@@ -1,0 +1,57 @@
+# Configuración centralizada
+Versión 0.1.0 — 2026-11-28. Diseño aprobado; implementación pendiente.
+
+## Organización
+Pydantic Settings en src/rag_juridico/core/config.py. Una instancia validada por proceso, accesible mediante inyección de dependencias o composición; los módulos no leen el entorno directamente. Prefijo RAG_. En desarrollo, .env local excluido de Git; en producción, variables suministradas por el entorno, con prioridad sobre .env. Versionar .env.example sin credenciales. Evitar secretos en logs, errores y representaciones de configuración; SecretStr reduce exposición accidental, no cifra ni sustituye gestión de secretos.
+
+## Plantilla de referencia (.env.example)
+Esta plantilla documental no crea ni configura un entorno real.
+
+```dotenv
+# APPLICATION
+RAG_APP_NAME="RAG Juridico"
+RAG_ENVIRONMENT=development
+RAG_DEBUG=false
+RAG_LOG_LEVEL=INFO
+
+# DATABASE
+RAG_DATABASE_URL=
+
+# OLLAMA
+RAG_OLLAMA_BASE_URL=http://localhost:11434
+RAG_EMBEDDING_MODEL=bge-m3
+RAG_GENERATION_MODEL=qwen3:4b
+RAG_EMBEDDING_DIMENSIONS=1024
+
+# RETRIEVAL
+RAG_RETRIEVAL_TOP_K=10
+RAG_CONTEXT_TOP_K=5
+
+# CONSULTATION
+RAG_PROMPT_VERSION=legal_answer_v1
+RAG_MAX_CONCURRENT_CONSULTATIONS=1
+RAG_EMBEDDING_TIMEOUT_SECONDS=60
+RAG_GENERATION_TIMEOUT_SECONDS=300
+
+# FEEDBACK
+RAG_FEEDBACK_TOKEN_TTL_SECONDS=3600
+RAG_FEEDBACK_TOKEN_SECRET=
+
+# INGESTION
+RAG_CORPUS_PATH=./data/corpus
+```
+
+Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. Modelos, dimensión 1024, concurrencia de una consulta y timeouts de 60/300 segundos son valores de partida provisionales, no resultados medidos. Los parámetros de fusión híbrida se definirán más adelante. La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
+
+## Validación
+- URL de base de datos obligatoria para la aplicación, válida y con credenciales protegidas; clave de firma obligatoria, aleatoria y de alta entropía para el proceso web. No valores secretos predeterminados. Definir requisitos por proceso para que ingestión no necesite la clave de feedback.
+- top_k > 0 y 1 <= context_top_k <= top_k; TTL, dimensión, timeouts y concurrencia positivos. Los límites máximos operativos se determinarán con pruebas.
+- Desactivar debug en producción. Validar configuración al inicio, sin imprimir valores sensibles. Verificar conectividad y compatibilidad real de modelo, dimensión y esquema mediante comprobaciones de infraestructura; no confundir validación de tipos con disponibilidad de servicios.
+- Excluir .env real, tokens, cadenas de conexión con credenciales y consultas sin filtrar de Git y logs. No registrar el contenido completo de Settings.
+
+## Trazabilidad
+Persistir parámetros no secretos efectivamente utilizados: modelo de embeddings, top_k y configuración de recuperación en retrieval_runs; modelo generativo y versión de prompt en queries; artículos usados como contexto en retrieval_results. Conservar identificadores/versiones de modelos y configuración efectiva necesaria para reproducir el experimento. No modificar registros históricos al cambiar valores de entorno.
+
+Referencias: [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), [Secret types](https://docs.pydantic.dev/latest/api/types/#pydantic.types.SecretStr).
+
+Pendientes: implementación, pruebas, parámetros definitivos de recuperación, firma y rotación de claves, gestión de secretos en producción y límites de concurrencia medidos.

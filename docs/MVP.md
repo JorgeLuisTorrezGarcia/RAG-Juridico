@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.10 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.11 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -20,6 +20,8 @@ Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno 
 
 Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios y repositorios síncronos, SQLAlchemy Session y cliente síncrono de Ollama. Limitar inferencias simultáneas, configurar tiempos de espera y liberar conexiones de base de datos antes de inferencia. Revisar concurrencia con mediciones.
 
+Configuración centralizada mediante Pydantic Settings en core/config.py, prefijo RAG_, validación al inicio, secretos externos a Git y parámetros experimentales registrados por consulta. Ver [configuración](architecture/10-configuration.md).
+
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.
 
@@ -32,6 +34,7 @@ Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetr
 - [Estructura del proyecto y estándares Python](architecture/06-project-structure.md)
 - [Diseño de API](architecture/07-api-design.md)
 - [Entorno de desarrollo](architecture/09-development-environment.md)
+- [Configuración centralizada](architecture/10-configuration.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
 
