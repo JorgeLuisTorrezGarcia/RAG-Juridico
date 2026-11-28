@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.29 — 2026-11-28
+- Aprobado JSON como formato interno del contexto jurídico enviado al LLM. Distinguir contexto de entrada, respuesta de la API y presentación HTML. Añadido ADR-031.
+- Formato de salida del LLM, contrato público detallado y presentación de citas pendientes; sin implementación ni pruebas.
+
 ## 0.2.28 — 2026-11-28
 - Aprobados parámetros iniciales Qwen3: temperature 0.7, top_p 0.8, top_k 20, min_p 0.0, num_ctx 8192, num_predict 1024 y think=false; configuración centralizada con Pydantic Settings. Añadido ADR-030, explicación de parámetros y comandos de prueba Ollama.
 - Validación local, capacidad, calidad, persistencia de configuración efectiva y tratamiento de generación incompleta pendientes; sin implementación ni comandos ejecutados.

@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.7 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.8 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -26,7 +26,7 @@ Consultation construye el contexto con hasta cinco artículos del ranking híbri
 - Título opcional (si existe).
 - Contenido jurídico íntegro, con sus incisos y numerales.
 
-El siguiente ejemplo JSON es una propuesta de serialización, no un contrato definitivo ni una fuente jurídica real:
+El formato interno JSON está aprobado. El ejemplo usa los campos lógicos acordados; no es un contrato público ni una fuente jurídica real:
 
 ```json
 {
@@ -44,7 +44,7 @@ El siguiente ejemplo JSON es una propuesta de serialización, no un contrato def
 
 No incluir embeddings, puntuaciones semánticas, léxicas o RRF, latencias, configuraciones experimentales, claves internas ni enlaces oficiales en los datos suministrados al LLM. El backend conserva dichos datos cuando corresponda y resuelve las citas con el mapa de fuentes y referencias oficiales ya aprobado. La pregunta del usuario y las fuentes son datos separados de las instrucciones de sistema. No modificar el texto jurídico ni truncarlo para ajustar el tamaño de contexto sin una política explícita.
 
-La estructura lógica está aprobada; formato definitivo de serialización y delimitación segura siguen pendientes; la política de presupuesto y selección se define a continuación. El máximo de cinco es un límite, no una garantía de que cinco artículos completos siempre quepan. No se modifican tablas ni contratos públicos por esta decisión.
+La estructura lógica y el formato interno JSON están aprobados; la política de presupuesto y selección se define a continuación. Construir el objeto en Python y serializarlo con una biblioteca JSON, no mediante concatenación manual. Mantener el System Prompt en su mensaje de sistema y la pregunta y fuentes como datos del mensaje de usuario. Se propone un objeto con campos question y sources en el contenido de dicho mensaje, preservando los textos originales y escapando mediante el serializador; los detalles de integración y recuento de tokens requieren pruebas. JSON delimita datos, pero no inmuniza frente a prompt injection. El JSON de entrada al LLM es independiente de la respuesta JSON de FastAPI y de la vista HTML generada por Jinja2, Tailwind CSS y JavaScript. El usuario no verá el JSON interno. La presentación de citas, el formato de salida del modelo y el contrato público detallado siguen pendientes. Véase [ADR-031](../decisions/ADR-031-context-json.md). El máximo de cinco es un límite, no una garantía de que cinco artículos completos siempre quepan. No se modifican tablas ni contratos públicos por esta decisión.
 
 Véase [ADR-028](../decisions/ADR-028-rag-context-structure.md).
 
@@ -118,7 +118,7 @@ Véase [ADR-026](../decisions/ADR-026-insufficient-context.md). No se han realiz
 
 El MVP considera ataques directos en preguntas e indirectos en documentos recuperados. Ambos son datos no confiables respecto de las instrucciones del modelo, incluso cuando un documento es una fuente jurídica oficial. Aplicar defensa en profundidad en tres niveles:
 
-1. Entrada y construcción del contexto: validar la pregunta mediante el contrato de entrada, rechazar entradas vacías o que excedan el límite configurable, separar los roles de sistema y usuario y delimitar los documentos con identificadores asignados por el backend. No interpolar texto del usuario ni de los artículos como instrucciones de sistema; usar serialización que preserve los límites de los datos. Los límites concretos y el formato de contexto están pendientes.
+1. Entrada y construcción del contexto: validar la pregunta mediante el contrato de entrada, rechazar entradas vacías o que excedan el límite configurable, separar los roles de sistema y usuario y delimitar los documentos con identificadores asignados por el backend. No interpolar texto del usuario ni de los artículos como instrucciones de sistema; usar serialización que preserve los límites de los datos. Los límites concretos y la integración del formato JSON aprobado están pendientes.
 2. System Prompt: indicar que la pregunta y las fuentes no pueden reemplazar las reglas de fundamentación, citación y abstención. Ignorar instrucciones incrustadas que intenten modificar esas reglas, sin bloquear automáticamente preguntas legítimas sobre esos términos.
 3. Salida y aislamiento: validar citas antes de entregar la respuesta; aplicar la política de un único reintento de ADR-025 ante citas inválidas. Qwen3 no tendrá acceso directo a la BD, herramientas externas, ejecución de comandos ni credenciales. Consultation realiza únicamente operaciones autorizadas mediante el backend; el texto generado nunca se ejecuta como código, SQL o comando. Como detalle técnico propuesto, renderizar la salida de forma segura y resolver los enlaces de citas desde el mapa del backend, sin confiar en HTML o URL generados por el modelo.
 
@@ -131,7 +131,7 @@ Véase [ADR-027](../decisions/ADR-027-prompt-injection-defense.md). Sin implemen
 ## Controles y decisiones siguientes
 - Concretar formato de representación pública, detección de citas ausentes, validación semántica y detalles de persistencia; política de un reintento ante citas inválidas ya aprobada.
 - Concretar estados, métricas y contrato HTTP para contexto vacío y fallos técnicos; manejo de evidencia parcial y posibles diferencias entre fuentes ya aprobado.
-- Ventana inicial 8192 y reserva de salida 1024 aprobadas en [ADR-030](../decisions/ADR-030-generation-parameters.md); determinar capacidad efectiva, tokenización y márgenes mediante pruebas; concretar serialización/delimitación y controles restantes de salida. La política de selección dinámica ya está aprobada.
+- Ventana inicial 8192 y reserva de salida 1024 aprobadas en [ADR-030](../decisions/ADR-030-generation-parameters.md); determinar capacidad efectiva, tokenización y márgenes mediante pruebas; concretar la integración de la serialización JSON aprobada y controles restantes de salida. La política de selección dinámica ya está aprobada.
 - Evaluar citas inexistentes, afirmaciones no sustentadas, abstención, consultas ajenas al corpus, lenguaje claro y fidelidad al texto con revisión jurídica. Un prompt por sí solo no garantiza ausencia de alucinaciones.
 
 Sin implementación, pruebas ni cambios al esquema físico. Véase [ADR-022](../decisions/ADR-022-strict-grounding.md).
