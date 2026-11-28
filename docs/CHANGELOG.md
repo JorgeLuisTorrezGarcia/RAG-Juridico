@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.43 — 2026-11-28
+- Aprobada cola de espera limitada y configurable para Qwen3, con una generación simultánea inicial y comunicación real de espera por SSE. Añadido ADR-045; se distingue de un intermediario externo de mensajería.
+- Capacidad, tiempo máximo, disciplina, retirada de solicitudes abandonadas, saturación, contrato SSE de espera y mecanismo de coordinación pendientes. Sin implementación, pruebas ni cambios de esquema o endpoints.
+
 ## 0.2.42 — 2026-11-28
 - Aprobada política de desconexión SSE: cancelar consultas abandonadas cuando sea posible, conservar resultados completos ya persistidos y registrar únicamente datos mínimos de interrupción; no guardar respuestas parciales ni reanudar SSE. Añadido ADR-044.
 - Pendientes mecanismo de cancelación, verificación con Ollama, campos mínimos y pruebas. Sin implementación, nuevos endpoints ni cambios de esquema.

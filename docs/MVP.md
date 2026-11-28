@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.42 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.43 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -14,11 +14,11 @@ Buscador web público de normativa boliviana con respuestas fundamentadas en fue
 - Aviso de privacidad y filtrado básico de datos personales mediante expresiones regulares antes de persistir pregunta y respuesta; no guardar originales en logs. No es anonimización garantizada. Revisión, autorización y política de retención pendientes antes de explotación de datos. Límites básicos de solicitudes.
 
 ## Stack
-Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin colas, microservicios, React ni frameworks RAG inicialmente. Docker opcional. Modelo de embeddings inicial aprobado: BGE-M3 mediante Ollama, vectores densos de 1024 dimensiones; ver [diseño de embeddings](architecture/13-embedding-model.md). Qwen3 4B cuantizado mediante Ollama es el único modelo generativo inicial aprobado; Gemini queda como candidato de evaluación futura fuera del MVP. Ambos modelos locales requieren pruebas. Ver [diseño de generación](architecture/14-generation-model.md).
+Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin intermediarios externos de mensajería, microservicios, React ni frameworks RAG inicialmente; cola limitada para generación aprobada en ADR-045. Docker opcional. Modelo de embeddings inicial aprobado: BGE-M3 mediante Ollama, vectores densos de 1024 dimensiones; ver [diseño de embeddings](architecture/13-embedding-model.md). Qwen3 4B cuantizado mediante Ollama es el único modelo generativo inicial aprobado; Gemini queda como candidato de evaluación futura fuera del MVP. Ambos modelos locales requieren pruebas. Ver [diseño de generación](architecture/14-generation-model.md).
 
 Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno virtual. Python 3.15.2 es el objetivo inicial sujeto a comprobar compatibilidad conjunta e instalación en el equipo de desarrollo. Usar pyproject.toml, .python-version, uv.lock y .venv.
 
-Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios y repositorios síncronos, SQLAlchemy Session y cliente síncrono de Ollama. Limitar inferencias simultáneas, configurar tiempos de espera y liberar conexiones de base de datos antes de inferencia. Revisar concurrencia con mediciones.
+Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios y repositorios síncronos, SQLAlchemy Session y cliente síncrono de Ollama. Cola de espera limitada y configurable para Qwen3; una generación simultánea como valor inicial aprobado, ajustable mediante Pydantic Settings según pruebas. No bloquear innecesariamente otras operaciones ni retener conexiones de BD durante espera o inferencia. Capacidad, tiempos de espera, evento SSE de espera, retirada de solicitudes abandonadas y mecanismo de coordinación pendientes. Véase [ADR-045](decisions/ADR-045-generation-concurrency-queue.md).
 
 Configuración centralizada mediante Pydantic Settings en core/config.py, prefijo RAG_, validación al inicio, secretos externos a Git y parámetros experimentales registrados por consulta. Ver [configuración](architecture/10-configuration.md).
 

@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.21 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.22 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -222,7 +222,7 @@ Mostrar un indicador de carga indeterminado y un mensaje correspondiente a la et
 
 Los mensajes deben reflejar transiciones reales: si no existe contexto suficiente para generar, omitir la etapa de generación según ADR-026. Si se requiere el reintento aprobado en ADR-025, informar de la corrección y volver a verificar. No mostrar texto generado sin validación. Al terminar con éxito, abstención o error, retirar el indicador y permitir una nueva consulta. Como pautas de implementación, preservar la pregunta, utilizar mensajes accesibles y evitar que eventos de una consulta anterior afecten a la vista actual.
 
-SSE es el transporte aprobado en ADR-041. Los tipos de eventos se aprobaron en ADR-042; el contrato detallado de datos, mecanismo técnico de cancelación por desconexión (política aprobada en ADR-044), límites de tiempo, concurrencia y compatibilidad con el modelo síncrono ADR-013 quedan pendientes. No se aprueban nuevos endpoints, cambios de formato HTTP ni programación asíncrona por esta decisión. Véase [ADR-040](../decisions/ADR-040-consultation-progress.md). Sin implementación ni pruebas.
+SSE es el transporte aprobado en ADR-041. Los tipos de eventos se aprobaron en ADR-042; el contrato detallado de datos, mecanismo técnico de cancelación por desconexión (política aprobada en ADR-044), límites de tiempo, detalles de concurrencia (política aprobada en ADR-045) y compatibilidad con el modelo síncrono ADR-013 quedan pendientes. No se aprueban nuevos endpoints, cambios de formato HTTP ni programación asíncrona por esta decisión. Véase [ADR-040](../decisions/ADR-040-consultation-progress.md). Sin implementación ni pruebas.
 
 ## Comunicación de progreso con Server-Sent Events (SSE) (aprobada)
 
@@ -230,7 +230,7 @@ SSE es un mecanismo de comunicación unidireccional sobre HTTP: el servidor mant
 
 Aplicación al MVP: emitir eventos de progreso al comenzar etapas reales de búsqueda, generación y verificación; comunicar el reintento de citas cuando ocurra. Al finalizar, entregar el resultado validado (o un mensaje controlado de abstención/error). No transmitir tokens provisionales, razonamiento interno ni respuesta antes de validar referencias y privacidad. El resultado final mantiene su contenido Markdown y estructura lógica JSON acordados.
 
-Integración aprobada en ADR-042: conservar POST /api/v1/consultations para enviar la pregunta y usar fetch con lectura progresiva de su respuesta SSE. EventSource nativo abre una conexión GET y no permite enviar directamente el cuerpo POST de una consulta; no confundir el formato SSE con esa API del navegador. Considerar negociación de contenido si se conserva una respuesta JSON convencional. Mantener servicios y repositorios síncronos; evaluar un generador de respuesta HTTP y liberación de recursos, sin introducir colas, WebSockets ni nuevos endpoints por ahora. Definir detalles de eventos terminales y mecanismo de cancelación conforme a ADR-044, latidos si son necesarios, buffering de proxies, tiempos límite y prevención de reenvíos duplicados. No iniciar automáticamente otra consulta ante desconexión. Verificar persistencia antes del evento de resultado final.
+Integración aprobada en ADR-042: conservar POST /api/v1/consultations para enviar la pregunta y usar fetch con lectura progresiva de su respuesta SSE. EventSource nativo abre una conexión GET y no permite enviar directamente el cuerpo POST de una consulta; no confundir el formato SSE con esa API del navegador. Considerar negociación de contenido si se conserva una respuesta JSON convencional. Mantener servicios y repositorios síncronos; evaluar un generador de respuesta HTTP y liberación de recursos, sin introducir intermediarios externos de mensajería, WebSockets ni nuevos endpoints; cola limitada de generación aprobada en ADR-045. Definir detalles de eventos terminales y mecanismo de cancelación conforme a ADR-044, latidos si son necesarios, buffering de proxies, tiempos límite y prevención de reenvíos duplicados. No iniciar automáticamente otra consulta ante desconexión. Verificar persistencia antes del evento de resultado final.
 
 Véase [ADR-041](../decisions/ADR-041-sse-consultation-progress.md). No se ha implementado ni probado el transporte.
 
@@ -286,3 +286,7 @@ Si el navegador se desconecta durante la búsqueda, detener el procesamiento cua
 - Evaluar citas inexistentes, afirmaciones no sustentadas, abstención, consultas ajenas al corpus, lenguaje claro y fidelidad al texto con revisión jurídica. Un prompt por sí solo no garantiza ausencia de alucinaciones.
 
 Sin implementación, pruebas ni cambios al esquema físico. Véase [ADR-022](../decisions/ADR-022-strict-grounding.md).
+
+
+### Espera y concurrencia de generación (ADR-045)
+Qwen3 tendrá una cola de espera limitada y configurable, con una generación simultánea inicialmente. El navegador recibirá información real de espera por SSE, sin estimaciones inventadas; nombre y payload del evento pendientes. Otras operaciones, como feedback, no deben quedar bloqueadas por la inferencia. Capacidad, tiempo máximo, disciplina y mecanismo de cola, coordinación de procesos, tratamiento de saturación y retirada de solicitudes desconectadas quedan pendientes. No se incorpora un intermediario externo ni se cambia el modelo síncrono por esta decisión. Véase [ADR-045](../decisions/ADR-045-generation-concurrency-queue.md). Sin implementación ni pruebas.

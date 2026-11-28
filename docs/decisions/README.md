@@ -47,3 +47,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [042](ADR-042-sse-event-types.md) | Tipos de eventos SSE e integración con fetch | Aceptado |
 | [043](ADR-043-sse-json-payloads.md) | Organización JSON de datos de eventos SSE | Aceptado |
 | [044](ADR-044-sse-disconnection-cancellation.md) | Cancelación de consultas abandonadas y desconexiones SSE | Aceptado |
+| [045](ADR-045-generation-concurrency-queue.md) | Cola limitada y concurrencia de generación | Aceptado |
