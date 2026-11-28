@@ -1,5 +1,8 @@
 # Cambios de documentación
 
+## 0.2.10 — 2026-11-28
+- Aprobada programación síncrona para endpoints de negocio, servicios, repositorios, ingestión y cliente de Ollama; ADR-013 añadido. Transacciones cortas, liberación de conexiones durante inferencia y concurrencia controlada. Parámetros concretos y pruebas de carga pendientes; sin implementación.
+
 ## 0.2.9 — 2026-11-28
 - Aprobado uv como gestor oficial de dependencias, Python y entorno virtual. Adoptar pyproject.toml, uv.lock, .python-version y .venv.
 - Python 3.15.2 como objetivo inicial sujeto a resolución, instalación y pruebas de dependencias. Añadidos documento de entorno y ADR-012; no se ha creado el entorno ni generado el lockfile.

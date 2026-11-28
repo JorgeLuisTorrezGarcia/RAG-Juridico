@@ -1,6 +1,6 @@
 # Estructura del proyecto y estándares Python
 
-Versión 0.1.1 — aprobada el 2026-11-28. Estructura objetivo; no representa archivos de implementación existentes.
+Versión 0.1.2 — aprobada el 2026-11-28. Estructura objetivo; no representa archivos de implementación existentes.
 
 ## Organización
 
@@ -117,6 +117,10 @@ flowchart TD
 ```
 
 Los routers no contienen lógica de negocio. Los módulos colaboran preferentemente mediante sus servicios, no mediante acceso directo a repositorios ajenos. Los componentes compartidos de privacidad, embeddings y generación no son módulos de negocio. No introducir CQRS, buses de eventos, repositorios genéricos ni arquitectura hexagonal completa en el MVP.
+
+## Modelo de ejecución
+
+Endpoints de negocio, servicios, repositorios, clientes de IA y CLI de ingestión síncronos inicialmente. Usar SQLAlchemy Session y cliente síncrono de Ollama; no compartir sesiones entre solicitudes concurrentes ni retener conexiones durante inferencia. Ver [ADR-013](../decisions/ADR-013-sync-execution.md).
 
 ## Convenciones y calidad
 

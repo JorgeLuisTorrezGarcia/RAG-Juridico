@@ -1,6 +1,6 @@
 # Entorno de desarrollo reproducible
 
-Versión 0.1.0 — 2026-11-28. uv aprobado; Python objetivo sujeto a pruebas. No se ha inicializado ni instalado el entorno.
+Versión 0.1.1 — 2026-11-28. uv y ejecución síncrona aprobados; Python objetivo sujeto a pruebas. No se ha inicializado ni instalado el entorno.
 
 ## Decisiones
 
@@ -15,6 +15,14 @@ Versión 0.1.0 — 2026-11-28. uv aprobado; Python objetivo sujeto a pruebas. No
 | Calidad | Ruff y Pytest |
 
 Versionar pyproject.toml, .python-version y uv.lock una vez generados. No versionar .venv, archivos .env reales, secretos ni cachés. Mantener .env.example sin secretos. Ollama ejecutará los modelos fuera del proceso Python; no se prevé instalar PyTorch o Transformers directamente para el MVP.
+
+## Modelo de ejecución aprobado
+
+- Endpoints de negocio FastAPI con def, servicios y repositorios síncronos; SQLAlchemy Session con sesiones de alcance controlado, sin compartir una sesión entre solicitudes concurrentes; cliente síncrono de Ollama y CLI de ingestión síncrona.
+- FastAPI ejecuta endpoints def en su pool de hilos. No equivale a atender una sola solicitud a la vez. Evitar llamadas bloqueantes dentro del event loop.
+- Separar fases de acceso a PostgreSQL e inferencia: materializar datos necesarios y cerrar transacciones/sesiones antes de llamar a Ollama; abrir otra transacción corta para persistir resultados. No mantener conexiones reservadas durante la espera del modelo.
+- Limitar concurrencia de inferencia y configurar timeouts; preservar capacidad para operaciones breves como feedback. Los límites concretos, mecanismo de admisión, tamaño de pool y política de errores se definirán y probarán antes del despliegue.
+- Evaluar latencia, saturación de hilos y conexiones y capacidad de Ollama antes de reconsiderar async/await. La asincronía no acelera por sí misma la inferencia local. Ver [ADR-013](../decisions/ADR-013-sync-execution.md).
 
 ## Flujo de aprendizaje y verificación propuesto
 

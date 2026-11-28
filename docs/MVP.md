@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.9 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.10 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -17,6 +17,8 @@ Buscador web público de normativa boliviana con respuestas fundamentadas en fue
 Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin colas, microservicios, React ni frameworks RAG inicialmente. Docker opcional. Modelos candidatos: BGE-M3 y Qwen3 4B Q4 (pendientes de pruebas).
 
 Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno virtual. Python 3.15.2 es el objetivo inicial sujeto a comprobar compatibilidad conjunta e instalación en el equipo de desarrollo. Usar pyproject.toml, .python-version, uv.lock y .venv.
+
+Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios y repositorios síncronos, SQLAlchemy Session y cliente síncrono de Ollama. Limitar inferencias simultáneas, configurar tiempos de espera y liberar conexiones de base de datos antes de inferencia. Revisar concurrencia con mediciones.
 
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.
