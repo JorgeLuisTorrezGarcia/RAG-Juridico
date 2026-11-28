@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.2 — 2026-11-28. Fundamentación estricta, citación mediante identificadores temporales y estructura flexible aprobadas; diseño de prompt completo pendiente.
+Versión documental 0.1.3 — 2026-11-28. Fundamentación estricta, citación mediante identificadores temporales, estructura flexible y política de reintento ante citas inválidas aprobadas; diseño de prompt completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -21,7 +21,7 @@ System Prompt versionado, contexto RAG construido por Consultation con hasta cin
 - Consultation asigna identificadores temporales F1, F2, etc., hasta F5, exclusivamente a las versiones de artículos que efectivamente incluye en el contexto enviado al LLM. No asignar identificadores citables a artículos recuperados pero omitidos del contexto.
 - El backend conserva la correspondencia entre identificador, result_id híbrido, article_version_id, normativa, número de artículo y URL de fuente. Identificadores locales a la consulta, no identificadores globales ni credenciales.
 - Qwen3 cita los identificadores junto a las afirmaciones que fundamentan. Notación inicial propuesta: [F1], [F2] y citas múltiples adyacentes. El backend valida cada referencia contra la correspondencia de la consulta; no confiar en nombres, números o enlaces inventados por el modelo.
-- La interfaz presenta referencias legibles y enlaces obtenidos de los registros del corpus, no de URLs generadas por el LLM. Distinguir artículo recuperado, enviado como contexto y citado en la respuesta. No mostrar referencias inexistentes como válidas ni publicar como fundamentada una respuesta con citas inválidas; el tratamiento concreto (reintento controlado, respuesta limitada o error) se decidirá con la política de salida.
+- La interfaz presenta referencias legibles y enlaces obtenidos de los registros del corpus, no de URLs generadas por el LLM. Distinguir artículo recuperado, enviado como contexto y citado en la respuesta. No mostrar referencias inexistentes como válidas ni publicar como fundamentada una respuesta con citas inválidas; aplicar el único reintento y descarte definidos en la política de salida aprobada.
 - Propuesta de trazabilidad sin nuevas tablas: asignar F1…Fn en orden ascendente de rank híbrido entre resultados efectivamente usados como contexto; conservar el vínculo con la versión exacta y las citas en la respuesta persistida, aplicando el filtro de privacidad sin romper identificadores. Si se cambia el orden o formato, versionar la regla y revisar cómo preservar la correspondencia. El formato de exposición pública se concretará con el contrato de respuesta; no se aprueban nuevos campos o endpoints aquí.
 - Validar pertenencia de una referencia al contexto no demuestra que la afirmación esté sustentada ni que la disposición sea jurídicamente vigente. Evaluar fidelidad y cobertura de citas con revisión humana y casos de prueba.
 
@@ -41,8 +41,21 @@ La flexibilidad afecta la presentación, no las obligaciones de fundamentación,
 
 Véase [ADR-024](../decisions/ADR-024-flexible-answer-structure.md).
 
+## Validación y reintento ante citas inválidas (aprobado)
+
+1. Tras la generación inicial, validar los identificadores citados contra el mapa de fuentes efectivamente enviado al LLM para esa consulta.
+2. Si hay una referencia inválida (por ejemplo F6 cuando solo existen F1–F5), no entregar ni publicar esa salida. No borrar únicamente la cita ni sustituirla por una referencia arbitraria.
+3. Permitir un solo reintento automático, con la misma pregunta, el mismo modelo, contexto y mapa de fuentes; comunicar el error de citación y pedir una respuesta completa corregida. No volver a ejecutar la recuperación ni alterar las fuentes para justificar una afirmación.
+4. Volver a validar. Si persiste una referencia inválida, descartar el texto generado y mostrar un mensaje controlado, por ejemplo: «No fue posible generar una respuesta jurídica con referencias válidas. Puedes reformular tu consulta e intentarlo nuevamente».
+5. Como máximo dos generaciones por consulta bajo esta política. No usar Gemini ni otro proveedor como respaldo. El reintento sigue sujeto a los límites de tiempo y recursos.
+6. Propuesta de trazabilidad: registrar el número de intentos, resultado de validación, causa del fallo y latencia total de generación; no almacenar texto descartado sin filtrar ni añadir tablas por defecto. Mantener una única respuesta pública, y considerar FAILED si no se logra una respuesta válida. Concretar representación de métricas, estado persistido y código HTTP antes de implementar.
+
+La ausencia de citas en una respuesta con afirmaciones jurídicas es también un problema de fundamentación; queda por precisar cómo distinguirla automáticamente de una abstención legítima sin afirmaciones jurídicas. La validación sintáctica y de pertenencia no prueba fidelidad semántica ni cobertura completa. Tampoco deben exponerse salidas provisionales al usuario antes de validarlas. Evaluar estas condiciones y los fallos técnicos por separado.
+
+Véase [ADR-025](../decisions/ADR-025-invalid-citation-retry.md).
+
 ## Controles y decisiones siguientes
-- Concretar formato de representación pública, tratamiento de citas inválidas o ausentes y validación de salida; el mecanismo básico de citación ya está aprobado.
+- Concretar formato de representación pública, detección de citas ausentes, validación semántica y detalles de persistencia; política de un reintento ante citas inválidas ya aprobada.
 - Concretar tratamiento operativo de evidencia parcial/contradictoria y política cuando no hay contexto o la recuperación falla; estructura flexible ya aprobada.
 - Definir construcción del contexto, presupuesto de tokens, delimitación de datos no confiables, protección frente a instrucciones incrustadas y validación de salida.
 - Evaluar citas inexistentes, afirmaciones no sustentadas, abstención, consultas ajenas al corpus, lenguaje claro y fidelidad al texto con revisión jurídica. Un prompt por sí solo no garantiza ausencia de alucinaciones.

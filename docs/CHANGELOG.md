@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.23 — 2026-11-28
+- Aprobado un único reintento automático ante referencias inválidas, usando el mismo contexto; si persisten, descartar la salida y devolver mensaje controlado. Máximo dos generaciones bajo esta política, una respuesta pública. Añadido ADR-025.
+- Persistencia de intentos, códigos HTTP, citas ausentes, presupuesto temporal y validación semántica pendientes; sin implementación ni pruebas.
+
 ## 0.2.22 — 2026-11-28
 - Aprobada estructura flexible de respuestas jurídicas según la complejidad de cada consulta, manteniendo fundamentación estricta, citas verificables y reconocimiento de limitaciones. Añadido ADR-024 y actualizado el borrador del prompt.
 - Políticas de validación de salida, presentación pública de fuentes y construcción del contexto pendientes; sin implementación ni pruebas.

@@ -27,3 +27,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [022](ADR-022-strict-grounding.md) | Fundamentación jurídica estricta | Aceptado |
 | [023](ADR-023-source-identifiers.md) | Citación mediante identificadores temporales de fuentes | Aceptado |
 | [024](ADR-024-flexible-answer-structure.md) | Estructura flexible de respuestas jurídicas | Aceptado |
+| [025](ADR-025-invalid-citation-retry.md) | Validación de citas y reintento único | Aceptado |
