@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.14 — 2026-11-28
+- Aprobados los modos CLI de validación e ingestión, un Markdown por artículo, título opcional, número y contenido obligatorios, UTF-8 y conservación íntegra de incisos. Se añade ADR-016 y diseño de ingestión.
+- Validación sin efectos en BD ni Ollama; ingestión incremental de archivos válidos. Política de bajas, formato exacto de metadatos y casos límite del parser pendientes; no se ha inspeccionado el corpus completo ni implementado código.
+
 ## 0.2.13 — 2026-11-28
 - Aprobado RRF sin ponderaciones como algoritmo inicial de recuperación híbrida, constante configurable 60. Se documenta reutilización del ranking semántico, FTS en español, deduplicación, desempate y profundidad provisional de 20 candidatos por ranking.
 - Investigación personal sigue pendiente y no bloquea el MVP. No se ha implementado ni validado experimentalmente el algoritmo.

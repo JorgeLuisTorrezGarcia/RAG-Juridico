@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.13 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.14 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -10,7 +10,7 @@ Buscador web público de normativa boliviana con respuestas fundamentadas en fue
 - Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. Cuatro endpoints públicos de negocio bajo /api/v1: crear consulta, valorar respuesta, valorar artículo y registrar visualizaciones. Token firmado temporal por consulta, con vigencia inicial configurable de una hora desde su emisión, para autorizar las tres últimas operaciones. No requiere cuentas ni tabla adicional de tokens. La respuesta pública de Consultation contiene identificador, respuesta, resultados híbridos, identificación de los utilizados como contexto y token temporal. Las métricas, puntuaciones, tiempos y resultados semánticos experimentales permanecen internos. Contratos de Feedback aprobados: booleanos estrictos de utilidad y relevancia, lista de identificadores para visualizaciones, cabecera Authorization Bearer y respuesta sin cuerpo en operaciones exitosas; conservar primera visualización y evitar duplicados. Contrato detallado de Consultation y detalles de firma pendientes.
 - Una respuesta por consulta; ambas estrategias se ejecutan internamente. Hasta 10 resultados por estrategia (hasta 20 registros totales), top 5 híbrido como contexto y visibles inicialmente, hasta 10 híbridos evaluables mediante desplegable. Valores configurables. Recuperación vectorial exacta inicial mediante pgvector, sin índice aproximado HNSW; reconsiderarlo según mediciones de rendimiento y recuperación.
 - Feedback voluntario de utilidad de respuesta y relevancia de artículos; ausencia de valoración no equivale a irrelevancia. Validación experta futura.
-- Ingestión manual del repositorio Markdown (carpeta por norma, archivo por artículo, resumen con metadatos y URL oficial). Hash para cambios, embeddings de artículos nuevos/modificados, conservación de versiones. Corpus progresivo: Código Penal como prueba inicial, después otras normas. La versión activa del dataset no garantiza vigencia jurídica.
+- Ingestión manual del repositorio Markdown (carpeta por norma, archivo por artículo, resumen con metadatos y URL oficial). Hash para cambios, embeddings de artículos nuevos/modificados, conservación de versiones. Corpus progresivo: Código Penal como prueba inicial, después otras normas. La versión activa del dataset no garantiza vigencia jurídica. Aprobados dos modos CLI: validación sin escribir en BD ni generar embeddings, e ingestión incremental de archivos válidos. Parser UTF-8 con número y contenido obligatorios, título opcional e incisos íntegros. Ver [diseño de ingestión](architecture/12-ingestion.md).
 - Aviso de privacidad y filtrado básico de datos personales mediante expresiones regulares antes de persistir pregunta y respuesta; no guardar originales en logs. No es anonimización garantizada. Revisión, autorización y política de retención pendientes antes de explotación de datos. Límites básicos de solicitudes.
 
 ## Stack
@@ -40,6 +40,7 @@ El titular del proyecto realizará la [ruta de investigación sobre recuperació
 - [Entorno de desarrollo](architecture/09-development-environment.md)
 - [Configuración centralizada](architecture/10-configuration.md)
 - [Recuperación híbrida](architecture/11-hybrid-retrieval.md)
+- [Ingestión y validación del corpus](architecture/12-ingestion.md)
 - [Investigación personal: recuperación híbrida](research/01-hybrid-retrieval.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
