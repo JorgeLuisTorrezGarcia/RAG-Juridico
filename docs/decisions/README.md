@@ -45,3 +45,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [040](ADR-040-consultation-progress.md) | Progreso real de procesamiento de consultas | Aceptado |
 | [041](ADR-041-sse-consultation-progress.md) | Server-Sent Events para progreso de consultas | Aceptado |
 | [042](ADR-042-sse-event-types.md) | Tipos de eventos SSE e integración con fetch | Aceptado |
+| [043](ADR-043-sse-json-payloads.md) | Organización JSON de datos de eventos SSE | Aceptado |

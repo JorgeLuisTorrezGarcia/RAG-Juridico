@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.19 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.20 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -245,13 +245,36 @@ Véase [ADR-041](../decisions/ADR-041-sse-consultation-progress.md). No se ha im
 | completed | Al finalizar correctamente con resultado validado y persistido | Entregar resultado público y retirar indicador de carga |
 | error | Al finalizar con un fallo controlado | Mostrar error y permitir una nueva consulta |
 
-El navegador envía la pregunta mediante POST /api/v1/consultations y lee progresivamente el flujo SSE con fetch. No introducir un endpoint GET adicional ni una conexión EventSource. Los datos de cada evento se serializarán como JSON. El esquema exacto de payloads, negociación de contenido y códigos de error quedan pendientes.
+El navegador envía la pregunta mediante POST /api/v1/consultations y lee progresivamente el flujo SSE con fetch. No introducir un endpoint GET adicional ni una conexión EventSource. Los datos de cada evento se serializarán como JSON. La organización lógica de datos JSON está aprobada en ADR-043; los esquemas exactos de campos, negociación de contenido y catálogo de errores quedan pendientes.
 
 Como reglas propuestas de secuencia: no emitir etapas no ejecutadas. Si la recuperación termina sin contexto, entregar la abstención controlada mediante completed sin ejecutar ni anunciar generación. Si se reintenta por citas inválidas, emitir retrying y luego las etapas realmente ejecutadas de generación y verificación; nunca exceder el único reintento aprobado. Emitir un solo evento terminal, completed o error, en una ejecución normal; una desconexión puede impedir que llegue al navegador. No mostrar texto provisional ni emitir completed antes de persistir el resultado. Un error después de abrir una respuesta HTTP no puede cambiar sus cabeceras ni su código de estado: comunicarlo mediante evento error si la conexión sigue disponible. Los errores previos al inicio del flujo podrán usar respuestas HTTP convencionales; el contrato concreto queda pendiente.
 
 No reintentar automáticamente el POST tras desconexión, porque podría duplicar consultas. El manejo de recursos, concurrencia, interrupciones, buffering, latidos y tiempos de espera se concretará antes de implementar. Mantener servicios síncronos; no se decide todavía la implementación del adaptador de streaming. No se agregan tablas ni endpoints.
 
 Véase [ADR-042](../decisions/ADR-042-sse-event-types.md). Sin implementación ni pruebas.
+
+## Organización de datos JSON de eventos SSE (aprobada)
+
+Cada evento SSE contiene un objeto JSON en su campo data, serializado mediante una biblioteca y no por concatenación manual. Se distinguen tres familias:
+
+- Progreso (searching, generating, validating, retrying): identificador de la consulta y etapa realmente ejecutada. No incluir texto provisional, métricas experimentales ni token de feedback.
+- Finalización (completed): identificador, respuesta jurídica validada en Markdown o abstención controlada, artículos híbridos recuperados, correspondencia de citas con resultados y token temporal de feedback. No publicar antes de persistir el resultado. No incluir resultados semánticos experimentales, puntuaciones, embeddings, latencias ni datos internos.
+- Error (error): código estable de error y mensaje comprensible, sin trazas, credenciales, detalles internos ni texto generado sin validar. La inclusión del identificador si está disponible se concretará en el contrato.
+
+Ejemplos ilustrativos de progreso y error, no esquemas definitivos:
+
+```text
+event: searching
+data: {"query_id":"00000000-0000-4000-8000-000000000001","stage":"searching"}
+
+event: error
+data: {"code":"PROCESSING_ERROR","message":"No fue posible procesar la consulta."}
+
+```
+
+El UUID del ejemplo es ficticio. Puede generarse antes de iniciar las etapas sin requerir la persistencia anticipada de una consulta; conservar la política de persistencia al finalizar o capturar el fallo. Cada evento se separa mediante una línea vacía. El nombre del evento y la etapa deben ser coherentes; no tratar el identificador como credencial. Los nombres de campos, tipos, límites, catálogo de errores y esquema completo de completed se definirán en el contrato público de Consultation. No cambiar estados de la BD ni introducir nuevos endpoints o tablas en esta decisión. El transporte, privacidad y validación requieren pruebas.
+
+Véase [ADR-043](../decisions/ADR-043-sse-json-payloads.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.

@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.41 — 2026-11-28
+- Aprobada organización JSON de datos SSE en tres familias: progreso, finalización con resultado validado y error seguro. Añadido ADR-043 y ejemplos ilustrativos.
+- Esquemas exactos, contrato de Consultation, negociación HTTP, catálogo de errores y desconexiones pendientes. Sin implementación, pruebas, nuevos endpoints ni cambios al esquema.
+
 ## 0.2.40 — 2026-11-28
 - Aprobados seis eventos SSE: searching, generating, validating, retrying, completed y error; fetch sobre el POST de consultas existente. Añadido ADR-042.
 - Payloads, tratamiento HTTP y de desconexiones, integración síncrona y pruebas pendientes. Sin nuevos endpoints, cambios al esquema ni implementación.
