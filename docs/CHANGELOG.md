@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.38 — 2026-11-28
+- Aprobado mostrar etapas reales de búsqueda, generación y verificación, indicador de carga indeterminado y bloqueo temporal del botón de búsqueda, sin porcentajes ni estimaciones inventadas. Añadido ADR-040.
+- Transporte de eventos, contrato HTTP, errores, desconexiones y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.
+
 ## 0.2.37 — 2026-11-28
 - Aprobada interfaz principal minimalista de búsqueda jurídica: identidad, campo central y botón de búsqueda, respuesta con citas, valoración de utilidad y tarjetas de resultados con feedback. Sin cuentas, barra de conversaciones ni historial público. Añadido ADR-039.
 - Identidad visual, estados de la vista, maqueta, implementación y pruebas pendientes; sin cambios al esquema o endpoints.

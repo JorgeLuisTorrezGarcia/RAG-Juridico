@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.16 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.17 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -212,9 +212,17 @@ El MVP es un buscador jurídico, no un chatbot. Adoptar una interfaz minimalista
 
 La vista de resultados conserva el acceso a la búsqueda y presenta, en este orden, la respuesta jurídica fundamentada con citas interactivas, la valoración voluntaria de utilidad y las tarjetas de artículos recuperados con controles de relevancia. Mantener el orden híbrido y la invitación a revisar artículos adicionales. El panel de fuentes de ADR-034 es un detalle de cita, no una barra de conversaciones. Cada búsqueda es independiente; no trasladar preguntas anteriores al contexto del LLM ni exponer el historial interno de investigación.
 
-El nombre y logotipo específicos, colores, tipografía, textos iniciales, diseño responsive detallado y estados de carga, abstención y error quedan pendientes. No se ha creado una maqueta ni implementado componentes; no se modifican tablas ni endpoints.
+El nombre y logotipo específicos, colores, tipografía, textos iniciales, diseño responsive detallado y estados de abstención y error quedan pendientes; la política de carga se aprobó en ADR-040. No se ha creado una maqueta ni implementado componentes; no se modifican tablas ni endpoints.
 
 Véase [ADR-039](../decisions/ADR-039-minimal-search-interface.md).
+
+## Progreso de procesamiento de una consulta (aprobado)
+
+Mostrar un indicador de carga indeterminado y un mensaje correspondiente a la etapa efectivamente ejecutada por el backend: «Buscando artículos jurídicos», «Generando una respuesta fundamentada» y «Verificando las referencias jurídicas». Deshabilitar temporalmente el botón de búsqueda mientras se procesa la consulta para reducir solicitudes duplicadas. No simular avances mediante temporizadores ni mostrar porcentajes o tiempos estimados sin mediciones fiables.
+
+Los mensajes deben reflejar transiciones reales: si no existe contexto suficiente para generar, omitir la etapa de generación según ADR-026. Si se requiere el reintento aprobado en ADR-025, informar de la corrección y volver a verificar. No mostrar texto generado sin validación. Al terminar con éxito, abstención o error, retirar el indicador y permitir una nueva consulta. Como pautas de implementación, preservar la pregunta, utilizar mensajes accesibles y evitar que eventos de una consulta anterior afecten a la vista actual.
+
+Para comunicar etapas reales hace falta un mecanismo adicional entre Consultation y el navegador. La elección del transporte, contrato de eventos, tratamiento de desconexiones, límites de tiempo, concurrencia y compatibilidad con el modelo síncrono ADR-013 quedan pendientes. No se aprueban nuevos endpoints, cambios de formato HTTP ni programación asíncrona por esta decisión. Véase [ADR-040](../decisions/ADR-040-consultation-progress.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.
