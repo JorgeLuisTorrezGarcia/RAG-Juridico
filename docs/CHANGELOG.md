@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.40 — 2026-11-28
+- Aprobados seis eventos SSE: searching, generating, validating, retrying, completed y error; fetch sobre el POST de consultas existente. Añadido ADR-042.
+- Payloads, tratamiento HTTP y de desconexiones, integración síncrona y pruebas pendientes. Sin nuevos endpoints, cambios al esquema ni implementación.
+
 ## 0.2.39 — 2026-11-28
 - Aprobado SSE para comunicar etapas reales y entregar la respuesta jurídica final validada; añadida descripción breve y comparación con polling y WebSockets en ADR-041.
 - Propuesta de fetch sobre POST existente; contrato de eventos, integración síncrona, desconexiones, tiempos y pruebas pendientes. No se transmiten tokens sin validar. Sin implementación ni cambios de esquema o nuevos endpoints.

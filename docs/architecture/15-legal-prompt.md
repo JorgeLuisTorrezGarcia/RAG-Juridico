@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.18 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.19 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -222,7 +222,7 @@ Mostrar un indicador de carga indeterminado y un mensaje correspondiente a la et
 
 Los mensajes deben reflejar transiciones reales: si no existe contexto suficiente para generar, omitir la etapa de generación según ADR-026. Si se requiere el reintento aprobado en ADR-025, informar de la corrección y volver a verificar. No mostrar texto generado sin validación. Al terminar con éxito, abstención o error, retirar el indicador y permitir una nueva consulta. Como pautas de implementación, preservar la pregunta, utilizar mensajes accesibles y evitar que eventos de una consulta anterior afecten a la vista actual.
 
-SSE es el transporte aprobado en ADR-041. El contrato de eventos, tratamiento de desconexiones, límites de tiempo, concurrencia y compatibilidad con el modelo síncrono ADR-013 quedan pendientes. No se aprueban nuevos endpoints, cambios de formato HTTP ni programación asíncrona por esta decisión. Véase [ADR-040](../decisions/ADR-040-consultation-progress.md). Sin implementación ni pruebas.
+SSE es el transporte aprobado en ADR-041. Los tipos de eventos se aprobaron en ADR-042; el contrato detallado de datos, tratamiento de desconexiones, límites de tiempo, concurrencia y compatibilidad con el modelo síncrono ADR-013 quedan pendientes. No se aprueban nuevos endpoints, cambios de formato HTTP ni programación asíncrona por esta decisión. Véase [ADR-040](../decisions/ADR-040-consultation-progress.md). Sin implementación ni pruebas.
 
 ## Comunicación de progreso con Server-Sent Events (SSE) (aprobada)
 
@@ -230,9 +230,28 @@ SSE es un mecanismo de comunicación unidireccional sobre HTTP: el servidor mant
 
 Aplicación al MVP: emitir eventos de progreso al comenzar etapas reales de búsqueda, generación y verificación; comunicar el reintento de citas cuando ocurra. Al finalizar, entregar el resultado validado (o un mensaje controlado de abstención/error). No transmitir tokens provisionales, razonamiento interno ni respuesta antes de validar referencias y privacidad. El resultado final mantiene su contenido Markdown y estructura lógica JSON acordados.
 
-Propuesta de integración, pendiente de aprobación detallada: conservar POST /api/v1/consultations para enviar la pregunta y usar fetch con lectura progresiva de su respuesta SSE. EventSource nativo abre una conexión GET y no permite enviar directamente el cuerpo POST de una consulta; no confundir el formato SSE con esa API del navegador. Considerar negociación de contenido si se conserva una respuesta JSON convencional. Mantener servicios y repositorios síncronos; evaluar un generador de respuesta HTTP y liberación de recursos, sin introducir colas, WebSockets ni nuevos endpoints por ahora. Definir eventos terminales, cancelación y desconexión, latidos si son necesarios, buffering de proxies, tiempos límite y prevención de reenvíos duplicados. No iniciar automáticamente otra consulta ante desconexión. Verificar persistencia antes del evento de resultado final.
+Integración aprobada en ADR-042: conservar POST /api/v1/consultations para enviar la pregunta y usar fetch con lectura progresiva de su respuesta SSE. EventSource nativo abre una conexión GET y no permite enviar directamente el cuerpo POST de una consulta; no confundir el formato SSE con esa API del navegador. Considerar negociación de contenido si se conserva una respuesta JSON convencional. Mantener servicios y repositorios síncronos; evaluar un generador de respuesta HTTP y liberación de recursos, sin introducir colas, WebSockets ni nuevos endpoints por ahora. Definir eventos terminales, cancelación y desconexión, latidos si son necesarios, buffering de proxies, tiempos límite y prevención de reenvíos duplicados. No iniciar automáticamente otra consulta ante desconexión. Verificar persistencia antes del evento de resultado final.
 
 Véase [ADR-041](../decisions/ADR-041-sse-consultation-progress.md). No se ha implementado ni probado el transporte.
+
+## Tipos iniciales de eventos SSE (aprobados)
+
+| Evento | Cuándo se emite | Comportamiento esperado |
+| --- | --- | --- |
+| searching | Al iniciar la búsqueda jurídica | Mostrar búsqueda en progreso |
+| generating | Al iniciar la generación con contexto disponible | Mostrar generación en progreso |
+| validating | Al comenzar la verificación de la respuesta | Mostrar verificación en progreso |
+| retrying | Al iniciar el único reintento por citas inválidas | Informar corrección de referencias |
+| completed | Al finalizar correctamente con resultado validado y persistido | Entregar resultado público y retirar indicador de carga |
+| error | Al finalizar con un fallo controlado | Mostrar error y permitir una nueva consulta |
+
+El navegador envía la pregunta mediante POST /api/v1/consultations y lee progresivamente el flujo SSE con fetch. No introducir un endpoint GET adicional ni una conexión EventSource. Los datos de cada evento se serializarán como JSON. El esquema exacto de payloads, negociación de contenido y códigos de error quedan pendientes.
+
+Como reglas propuestas de secuencia: no emitir etapas no ejecutadas. Si la recuperación termina sin contexto, entregar la abstención controlada mediante completed sin ejecutar ni anunciar generación. Si se reintenta por citas inválidas, emitir retrying y luego las etapas realmente ejecutadas de generación y verificación; nunca exceder el único reintento aprobado. Emitir un solo evento terminal, completed o error, en una ejecución normal; una desconexión puede impedir que llegue al navegador. No mostrar texto provisional ni emitir completed antes de persistir el resultado. Un error después de abrir una respuesta HTTP no puede cambiar sus cabeceras ni su código de estado: comunicarlo mediante evento error si la conexión sigue disponible. Los errores previos al inicio del flujo podrán usar respuestas HTTP convencionales; el contrato concreto queda pendiente.
+
+No reintentar automáticamente el POST tras desconexión, porque podría duplicar consultas. El manejo de recursos, concurrencia, interrupciones, buffering, latidos y tiempos de espera se concretará antes de implementar. Mantener servicios síncronos; no se decide todavía la implementación del adaptador de streaming. No se agregan tablas ni endpoints.
+
+Véase [ADR-042](../decisions/ADR-042-sse-event-types.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.
