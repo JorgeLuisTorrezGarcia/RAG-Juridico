@@ -24,3 +24,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [019](ADR-019-article-level-chunking.md) | Chunking por artículo completo | Aceptado |
 | [020](ADR-020-bge-m3-embeddings.md) | BGE-M3 como modelo de embeddings | Aceptado; pruebas locales pendientes |
 | [021](ADR-021-qwen3-generation.md) | Qwen3 4B como único LLM inicial | Aceptado; pruebas locales pendientes |
+| [022](ADR-022-strict-grounding.md) | Fundamentación jurídica estricta | Aceptado |

@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.20 — 2026-11-28
+- Aprobada fundamentación jurídica exclusiva en el contexto recuperado y reconocimiento explícito de evidencia insuficiente; no completar con conocimientos jurídicos del entrenamiento. ADR-022 y borrador documental del prompt añadidos.
+- Citación, estructura, construcción del contexto, seguridad y validación de salida pendientes de diseño; sin implementación ni pruebas.
+
 ## 0.2.19 — 2026-11-28
 - Aprobado Qwen3 4B cuantizado mediante Ollama como único modelo generativo del MVP; Gemini queda como candidato para evaluación experimental futura con consultas sintéticas o no identificables, sin integración ni fallback externo inicial. Añadidos ADR-021 y diseño de generación.
 - Pendientes verificar instalación, cuantización, digest, contexto, calidad, latencias y recursos locales; parámetros de generación y prompt aún no definidos. Sin implementación ni pruebas.

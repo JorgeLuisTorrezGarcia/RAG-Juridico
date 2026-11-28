@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.19 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.20 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -21,6 +21,9 @@ Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno 
 Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios y repositorios síncronos, SQLAlchemy Session y cliente síncrono de Ollama. Limitar inferencias simultáneas, configurar tiempos de espera y liberar conexiones de base de datos antes de inferencia. Revisar concurrencia con mediciones.
 
 Configuración centralizada mediante Pydantic Settings en core/config.py, prefijo RAG_, validación al inicio, secretos externos a Git y parámetros experimentales registrados por consulta. Ver [configuración](architecture/10-configuration.md).
+
+## Prompt jurídico
+Fundamentación estricta aprobada: las afirmaciones jurídicas se basan exclusivamente en los artículos suministrados al modelo; reconocer evidencia insuficiente y no completar con conocimiento jurídico del entrenamiento. Ver [diseño del prompt](architecture/15-legal-prompt.md). Citación, formato y validación de salida pendientes.
 
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.
@@ -43,6 +46,7 @@ El titular del proyecto realizará la [ruta de investigación sobre recuperació
 - [Ingestión y validación del corpus](architecture/12-ingestion.md)
 - [Modelo de embeddings](architecture/13-embedding-model.md)
 - [Modelo generativo](architecture/14-generation-model.md)
+- [Prompt jurídico](architecture/15-legal-prompt.md)
 - [Investigación personal: recuperación híbrida](research/01-hybrid-retrieval.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
