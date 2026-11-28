@@ -1,6 +1,6 @@
 # Diseño de la API REST
 
-Versión 0.1.4 — alcance, rutas, separación de datos públicos y experimentales, vigencia del token y contratos de Feedback aprobados el 2026-11-28; contrato detallado de Consultation definido en ADR-047.
+Versión 0.1.5 — alcance, rutas, separación de datos públicos y experimentales, vigencia del token y contratos de Feedback aprobados el 2026-11-28; contrato detallado de Consultation definido en ADR-047.
 
 | Método | Ruta | Módulo | Responsabilidad |
 |---|---|---|---|
@@ -20,7 +20,7 @@ La interfaz debe recibir transiciones reales de búsqueda, generación y verific
 
 ## Autorización anónima
 
-Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. Se aprueba un token firmado con vigencia inicial configurable de una hora (3600 segundos) desde su emisión, sin necesidad de una tabla adicional. Validar firma, expiración y asociación con la consulta en cada operación protegida. Al expirar no se aceptan nuevas valoraciones, modificaciones ni registros de visualización con ese token; se conservan las valoraciones previamente registradas conforme a la política de retención. El token se transmite en la cabecera Authorization: Bearer <feedback_token>. El formato, algoritmo de firma y detalles de gestión de claves quedan pendientes de diseño. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
+Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. Se aprueba un token firmado con vigencia inicial configurable de una hora (3600 segundos) desde su emisión, sin necesidad de una tabla adicional. Validar firma, expiración y asociación con la consulta en cada operación protegida. Al expirar no se aceptan nuevas valoraciones, modificaciones ni registros de visualización con ese token; se conservan las valoraciones previamente registradas conforme a la política de retención. El token se transmite en la cabecera Authorization: Bearer <feedback_token>. JWT HS256, claims, verificación y gestión de clave definidos en ADR-049. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
 
 ## Convenciones
 
@@ -69,7 +69,7 @@ La interfaz informa automáticamente de los resultados visibles en pantalla, no 
 
 Compatibilidad HTTP resuelta en ADR-047: 201 al crear, 204 al modificar o repetir.
 
-Pendientes: formato y gestión de claves del token, detalle de medición de exposición, restricciones SQL de unicidad y transacciones, límites de solicitudes y acceso a documentación de infraestructura en producción. No se ha implementado la API.
+Pendientes: implementación y pruebas de tokens y cuotas, detalle de medición de exposición y verificación de restricciones SQL y transacciones. Documentación interactiva deshabilitada en producción pública. No se ha implementado la API.
 
 ## Contrato definitivo de diseño de Consultation (ADR-047)
 
@@ -105,10 +105,13 @@ Antes de iniciar el flujo, error HTTP JSON {"code":"...","message":"...","query_
 | 413 | REQUEST_TOO_LARGE | Cuerpo supera límite |
 | 415 | UNSUPPORTED_MEDIA_TYPE | Formato no JSON |
 | 422 | INVALID_QUESTION | Entrada inválida |
-| 429 | RATE_LIMITED | Límite de solicitudes (política pendiente) |
+| 429 | RATE_LIMITED | Límite de solicitudes (ADR-048) |
 | 503 | SERVER_BUSY | Admisión saturada |
 | 500 | PROCESSING_ERROR | Fallo inesperado |
 
 En el flujo SSE: QUEUE_FULL, QUEUE_TIMEOUT, EMBEDDING_TIMEOUT, GENERATION_TIMEOUT, RETRIEVAL_ERROR, GENERATION_ERROR, INVALID_CITATIONS, PROCESSING_ERROR. Mensajes breves, seguros y en español; los timeouts de inferencia y búsqueda no son el tiempo máximo total de consulta. No reintentar el POST automáticamente. Mantener los cuatro endpoints públicos acordados. Contratos Pydantic separados de ORM; documentar la respuesta SSE y los errores en OpenAPI y probar secuencias y tipos.
 
 Ajuste de compatibilidad HTTP de Feedback: PUT devuelve 201 Created sin cuerpo si crea por primera vez la valoración, 204 si reemplaza o repite; POST de impresiones devuelve 204. El frontend acepta ambos éxitos y confirma solo después de respuesta exitosa. No cambia autorización, unicidad ni posibilidad de modificar feedback.
+
+## Protección y privacidad (ADR-048 a ADR-050)
+Cuotas de consulta 3/min y 15/h por red, 12/min globales, máximo 2 en curso por red. Feedback/impresiones 30/min por consulta autorizada y 120/min por red; HTTP 429 y Retry-After cuando calculable. La admisión global conserva 503 por capacidad. Token JWT HS256 de una hora, iss/aud/sub/iat/exp/scope obligatorios, validación de pertenencia y firma; solo en memoria del navegador. Filtrar pregunta antes de inferencia y respuesta antes de entregar/persistir; no almacenar originales. Ver [seguridad](../decisions/ADR-048-security-rate-limiting.md), [token](../decisions/ADR-049-feedback-token-signing.md) y [privacidad](../decisions/ADR-050-privacy-retention.md).

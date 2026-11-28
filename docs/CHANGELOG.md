@@ -1,5 +1,10 @@
 # Cambios de documentación
 
+## 0.2.45 — 2026-11-28
+- ADR-048: cuotas por red/globales, protección inicial contra abusos y condiciones de publicación segura.
+- ADR-049: JWT HS256 de feedback, una hora de vigencia, validación y rotación de clave.
+- ADR-050: minimización, filtrado previo y retención inicial de consultas 90 días, logs 14 y copias 30; purga diaria. Revisión jurídica/ética y aviso/contacto real pendientes antes de uso público. Sin implementación, pruebas ni nuevos endpoints o tablas.
+
 ## 0.2.44 — 2026-11-28
 - Por delegación de diseño, ADR-046 fija cola FIFO local, una generación, tres en espera, máximo 120 s acumulados y ocho consultas en curso.
 - ADR-047 define contrato Consultation, siete eventos SSE, errores, mapa de citas, límites de entrada y corrección 201/204 de feedback. Valores iniciales no medidos; implementación, validación y seguridad pendientes.

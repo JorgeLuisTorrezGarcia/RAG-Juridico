@@ -1,5 +1,5 @@
 # Configuración centralizada
-Versión 0.1.1 — 2026-11-28. Diseño aprobado; implementación pendiente.
+Versión 0.1.2 — 2026-11-28. Diseño aprobado; implementación pendiente.
 
 ## Organización
 Pydantic Settings en src/rag_juridico/core/config.py. Una instancia validada por proceso, accesible mediante inyección de dependencias o composición; los módulos no leen el entorno directamente. Prefijo RAG_. En desarrollo, .env local excluido de Git; en producción, variables suministradas por el entorno, con prioridad sobre .env. Versionar .env.example sin credenciales. Evitar secretos en logs, errores y representaciones de configuración; SecretStr reduce exposición accidental, no cifra ni sustituye gestión de secretos.
@@ -54,6 +54,20 @@ RAG_GENERATION_TIMEOUT_SECONDS=300
 RAG_FEEDBACK_TOKEN_TTL_SECONDS=3600
 RAG_FEEDBACK_TOKEN_SECRET=
 
+# SECURITY
+RAG_QUERY_RATE_PER_MINUTE=3
+RAG_QUERY_RATE_PER_HOUR=15
+RAG_QUERY_GLOBAL_RATE_PER_MINUTE=12
+RAG_QUERY_MAX_INFLIGHT_PER_NETWORK=2
+RAG_FEEDBACK_RATE_PER_MINUTE_PER_QUERY=30
+RAG_FEEDBACK_RATE_PER_MINUTE_PER_NETWORK=120
+RAG_RATE_LIMIT_MAX_NETWORK_KEYS=10000
+
+# PRIVACY
+RAG_QUERY_RETENTION_DAYS=90
+RAG_OPERATIONAL_LOG_RETENTION_DAYS=14
+RAG_BACKUP_RETENTION_DAYS=30
+
 # INGESTION
 RAG_CORPUS_PATH=./data/corpus
 ```
@@ -72,6 +86,8 @@ Persistir parámetros no secretos efectivamente utilizados: modelo de embeddings
 
 Referencias: [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), [Secret types](https://docs.pydantic.dev/latest/api/types/#pydantic.types.SecretStr).
 
-Pendientes: implementación, pruebas, parámetros definitivos de recuperación, firma y rotación de claves, gestión de secretos en producción y límites de concurrencia medidos.
+Pendientes: implementación, pruebas, parámetros definitivos de recuperación, implementación de firma/rotación definida, gestión de secretos en producción y límites de concurrencia medidos.
 
 Validar capacidad de cola no negativa, máximo de consultas en curso al menos igual a generaciones simultáneas, límites de tamaño y tiempos positivos. Ver ADR-046 y ADR-047.
+
+ADR-048 a ADR-050: valores positivos, límites y TTL coherentes; clave JWT base64 URL-safe con al menos 32 bytes aleatorios decodificados, sin default. Límite inicial de 10000 claves de red en memoria (rechazar nuevas claves de forma segura al alcanzar capacidad); valores operativos por medir. Retención y purga diaria gestionadas por CLI/planificador local; copias y logs también por infraestructura. Sin secretos reales ni archivo de entorno creado.

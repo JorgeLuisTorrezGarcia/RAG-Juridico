@@ -50,3 +50,6 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [045](ADR-045-generation-concurrency-queue.md) | Cola limitada y concurrencia de generación | Aceptado |
 | [046](ADR-046-generation-queue-limits.md) | Límites operativos de cola y generación | Aceptado |
 | [047](ADR-047-consultation-api-contract.md) | Contrato de Consultation y eventos SSE | Aceptado |
+| [048](ADR-048-security-rate-limiting.md) | Seguridad y protección contra abusos | Aceptado |
+| [049](ADR-049-feedback-token-signing.md) | Firma y ciclo de vida del token de feedback | Aceptado |
+| [050](ADR-050-privacy-retention.md) | Privacidad, minimización y retención | Aceptado |
