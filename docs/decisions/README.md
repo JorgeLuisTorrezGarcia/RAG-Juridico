@@ -34,3 +34,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [029](ADR-029-dynamic-context-budget.md) | Selección dinámica por presupuesto de tokens | Aceptado |
 | [030](ADR-030-generation-parameters.md) | Parámetros iniciales de generación Qwen3 | Aceptado |
 | [031](ADR-031-context-json.md) | Serialización interna JSON del contexto RAG | Aceptado |
+| [032](ADR-032-markdown-output.md) | Salida Markdown y presentación segura | Aceptado |
