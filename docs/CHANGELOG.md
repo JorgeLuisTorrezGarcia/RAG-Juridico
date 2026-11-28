@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.7 — 2026-11-28
+- Aprobada búsqueda vectorial exacta inicial con pgvector; HNSW queda como optimización futura condicionada a mediciones. ADR-010 añadido.
+- DDL de las ocho tablas, otros índices y dimensión del vector continúan en revisión; no se ejecutaron migraciones.
+
 ## 0.2.6 — 2026-11-28
 - Aprobados los contratos de los tres endpoints de Feedback: valoración binaria de respuesta y artículo, registro de visualizaciones por result_ids, Authorization Bearer, unicidad de valoraciones y primera fecha de exposición. Sin comentarios ni estrellas.
 - Registrados códigos HTTP acordados y nota de revisión sobre 201 en creación mediante PUT. Contrato detallado de Consultation y detalles de implementación pendientes.

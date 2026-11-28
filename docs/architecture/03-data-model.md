@@ -1,5 +1,5 @@
 # Modelo de datos
-Versión 0.2.0 — modelo de datos aprobado para el MVP; DDL definitivo pendiente.
+Versión 0.2.1 — modelo de datos lógico y búsqueda vectorial exacta inicial aprobados; DDL definitivo pendiente.
 
 ```mermaid
 erDiagram
@@ -89,5 +89,11 @@ erDiagram
 - configuration registra parámetros experimentales; RRF y sus valores concretos pendientes de validar. Distinguir tiempo compartido de embedding/búsqueda semántica al comparar latencias.
 - Ausencia de fila de feedback significa no evaluado; no equivale a irrelevante. Registrar qué resultados se usaron como contexto y cuáles se mostraron.
 - Pregunta y respuesta persistidas filtradas; no historial público.
+
+## Estrategia vectorial inicial (aprobada)
+- Búsqueda exacta de vecinos más cercanos con pgvector, sin índice vectorial aproximado HNSW ni IVFFlat inicialmente. Buscar sobre versiones activas y vectores compatibles con el modelo de consulta.
+- Utilizar la búsqueda exacta como referencia experimental. Medir latencia de recuperación, tamaño del corpus y consumo de recursos antes de considerar HNSW; comparar también recall@k de vecinos frente a la referencia exacta. La exactitud del ranking vectorial no garantiza relevancia jurídica.
+- HNSW queda fuera de la configuración inicial, no descartado permanentemente. Véase [ADR-010](../decisions/ADR-010-exact-vector-search.md).
+- El índice textual GIN, dimensión vectorial, campos nuevos y demás restricciones SQL del borrador físico se mantienen como propuestas pendientes de aprobación explícita.
 
 Pendientes de diseño físico: nulabilidad, unicidad, índices, dimensiones vectoriales, política de borrado/retención, autorización de feedback anónimo, evaluación experta y estrategia de cambio de modelo de embeddings. No es DDL definitivo.
