@@ -1,6 +1,6 @@
 # Estructura del proyecto y estándares Python
 
-Versión 0.1.0 — aprobada el 2026-11-28. Estructura objetivo; no representa archivos de implementación existentes.
+Versión 0.1.1 — aprobada el 2026-11-28. Estructura objetivo; no representa archivos de implementación existentes.
 
 ## Organización
 
@@ -81,6 +81,8 @@ rag-juridico/
 │               ├── css/
 │               └── js/
 ├── pyproject.toml
+├── uv.lock
+├── .python-version
 ├── alembic.ini
 ├── .env.example
 ├── .gitignore
@@ -121,7 +123,7 @@ Los routers no contienen lógica de negocio. Los módulos colaboran preferenteme
 - PEP 8: snake_case en funciones, variables y archivos; CapWords/PascalCase en clases; UPPER_SNAKE_CASE en constantes; paquetes en minúsculas.
 - Type hints en interfaces, parámetros y retornos cuando corresponda.
 - Ruff para lint y formateo; Pytest para pruebas. Los ajustes específicos se decidirán al configurar el entorno.
-- pyproject.toml para metadatos, dependencias y configuración de herramientas; entorno virtual .venv aislado.
+- pyproject.toml para metadatos, dependencias y configuración de herramientas; uv como gestor oficial, uv.lock versionado, .python-version para fijar el intérprete y entorno virtual .venv aislado no versionado. Python 3.15.2 es el objetivo inicial sujeto a pruebas de compatibilidad. Ver [entorno de desarrollo](09-development-environment.md).
 - Alembic para migraciones fuera del paquete; configuración y secretos externos al código; .env.example sin secretos.
 - Pruebas unitarias para lógica aislada (privacidad, parser, estrategias); de integración para persistencia e infraestructura (knowledge, ingestion, retrieval); de extremo a extremo para consultas y feedback.
 - No publicar consultas de usuarios, archivos de entorno reales ni datos sensibles en GitHub.
@@ -132,4 +134,4 @@ Los routers no contienen lógica de negocio. Los módulos colaboran preferenteme
 - [FastAPI: Bigger Applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 - [Pytest: Good Integration Practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html)
 
-Pendiente: versión de Python, gestión y bloqueo de dependencias, configuración concreta de Ruff/Pytest, contratos HTTP, sesiones y transacciones, empaquetado de recursos y migraciones SQL. Este documento no fija todavía esos detalles.
+Pendiente: validar la versión de Python y resolver/instalar dependencias conjuntamente, configuración concreta de Ruff/Pytest, contratos HTTP, sesiones y transacciones, empaquetado de recursos y migraciones SQL. Este documento no fija todavía esos detalles.

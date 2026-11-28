@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.9 — 2026-11-28
+- Aprobado uv como gestor oficial de dependencias, Python y entorno virtual. Adoptar pyproject.toml, uv.lock, .python-version y .venv.
+- Python 3.15.2 como objetivo inicial sujeto a resolución, instalación y pruebas de dependencias. Añadidos documento de entorno y ADR-012; no se ha creado el entorno ni generado el lockfile.
+
 ## 0.2.8 — 2026-11-28
 - Aprobado el diseño físico de las ocho tablas, tipos, restricciones, índices iniciales y reglas RESTRICT/CASCADE. Se incorpora DDL de referencia y ADR-011.
 - VECTOR(1024) permanece provisional; no se ha ejecutado SQL ni creado migraciones. Pendientes las pruebas y detalles de implementación.

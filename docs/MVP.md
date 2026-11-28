@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.8 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.9 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -16,6 +16,8 @@ Buscador web público de normativa boliviana con respuestas fundamentadas en fue
 ## Stack
 Python, FastAPI, Jinja2, Tailwind CSS, JavaScript, SQLAlchemy, Alembic, Pydantic, Pytest, Ruff, PostgreSQL + pgvector, Ollama. Monolito modular, proceso web y script de ingestión independientes. Sin colas, microservicios, React ni frameworks RAG inicialmente. Docker opcional. Modelos candidatos: BGE-M3 y Qwen3 4B Q4 (pendientes de pruebas).
 
+Entorno de desarrollo: uv como gestor oficial de Python, dependencias y entorno virtual. Python 3.15.2 es el objetivo inicial sujeto a comprobar compatibilidad conjunta e instalación en el equipo de desarrollo. Usar pyproject.toml, .python-version, uv.lock y .venv.
+
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.
 
@@ -27,7 +29,8 @@ Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetr
 - [Despliegue](architecture/05-deployment.md)
 - [Estructura del proyecto y estándares Python](architecture/06-project-structure.md)
 - [Diseño de API](architecture/07-api-design.md)
+- [Entorno de desarrollo](architecture/09-development-environment.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)
 
-Pendientes: validar dimensión de embeddings y ejecutar/pruebas de migraciones, modelos definitivos, detalles de API, privacidad/retención, evaluación experta y publicación segura. No se ha implementado el sistema.
+Pendientes: verificar instalación y compatibilidad conjunta del entorno, validar dimensión de embeddings y ejecutar/pruebas de migraciones, modelos definitivos, detalles de API, privacidad/retención, evaluación experta y publicación segura. No se ha implementado el sistema.
