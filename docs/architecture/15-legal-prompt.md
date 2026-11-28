@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.14 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.15 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -192,9 +192,19 @@ Al pulsar «Relevante» o «No relevante», enviar de inmediato la valoración a
 
 Pautas de interfaz propuestas: mostrar estado de guardado pendiente y confirmar visualmente la selección solo tras éxito del servidor; ante fallo, conservar la última valoración confirmada (o ninguna si no existía), informar del error y permitir reintentar. Evitar solicitudes concurrentes para el mismo resultado mediante bloqueo temporal de sus controles durante el guardado; no bloquear otros artículos. No presentar una modificación como guardada si el token expiró. Mantener la consulta y la posición de lectura. No registrar secretos ni generar nuevas consultas para guardar feedback. Los detalles de mensajes, manejo de errores y accesibilidad requieren implementación y pruebas.
 
-La regla se aprueba para la relevancia de artículos; se podrá reutilizar el patrón para la utilidad de la respuesta tras definir su interfaz. No se agrega historial de cambios, tablas, endpoints ni eliminación de valoración en esta decisión.
+La regla de relevancia de artículos se complementa con el guardado automático de utilidad de respuesta aprobado en ADR-038. No se agrega historial de cambios, tablas, endpoints ni eliminación de valoración en esta decisión.
 
 Véase [ADR-037](../decisions/ADR-037-autosave-article-feedback.md). Sin implementación ni pruebas.
+
+## Valoración de utilidad de la respuesta (aprobada)
+
+Al final de la respuesta jurídica, antes de la sección de artículos recuperados, mostrar la pregunta «¿Esta respuesta te resultó útil?» y dos controles con igual prominencia: «Sí, fue útil» y «No fue útil» (iconos de pulgar arriba y abajo acompañados de texto). Ninguna opción está preseleccionada. La participación es voluntaria e independiente de la relevancia de los artículos.
+
+Enviar la selección inmediatamente mediante PUT /api/v1/consultations/{id}/feedback con is_useful booleano y el token temporal de esa consulta. Permitir modificar la valoración mientras sea válido el token, manteniendo un único registro por consulta. Reutilizar el patrón de guardado, confirmación y reintento de ADR-037. No afirmar éxito hasta recibir confirmación del servidor; ante fallo, conservar la última selección confirmada o ninguna. La falta de valoración no equivale a respuesta no útil. No generar otra respuesta por valorar.
+
+La utilidad percibida no demuestra corrección jurídica, fidelidad ni pertinencia de cada artículo; analizar ambas valoraciones por separado y complementar con evaluación experta. El manejo de respuestas de abstención y errores técnicos en las métricas de utilidad, los detalles de accesibilidad y pruebas quedan pendientes. No se añaden tablas, endpoints ni historial de cambios.
+
+Véase [ADR-038](../decisions/ADR-038-answer-utility-feedback.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.

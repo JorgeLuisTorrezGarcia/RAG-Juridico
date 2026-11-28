@@ -33,7 +33,7 @@ Las tres operaciones requieren Authorization: Bearer <feedback_token> y Content-
 {"is_useful": true}
 ```
 
-Booleano obligatorio: true (útil) o false (no útil). Crear o actualizar la valoración única en answer_feedback. Repetir no duplica registros.
+Booleano obligatorio: true (útil) o false (no útil). Crear o actualizar la valoración única en answer_feedback. Repetir no duplica registros. La interfaz muestra dos opciones de utilidad, guarda automáticamente al seleccionar o cambiar y confirma solo tras éxito del servidor (ADR-038). Ausencia de valoración no equivale a false.
 
 ### PUT /api/v1/consultations/{id}/articles/{result_id}/feedback
 

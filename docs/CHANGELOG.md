@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.36 — 2026-11-28
+- Aprobada valoración binaria voluntaria de la utilidad de la respuesta mediante dos controles al final de la respuesta, con guardado automático y posibilidad de modificación durante vigencia del token. Añadido ADR-038.
+- Evaluar utilidad de respuesta de forma independiente de relevancia de artículos; detalles de métricas de abstenciones y errores, accesibilidad y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.
+
 ## 0.2.35 — 2026-11-28
 - Aprobado guardado automático al valorar la relevancia de un artículo, sin botón de envío adicional y con posibilidad de modificar la valoración. Añadido ADR-037.
 - Propuestos estados de guardado, confirmación de éxito y recuperación ante errores; interfaz de utilidad de respuesta y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.
