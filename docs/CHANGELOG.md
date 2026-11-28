@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.15 — 2026-11-28
+- Aprobado metadata.json por normativa; estructura mínima alineada con documents (source_key, name, type, official_url), validación Pydantic y tratamiento de errores. ADR-017 añadido.
+- No se han creado archivos de corpus reales ni implementado el lector. Bajas y reconciliación pendientes.
+
 ## 0.2.14 — 2026-11-28
 - Aprobados los modos CLI de validación e ingestión, un Markdown por artículo, título opcional, número y contenido obligatorios, UTF-8 y conservación íntegra de incisos. Se añade ADR-016 y diseño de ingestión.
 - Validación sin efectos en BD ni Ollama; ingestión incremental de archivos válidos. Política de bajas, formato exacto de metadatos y casos límite del parser pendientes; no se ha inspeccionado el corpus completo ni implementado código.

@@ -1,8 +1,8 @@
 # Ingestión y validación del corpus jurídico
-Versión 0.1.0 — 2026-11-28. Modos de ejecución y reglas básicas del parser aprobados. Sin implementación.
+Versión 0.1.1 — 2026-11-28. Modos de ejecución, reglas básicas del parser y formato JSON de metadatos aprobados. Sin implementación.
 
 ## Entrada
-Una carpeta por normativa, metadatos generales (identificador estable, nombre, tipo y URL oficial) y un archivo Markdown UTF-8 por artículo. El corpus no se ha inspeccionado en su totalidad. No exigir reescritura del formato existente.
+Una carpeta por normativa, un archivo metadata.json con metadatos generales (identificador estable, nombre, tipo y URL oficial) y un archivo Markdown UTF-8 por artículo. El corpus no se ha inspeccionado en su totalidad. No exigir reescritura del formato existente.
 
 Ejemplo facilitado por el titular (no verificado contra la fuente oficial):
 
@@ -11,6 +11,33 @@ ARTICULO 1.- (Comienzo de la personalidad) I. El nacimiento señala el comienzo 
 ```
 
 El parser debe extraer number="1", title="Comienzo de la personalidad" y content con la totalidad de los parágrafos I, II y III. Número y contenido obligatorios; título opcional (NULL si está ausente). Conservar íntegramente el texto jurídico, numerales, incisos y parágrafos; no corregir ni inventar contenido. El encabezado puede interpretarse con expresiones regulares; contemplar ARTICULO/ARTÍCULO, variaciones de espacios y numeraciones especiales como Bis o Ter. La gramática exacta se validará con muestras reales. No tratar automáticamente cualquier texto entre paréntesis como título si el encabezado resulta ambiguo; reportar para revisión.
+
+## Metadatos generales (formato aprobado)
+
+Cada carpeta de normativa contiene un archivo obligatorio metadata.json en UTF-8. Se valida con Pydantic, sin bibliotecas adicionales de lectura JSON. Estructura mínima alineada con la tabla documents:
+
+```text
+corpus/
+└── codigo_penal/
+    ├── metadata.json
+    ├── articulo_1.md
+    └── articulo_2.md
+```
+
+Los nombres de los archivos de artículos son ilustrativos: el número jurídico se extrae del encabezado, no se impone un cambio de nombre a los archivos existentes.
+
+```json
+{
+  "source_key": "codigo_penal",
+  "name": "Código Penal",
+  "type": "CODE",
+  "official_url": "https://example.org/codigo-penal.pdf"
+}
+```
+
+Ejemplo de estructura, no fuente jurídica real: reemplazar la URL de ejemplo por el enlace oficial auténtico del PDF correspondiente antes de ingerir. Los cuatro campos son obligatorios y no vacíos; source_key es la identidad estable y única de la normativa, independiente de cambios de nombre o de ruta de carpeta; name es su nombre visible; type identifica la clase de normativa; official_url debe ser una URL HTTP(S) de la fuente oficial. La validación sintáctica no certifica su oficialidad ni vigencia. El catálogo de valores de type puede ampliarse; CODE es un ejemplo. El sistema hereda la fuente para cada versión del artículo, conservando el enlace histórico; si cambia la fuente versionada, comparar también esos metadatos. Si falta metadata.json, contiene JSON inválido o campos obligatorios inválidos, reportar el error y omitir la normativa afectada en ingestión, sin desactivar artículos existentes. Rechazar conflictos de source_key entre carpetas antes de escribir. No almacenar secretos en el archivo.
+
+No se requieren metadatos individuales adicionales ni se modifica el Markdown original. No se ha creado un corpus real ni verificado enlaces. Véase [ADR-017](../decisions/ADR-017-document-metadata-json.md).
 
 ## Modo validación (aprobado)
 - Recorrer archivos, comprobar UTF-8, encabezado, campos obligatorios, metadatos e identidad del artículo dentro de la norma.
@@ -27,6 +54,6 @@ El parser debe extraer number="1", title="Comienzo de la personalidad" y content
 - No eliminar ni desactivar automáticamente artículos por ausencia de archivo hasta acordar política de bajas. Un archivo inválido o una carga parcial no equivale a derogación ni a desaparición autorizada.
 
 ## Salida
-Informe de ejecución con archivos válidos, advertencias, errores y (solo ingestión) artículos nuevos, modificados, omitidos y fallidos. El formato de informe, nombres concretos de comandos, metadatos y reglas de reconciliación se definirán después. La validación estructural no certifica vigencia ni fidelidad jurídica.
+Informe de ejecución con archivos válidos, advertencias, errores y (solo ingestión) artículos nuevos, modificados, omitidos y fallidos. El formato de informe, nombres concretos de comandos y reglas de reconciliación se definirán después. La validación estructural no certifica vigencia ni fidelidad jurídica.
 
-Pendientes: formato definitivo de metadatos generales, manejo de archivos ausentes y derogaciones, límites de artículos largos, pruebas con corpus completo y estrategia de cambios de modelo. No hay código, carga ni resultados de validación todavía.
+Pendientes: manejo de archivos ausentes y derogaciones, límites de artículos largos, pruebas con corpus completo y estrategia de cambios de modelo. No hay código, carga ni resultados de validación todavía.
