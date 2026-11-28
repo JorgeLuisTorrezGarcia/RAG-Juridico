@@ -92,7 +92,7 @@ erDiagram
 - Una versión activa como máximo por artículo; activo no significa jurídicamente vigente. Conservar versiones referenciadas.
 - prompt_version identifica una plantilla inmutable versionada en Git; no requiere tabla propia.
 - status solo COMPLETED o FAILED (decisión aprobada). Persistir al finalizar o capturar error, sin PROCESSING. Fallos abruptos pueden no quedar registrados; answer y tiempos parciales admiten ausencia cuando corresponda (propuesta).
-- configuration registra parámetros experimentales; RRF y sus valores concretos pendientes de validar; véase [ruta de investigación personal](../research/01-hybrid-retrieval.md). Distinguir tiempo compartido de embedding/búsqueda semántica al comparar latencias.
+- configuration registra parámetros experimentales; RRF sin ponderaciones aprobado con constante inicial 60; profundidad interna provisional y parámetros efectivos registrados en configuration. Ver [diseño de recuperación](11-hybrid-retrieval.md) y [ruta de investigación personal](../research/01-hybrid-retrieval.md). Distinguir tiempo compartido de embedding/búsqueda semántica al comparar latencias.
 - Ausencia de fila de feedback significa no evaluado; no equivale a irrelevante. Registrar qué resultados se usaron como contexto y cuáles se mostraron.
 - Pregunta y respuesta persistidas filtradas; no historial público.
 

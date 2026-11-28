@@ -26,6 +26,8 @@ RAG_EMBEDDING_DIMENSIONS=1024
 # RETRIEVAL
 RAG_RETRIEVAL_TOP_K=10
 RAG_CONTEXT_TOP_K=5
+RAG_RRF_K=60
+RAG_HYBRID_CANDIDATE_K=20
 
 # CONSULTATION
 RAG_PROMPT_VERSION=legal_answer_v1
@@ -41,7 +43,7 @@ RAG_FEEDBACK_TOKEN_SECRET=
 RAG_CORPUS_PATH=./data/corpus
 ```
 
-Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. Modelos, dimensión 1024, concurrencia de una consulta y timeouts de 60/300 segundos son valores de partida provisionales, no resultados medidos. Los parámetros de fusión híbrida se definirán más adelante. La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
+Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. Modelos, dimensión 1024, concurrencia de una consulta y timeouts de 60/300 segundos son valores de partida provisionales, no resultados medidos. RRF sin ponderaciones y constante 60 aprobados; profundidad interna inicial propuesta de 20 por ranking, configurable y pendiente de pruebas. Validar RRF_K > 0 y HYBRID_CANDIDATE_K >= RETRIEVAL_TOP_K. Ver [diseño de recuperación](11-hybrid-retrieval.md). La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
 
 ## Validación
 - URL de base de datos obligatoria para la aplicación, válida y con credenciales protegidas; clave de firma obligatoria, aleatoria y de alta entropía para el proceso web. No valores secretos predeterminados. Definir requisitos por proceso para que ingestión no necesite la clave de feedback.

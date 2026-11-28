@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.13 — 2026-11-28
+- Aprobado RRF sin ponderaciones como algoritmo inicial de recuperación híbrida, constante configurable 60. Se documenta reutilización del ranking semántico, FTS en español, deduplicación, desempate y profundidad provisional de 20 candidatos por ranking.
+- Investigación personal sigue pendiente y no bloquea el MVP. No se ha implementado ni validado experimentalmente el algoritmo.
+
 ## 0.2.12 — 2026-11-28
 - Registrada ruta de investigación personal solicitada por el titular: recuperación semántica, textual, RRF, alternativas de fusión y evaluación, con bibliografía, tareas y plantilla de conclusiones.
 - RRF y parámetros de fusión continúan pendientes; sin implementación ni resultados experimentales.

@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.12 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.13 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -27,7 +27,7 @@ Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetr
 
 ## Investigación personal pendiente
 
-El titular del proyecto realizará la [ruta de investigación sobre recuperación híbrida](research/01-hybrid-retrieval.md): fundamentos, comparación de fusión de rankings, ejercicio con el Código Penal y diseño de evaluación. RRF es candidato, no decisión aprobada; no se fijan sus parámetros ni se presume superioridad híbrida. Las conclusiones personales y pruebas se documentarán antes de acordar el algoritmo.
+El titular del proyecto realizará la [ruta de investigación sobre recuperación híbrida](research/01-hybrid-retrieval.md): fundamentos, comparación de fusión de rankings, ejercicio con el Código Penal y diseño de evaluación. RRF sin ponderaciones queda aprobado como algoritmo inicial, con constante configurable 60. La investigación personal continúa independientemente y podrá motivar cambios basados en evidencia; no se presume superioridad híbrida. Ver [diseño de recuperación](architecture/11-hybrid-retrieval.md).
 
 ## Documentación
 - [Contexto](architecture/01-context.md)
@@ -39,6 +39,7 @@ El titular del proyecto realizará la [ruta de investigación sobre recuperació
 - [Diseño de API](architecture/07-api-design.md)
 - [Entorno de desarrollo](architecture/09-development-environment.md)
 - [Configuración centralizada](architecture/10-configuration.md)
+- [Recuperación híbrida](architecture/11-hybrid-retrieval.md)
 - [Investigación personal: recuperación híbrida](research/01-hybrid-retrieval.md)
 - [Decisiones](decisions/README.md)
 - [Cambios](CHANGELOG.md)

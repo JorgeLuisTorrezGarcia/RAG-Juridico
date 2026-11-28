@@ -7,4 +7,4 @@ Decisión: top_k inicial de 10 para cada estrategia (semántica e híbrida), has
 
 Alternativa: conservar 20 por estrategia (hasta 40 registros).
 
-Consecuencias: menos registros y resultados evaluables, pero menor cobertura potencial de artículos relevantes en posiciones inferiores. El top_k de salida no determina necesariamente el tamaño de los conjuntos de candidatos internos de la búsqueda híbrida; sus parámetros siguen pendientes de validación. Los resultados duplicados entre estrategias se conservan como registros independientes. La ausencia de valoración no implica irrelevancia.
+Consecuencias: menos registros y resultados evaluables, pero menor cobertura potencial de artículos relevantes en posiciones inferiores. El top_k de salida no determina necesariamente el tamaño de los conjuntos de candidatos internos de la búsqueda híbrida; la profundidad de candidatos inicial propuesta se documenta en [ADR-015](ADR-015-rrf-hybrid-retrieval.md) y requiere validación. Los resultados duplicados entre estrategias se conservan como registros independientes. La ausencia de valoración no implica irrelevancia.

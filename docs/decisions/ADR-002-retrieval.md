@@ -3,7 +3,7 @@ Estado: aceptado · 2026-11-28. Límites iniciales de recuperación sustituidos 
 
 Contexto: comparar relevancia sobre las mismas preguntas.
 
-Decisión: ejecutar semántica e híbrida, reutilizar embedding y resultados semánticos; hasta 20 por estrategia y top 5 híbrido para una única respuesta. Hasta 20 híbridos evaluables, 5 visibles inicialmente. RRF propuesto, parámetros pendientes.
+Decisión: ejecutar semántica e híbrida, reutilizar embedding y resultados semánticos; hasta 20 por estrategia y top 5 híbrido para una única respuesta. Hasta 20 híbridos evaluables, 5 visibles inicialmente. RRF aprobado posteriormente mediante [ADR-015](ADR-015-rrf-hybrid-retrieval.md).
 
 Alternativas descartadas: selector público de estrategia y dos respuestas generadas.
 

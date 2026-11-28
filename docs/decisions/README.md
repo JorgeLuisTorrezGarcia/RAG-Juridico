@@ -17,3 +17,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [012](ADR-012-uv-development-environment.md) | uv y entorno reproducible | Aceptado; versión de Python por validar |
 | [013](ADR-013-sync-execution.md) | Ejecución síncrona inicial | Aceptado |
 | [014](ADR-014-centralized-settings.md) | Configuración centralizada | Aceptado |
+| [015](ADR-015-rrf-hybrid-retrieval.md) | Recuperación híbrida mediante RRF | Aceptado; parámetros por evaluar |
