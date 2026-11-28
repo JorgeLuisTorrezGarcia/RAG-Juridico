@@ -27,4 +27,4 @@ flowchart TD
 | Consultation | Coordina búsqueda, contexto, generación y registro | No administra corpus |
 | Feedback | Valoración de respuesta y relevancia de artículos | No entrena modelos |
 
-Servicios compartidos sencillos: EmbeddingService, LLMService, PrivacyFilter. Un repositorio, paquetes Python, proceso web y CLI separados; sin microservicios ni abstracciones genéricas prematuras. Los límites de acceso a persistencia y estructura física se detallarán al implementar.
+Servicios compartidos sencillos: EmbeddingService, LLMService, PrivacyFilter. Un repositorio, paquetes Python, proceso web y CLI separados; sin microservicios ni abstracciones genéricas prematuras. La estructura de código por funcionalidad y capas internas está aprobada en [06-project-structure.md](06-project-structure.md). Los módulos colaboran preferentemente mediante servicios; los routers delegan la lógica y los repositorios no dependen de FastAPI. Los detalles transaccionales se definirán al implementar.
