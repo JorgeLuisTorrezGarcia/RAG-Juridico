@@ -30,3 +30,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [025](ADR-025-invalid-citation-retry.md) | Validación de citas y reintento único | Aceptado |
 | [026](ADR-026-insufficient-context.md) | Contexto vacío, insuficiente y diferencias entre fuentes | Aceptado |
 | [027](ADR-027-prompt-injection-defense.md) | Defensa frente a prompt injection | Aceptado |
+| [028](ADR-028-rag-context-structure.md) | Estructura del contexto RAG | Aceptado |
