@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.39 — 2026-11-28
+- Aprobado SSE para comunicar etapas reales y entregar la respuesta jurídica final validada; añadida descripción breve y comparación con polling y WebSockets en ADR-041.
+- Propuesta de fetch sobre POST existente; contrato de eventos, integración síncrona, desconexiones, tiempos y pruebas pendientes. No se transmiten tokens sin validar. Sin implementación ni cambios de esquema o nuevos endpoints.
+
 ## 0.2.38 — 2026-11-28
 - Aprobado mostrar etapas reales de búsqueda, generación y verificación, indicador de carga indeterminado y bloqueo temporal del botón de búsqueda, sin porcentajes ni estimaciones inventadas. Añadido ADR-040.
 - Transporte de eventos, contrato HTTP, errores, desconexiones y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.

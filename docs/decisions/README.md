@@ -43,3 +43,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [038](ADR-038-answer-utility-feedback.md) | Valoración de utilidad de la respuesta | Aceptado |
 | [039](ADR-039-minimal-search-interface.md) | Interfaz principal de búsqueda minimalista | Aceptado |
 | [040](ADR-040-consultation-progress.md) | Progreso real de procesamiento de consultas | Aceptado |
+| [041](ADR-041-sse-consultation-progress.md) | Server-Sent Events para progreso de consultas | Aceptado |
