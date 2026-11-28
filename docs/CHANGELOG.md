@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.25 — 2026-11-28
+- Aprobada protección frente a prompt injection directa e indirecta en tres niveles: entrada y separación de datos, instrucciones de sistema, validación de salida y aislamiento del modelo. Sin detector especializado ni listas de palabras prohibidas inicialmente. Añadido ADR-027 y actualizado borrador del prompt.
+- Pendientes límites de entrada, serialización, presentación segura y pruebas específicas; no se garantiza inmunidad ni se ha implementado o probado la defensa.
+
 ## 0.2.24 — 2026-11-28
 - Aprobado mensaje predeterminado sin llamar al LLM ante recuperación exitosa sin contexto; respuesta parcial fundamentada y descripción de posibles diferencias entre fuentes sin resolver contradicciones normativas automáticamente. Añadido ADR-026 y actualizado el borrador del prompt.
 - Detector de contradicciones fuera del MVP; estados, métricas y contratos de error pendientes de concreción. Sin implementación ni pruebas.
