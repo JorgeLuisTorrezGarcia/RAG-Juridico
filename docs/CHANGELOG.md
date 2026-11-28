@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.6 — 2026-11-28
+- Aprobados los contratos de los tres endpoints de Feedback: valoración binaria de respuesta y artículo, registro de visualizaciones por result_ids, Authorization Bearer, unicidad de valoraciones y primera fecha de exposición. Sin comentarios ni estrellas.
+- Registrados códigos HTTP acordados y nota de revisión sobre 201 en creación mediante PUT. Contrato detallado de Consultation y detalles de implementación pendientes.
+
 ## 0.2.5 — 2026-11-28
 - Aprobado token de feedback firmado, con vigencia inicial configurable de una hora (3600 segundos) desde su emisión y sin tabla adicional de tokens. La validación de firma, vencimiento y consulta asociada será obligatoria. Formato y detalles técnicos pendientes; sin implementación.
 

@@ -1,6 +1,6 @@
 # Diseño de la API REST
 
-Versión 0.1.2 — alcance, rutas, separación de datos públicos y experimentales y vigencia del token aprobados el 2026-11-28; contratos detallados pendientes.
+Versión 0.1.3 — alcance, rutas, separación de datos públicos y experimentales, vigencia del token y contratos de Feedback aprobados el 2026-11-28; contrato detallado de Consultation pendiente.
 
 | Método | Ruta | Módulo | Responsabilidad |
 |---|---|---|---|
@@ -17,10 +17,52 @@ Consultation recibe únicamente la pregunta. Su respuesta pública contiene el i
 
 ## Autorización anónima
 
-Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. Se aprueba un token firmado con vigencia inicial configurable de una hora (3600 segundos) desde su emisión, sin necesidad de una tabla adicional. Validar firma, expiración y asociación con la consulta en cada operación protegida. Al expirar no se aceptan nuevas valoraciones, modificaciones ni registros de visualización con ese token; se conservan las valoraciones previamente registradas conforme a la política de retención. El formato, algoritmo de firma, transmisión y detalles de gestión de claves quedan pendientes de diseño. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
+Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. Se aprueba un token firmado con vigencia inicial configurable de una hora (3600 segundos) desde su emisión, sin necesidad de una tabla adicional. Validar firma, expiración y asociación con la consulta en cada operación protegida. Al expirar no se aceptan nuevas valoraciones, modificaciones ni registros de visualización con ese token; se conservan las valoraciones previamente registradas conforme a la política de retención. El token se transmite en la cabecera Authorization: Bearer <feedback_token>. El formato, algoritmo de firma y detalles de gestión de claves quedan pendientes de diseño. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
 
 ## Convenciones
 
-JSON, recursos en plural, prefijo /api/v1, validación Pydantic, documentación OpenAPI/Swagger durante desarrollo. PUT crea o reemplaza la valoración única por respuesta o resultado; repetir la misma valoración no duplica registros. Las visualizaciones deben poder repetirse sin alterar la fecha de primera exposición; el contrato y la forma de medir exposición quedan pendientes. No confundir entrega de resultados al navegador con visualización efectiva ni con lectura. La ausencia de valoración no implica irrelevancia.
+JSON, recursos en plural, prefijo /api/v1, validación Pydantic, documentación OpenAPI/Swagger durante desarrollo. PUT crea o reemplaza la valoración única por respuesta o resultado; repetir la misma valoración no duplica registros. Las visualizaciones pueden repetirse sin alterar la fecha de primera exposición (displayed_at); los detalles técnicos de medición en el navegador quedan pendientes. No confundir entrega de resultados al navegador con visualización efectiva ni con lectura. La ausencia de valoración no implica irrelevancia.
 
-Pendientes: esquemas de entrada/salida, campos obligatorios, errores y códigos HTTP, formato, transmisión y gestión de claves del token, reglas de exposición, validación, límites de solicitudes y política de acceso a documentación de infraestructura en producción. No se ha implementado la API.
+## Contratos de Feedback (aprobados)
+
+Las tres operaciones requieren Authorization: Bearer <feedback_token> y Content-Type: application/json. Validar firma, vigencia y asociación del token con la consulta. No incluir el token en URLs ni logs.
+
+### PUT /api/v1/consultations/{id}/feedback
+
+```json
+{"is_useful": true}
+```
+
+Booleano obligatorio: true (útil) o false (no útil). Crear o actualizar la valoración única en answer_feedback. Repetir no duplica registros.
+
+### PUT /api/v1/consultations/{id}/articles/{result_id}/feedback
+
+```json
+{"is_relevant": true}
+```
+
+Booleano obligatorio: true (relevante) o false (irrelevante). Crear o actualizar la valoración única en article_feedback. result_id debe corresponder a un resultado híbrido de la consulta autorizada y conserva el vínculo con la versión exacta del artículo. No evaluado es ausencia de registro, no false. No habrá comentarios, estrellas ni escalas numéricas en el MVP.
+
+### POST /api/v1/consultations/{id}/impressions
+
+```json
+{"result_ids": [101, 102, 103]}
+```
+
+La interfaz informa automáticamente de los resultados visibles en pantalla, no solo recibidos o desplegados. Validar pertenencia de todos los identificadores a la consulta y recuperación híbrida. Actualizar retrieval_results.displayed_at únicamente si todavía es nulo, usando tiempo del servidor; conservar la primera fecha. No requiere tabla adicional. Una impresión es una señal de exposición reportada por el cliente, no prueba de lectura. Umbral de visibilidad, duración y agrupación de eventos se detallarán al implementar.
+
+### Códigos HTTP de Feedback
+
+| Código | Significado |
+|---|---|
+| 204 | Operación exitosa sin cuerpo (para los PUT, véase nota de compatibilidad HTTP). |
+| 401 | Token ausente, inválido o expirado. |
+| 403 | Token no autorizado para la consulta. |
+| 404 | Recurso inexistente o resultado ajeno a la consulta autorizada. |
+| 422 | Datos inválidos. |
+| 429 | Límite de solicitudes superado. |
+| 500 | Error interno. |
+
+Nota de compatibilidad HTTP pendiente de revisión: si el PUT crea por primera vez el recurso de valoración, la semántica HTTP prescribe 201 Created; el contrato aprobado inicialmente propone 204 uniforme. Resolver esta distinción antes de implementar, sin alterar la regla de unicidad.
+
+Pendientes: contrato JSON detallado de Consultation, formato y gestión de claves del token, detalle de medición de exposición, restricciones SQL de unicidad y transacciones, límites de solicitudes y acceso a documentación de infraestructura en producción. No se ha implementado la API.
