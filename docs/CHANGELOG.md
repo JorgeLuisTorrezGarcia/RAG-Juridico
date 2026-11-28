@@ -1,5 +1,8 @@
 # Cambios de documentación
 
+## 0.2.2 — 2026-11-28
+- Aprobado que únicamente Consultation y Feedback expongan endpoints públicos de negocio; Knowledge y Retrieval internos e Ingestion por CLI. Contratos HTTP concretos pendientes.
+
 ## 0.2.1 — 2026-11-28
 - Aprobada la estructura del código con layout src, módulos por funcionalidad y capas internas según necesidad.
 - Adoptados PEP 8, type hints, Ruff, Pytest, pyproject.toml y entorno virtual; documentación y ADR-008 añadidos. Sin código de aplicación todavía.

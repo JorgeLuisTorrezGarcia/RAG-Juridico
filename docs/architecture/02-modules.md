@@ -1,5 +1,5 @@
 # Módulos y responsabilidades
-Versión 0.1.0 — diseño lógico acordado.
+Versión 0.1.1 — diseño lógico y límites de acceso público aprobados.
 
 ```mermaid
 flowchart TD
@@ -26,5 +26,17 @@ flowchart TD
 | Retrieval | Recuperación semántica/híbrida, rankings y ejecuciones | No genera respuestas |
 | Consultation | Coordina búsqueda, contexto, generación y registro | No administra corpus |
 | Feedback | Valoración de respuesta y relevancia de artículos | No entrena modelos |
+
+## Límites de acceso aprobados
+
+| Módulo | Acceso |
+|---|---|
+| Knowledge | Interno |
+| Ingestion | CLI manual |
+| Retrieval | Interno |
+| Consultation | API pública de negocio |
+| Feedback | API pública de negocio |
+
+La interfaz web es pública; rutas de infraestructura y documentación OpenAPI se decidirán por separado. No habrá endpoints públicos de administración, recuperación directa o historial. Los contratos HTTP concretos siguen pendientes.
 
 Servicios compartidos sencillos: EmbeddingService, LLMService, PrivacyFilter. Un repositorio, paquetes Python, proceso web y CLI separados; sin microservicios ni abstracciones genéricas prematuras. La estructura de código por funcionalidad y capas internas está aprobada en [06-project-structure.md](06-project-structure.md). Los módulos colaboran preferentemente mediante servicios; los routers delegan la lógica y los repositorios no dependen de FastAPI. Los detalles transaccionales se definirán al implementar.
