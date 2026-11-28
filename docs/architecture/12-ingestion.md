@@ -1,5 +1,5 @@
 # Ingestión y validación del corpus jurídico
-Versión 0.1.2 — 2026-11-28. Modos de ejecución, reglas básicas del parser, formato JSON de metadatos y política de actualización y bajas aprobados. Sin implementación.
+Versión 0.1.3 — 2026-11-28. Modos de ejecución, reglas básicas del parser, formato JSON de metadatos, política de actualización y bajas y chunking por artículo completo aprobados. Sin implementación.
 
 ## Entrada
 Una carpeta por normativa, un archivo metadata.json con metadatos generales (identificador estable, nombre, tipo y URL oficial) y un archivo Markdown UTF-8 por artículo. El corpus no se ha inspeccionado en su totalidad. No exigir reescritura del formato existente.
@@ -50,7 +50,7 @@ No se requieren metadatos individuales adicionales ni se modifica el Markdown or
 - Resolver documento y artículo por identidad estable; comparar hash SHA-256 de contenido y metadatos versionados relevantes.
 - Para nuevos o modificados, generar embedding y persistir versión mediante Knowledge. Activar nueva versión y desactivar la anterior en una transacción; no sustituir la versión activa si falla generación o persistencia.
 - Omitir sin cambios cuando sean compatibles el modelo y los parámetros de embeddings. Conservar versiones históricas.
-- Un embedding por artículo inicialmente, sujeto al límite real del modelo; detectar artículos demasiado largos y reportarlos sin truncamiento silencioso. Estrategia para casos largos y cambios de modelo pendiente.
+- Un embedding por versión de artículo completo; aplicar la política de longitud descrita a continuación.
 - No eliminar ni desactivar automáticamente artículos por ausencia de archivo. Un archivo inválido o una carga parcial no equivale a derogación ni a desaparición autorizada.
 
 ## Política de actualización y bajas (aprobada)
@@ -70,6 +70,16 @@ Propuesta operativa para implementar: comando CLI administrativo explícito con 
 El modo validación sigue siendo estructural y no depende de consultar la BD. Las advertencias por archivos ausentes respecto de la BD corresponden a la reconciliación de una ingestión de alcance completo o a una comprobación administrativa de solo lectura que se diseñará por separado.
 
 Véase [ADR-018](../decisions/ADR-018-article-lifecycle.md).
+
+## Chunking por artículo completo (aprobado)
+
+- Cada artículo constituye una unidad de recuperación y cada versión indexada tiene un solo embedding. No dividir por incisos, párrafos ni ventanas de tamaño fijo en el MVP. Conservar juntos número, título (si existe), cuerpo completo y sus subdivisiones jurídicas. No añadir tabla de chunks; el modelo existente de article_versions es suficiente.
+- Comprobar la longitud de la entrada efectiva con el límite y tokenización reales del modelo de embeddings; no asumir que caracteres o palabras equivalen a tokens. Si la API admite control de truncamiento, desactivarlo y comprobar el resultado. Un artículo que exceda el límite debe reportarse para revisión, sin recortar ni fragmentar automáticamente, y sin persistir una versión incompleta. Si ya existe una versión activa, conservarla ante el fallo y advertirlo. La estrategia alternativa para excepciones se decidirá después de medir el corpus.
+- Propuesta técnica de entrada al embedding: encabezado contextual con nombre de norma, número y título, seguido del cuerpo completo, sin modificar el texto jurídico almacenado. La serialización exacta y su versión, así como la incidencia de cambios de metadatos o modelo en el hash y reindexación, deberán definirse y probarse.
+- La capacidad del modelo de embeddings es distinta del presupuesto de contexto del LLM. No garantizar que cinco artículos completos quepan en el prompt; definir una política separada de presupuesto de generación, sin omisiones silenciosas.
+- Validación estructural sin inferencia: puede incluir diagnóstico de tamaños y, cuando exista un tokenizador compatible local, recuento de tokens; la comprobación definitiva de capacidad se realiza antes/durante la ingestión. No se ha medido el corpus ni verificado el modelo definitivo.
+
+Véase [ADR-019](../decisions/ADR-019-article-level-chunking.md).
 
 ## Salida
 Informe de ejecución con archivos válidos, advertencias, errores y (solo ingestión) artículos nuevos, modificados, omitidos y fallidos. El formato de informe, nombres concretos de comandos y reglas de reconciliación se definirán después. La validación estructural no certifica vigencia ni fidelidad jurídica.

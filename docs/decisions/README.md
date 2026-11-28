@@ -21,3 +21,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [016](ADR-016-ingestion-modes.md) | Parser y modos de ingestión | Aceptado |
 | [017](ADR-017-document-metadata-json.md) | Metadatos de normativa en JSON | Aceptado |
 | [018](ADR-018-article-lifecycle.md) | Actualización y bajas manuales de artículos | Aceptado |
+| [019](ADR-019-article-level-chunking.md) | Chunking por artículo completo | Aceptado |

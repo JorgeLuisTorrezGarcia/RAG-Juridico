@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.17 — 2026-11-28
+- Aprobado chunking por artículo completo, un embedding por versión, sin división automática ni truncamiento silencioso. Añadido ADR-019; se mantienen ocho tablas.
+- Pendientes capacidad efectiva del modelo, análisis de longitudes, estrategia de excepciones y presupuesto del prompt; sin implementación ni pruebas.
+
 ## 0.2.16 — 2026-11-28
 - Aprobada política de artículos nuevos, modificados, sin cambios y ausentes. Ausencia no causa desactivación; baja manual y explícita, conservando versiones históricas. Añadido ADR-018.
 - Comandos administrativos, reconciliación, reactivación y registro operativo pendientes de concreción; no se ha modificado el corpus ni ejecutado bajas.
