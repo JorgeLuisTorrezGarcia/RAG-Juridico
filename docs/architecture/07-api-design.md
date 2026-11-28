@@ -1,6 +1,6 @@
 # Diseño de la API REST
 
-Versión 0.1.0 — alcance y rutas aprobados el 2026-11-28; contratos detallados pendientes.
+Versión 0.1.1 — alcance, rutas y separación de datos públicos y experimentales aprobados el 2026-11-28; contratos detallados pendientes.
 
 | Método | Ruta | Módulo | Responsabilidad |
 |---|---|---|---|
@@ -10,6 +10,10 @@ Versión 0.1.0 — alcance y rutas aprobados el 2026-11-28; contratos detallados
 | POST | /api/v1/consultations/{id}/impressions | Feedback (asignación propuesta) | Registrar resultados realmente mostrados por la interfaz. |
 
 Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. La consulta devuelve hasta 10 resultados híbridos, con los primeros 5 visibles inicialmente y utilizados como contexto; desplegar los restantes no necesita otro endpoint. No exponer resultados semánticos experimentales, historial de consultas ni administración de corpus.
+
+## Separación de datos públicos y experimentales (aprobada)
+
+Consultation recibe únicamente la pregunta. Su respuesta pública contiene el identificador de la consulta, respuesta generada, hasta 10 resultados híbridos, identificación de hasta 5 artículos usados como contexto y token temporal. No se exponen puntuaciones de similitud, tiempos de procesamiento, resultados semánticos ni configuración experimental; se conservan internamente para investigación. Los esquemas públicos de Pydantic serán explícitos y separados de los modelos ORM y registros experimentales. Los nombres de campos, tipos, límites y manejo de errores quedan pendientes de aprobación.
 
 ## Autorización anónima
 

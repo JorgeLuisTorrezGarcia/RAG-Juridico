@@ -1,5 +1,8 @@
 # Cambios de documentación
 
+## 0.2.4 — 2026-11-28
+- Aprobada la separación entre la respuesta pública de Consultation y los datos experimentales internos. La entrada contiene únicamente la pregunta; la salida contiene respuesta, identificador, resultados híbridos, identificación del contexto y token temporal. Contratos JSON detallados pendientes.
+
 ## 0.2.3 — 2026-11-28
 - Aprobados cuatro endpoints públicos de negocio bajo /api/v1, respuesta inicial con todos los resultados híbridos y token temporal por consulta para autorizar feedback y visualizaciones.
 - Añadidos diseño de API y ADR-009. Contratos JSON, códigos HTTP y detalles de autorización pendientes; sin implementación.
