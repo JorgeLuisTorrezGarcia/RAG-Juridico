@@ -28,3 +28,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [023](ADR-023-source-identifiers.md) | Citación mediante identificadores temporales de fuentes | Aceptado |
 | [024](ADR-024-flexible-answer-structure.md) | Estructura flexible de respuestas jurídicas | Aceptado |
 | [025](ADR-025-invalid-citation-retry.md) | Validación de citas y reintento único | Aceptado |
+| [026](ADR-026-insufficient-context.md) | Contexto vacío, insuficiente y diferencias entre fuentes | Aceptado |

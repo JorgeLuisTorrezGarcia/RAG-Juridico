@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.24 — 2026-11-28
+- Aprobado mensaje predeterminado sin llamar al LLM ante recuperación exitosa sin contexto; respuesta parcial fundamentada y descripción de posibles diferencias entre fuentes sin resolver contradicciones normativas automáticamente. Añadido ADR-026 y actualizado el borrador del prompt.
+- Detector de contradicciones fuera del MVP; estados, métricas y contratos de error pendientes de concreción. Sin implementación ni pruebas.
+
 ## 0.2.23 — 2026-11-28
 - Aprobado un único reintento automático ante referencias inválidas, usando el mismo contexto; si persisten, descartar la salida y devolver mensaje controlado. Máximo dos generaciones bajo esta política, una respuesta pública. Añadido ADR-025.
 - Persistencia de intentos, códigos HTTP, citas ausentes, presupuesto temporal y validación semántica pendientes; sin implementación ni pruebas.
