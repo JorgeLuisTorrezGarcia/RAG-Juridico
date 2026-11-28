@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.42 — 2026-11-28
+- Aprobada política de desconexión SSE: cancelar consultas abandonadas cuando sea posible, conservar resultados completos ya persistidos y registrar únicamente datos mínimos de interrupción; no guardar respuestas parciales ni reanudar SSE. Añadido ADR-044.
+- Pendientes mecanismo de cancelación, verificación con Ollama, campos mínimos y pruebas. Sin implementación, nuevos endpoints ni cambios de esquema.
+
 ## 0.2.41 — 2026-11-28
 - Aprobada organización JSON de datos SSE en tres familias: progreso, finalización con resultado validado y error seguro. Añadido ADR-043 y ejemplos ilustrativos.
 - Esquemas exactos, contrato de Consultation, negociación HTTP, catálogo de errores y desconexiones pendientes. Sin implementación, pruebas, nuevos endpoints ni cambios al esquema.
