@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.10 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.11 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -146,11 +146,19 @@ La respuesta visible contiene referencias numéricas clicables junto a las afirm
 
 Propuesta técnica: conservar los identificadores [F1]…[Fn] en la respuesta Markdown filtrada y validada, y asociarlos con sus resultados híbridos exactos mediante el mapa construido por el backend. Mostrar el número correspondiente (por ejemplo [1] para [F1]); una referencia repetida mantiene el mismo destino. No asumir que el número visible equivale a la posición original en el ranking híbrido. Generar los controles de cita desde referencias validadas, no desde HTML ni enlaces arbitrarios del LLM; los enlaces oficiales se obtienen del corpus y deben validarse para presentación segura. No realizar sustituciones globales inseguras sobre el HTML ni interpretar como citas los fragmentos de código o texto escapado sin una regla explícita.
 
-Todas las referencias deben ser accesibles con teclado y permitir consultar la fuente correspondiente aun si el resultado está en la sección inicialmente plegada. Se propone un panel de detalle en la misma página; el diseño concreto (panel, ventana emergente o expansión del resultado), accesibilidad, medición de exposición efectiva y relación con el feedback se concretarán con el diseño de la interfaz. Abrir una cita no implica automáticamente haber leído o valorado el artículo. La vista no debe presentar una cita válida como prueba de que la interpretación jurídica es correcta o la norma está vigente.
+Todas las referencias deben ser accesibles con teclado y permitir consultar la fuente correspondiente aun si el resultado está en la sección inicialmente plegada. Se aprueba un panel lateral en computadoras y una ventana modal en móviles, conforme a ADR-034. Accesibilidad, medición de exposición efectiva y relación con el feedback requieren pruebas y concreción. Abrir una cita no implica automáticamente haber leído o valorado el artículo. La vista no debe presentar una cita válida como prueba de que la interpretación jurídica es correcta o la norma está vigente.
 
 El contrato JSON público para transportar la correspondencia entre identificadores y resultados, la estrategia exacta de renderizado y las pruebas siguen pendientes. No se modifican tablas ni endpoints en este ADR.
 
 Véase [ADR-033](../decisions/ADR-033-interactive-citations.md).
+
+## Detalle adaptable de las citas (aprobado)
+
+Al activar una cita numérica, mostrar el mismo artículo completo y enlace oficial sin abandonar la consulta. En computadoras, presentar el detalle en un panel lateral junto a la respuesta; en móviles, utilizar un modal con desplazamiento interno para artículos extensos. Conservar la posición de lectura y permitir cerrar el detalle o cambiar a otra fuente. Reutilizar los datos de Consultation y un mismo componente lógico; no repetir la recuperación ni la generación al abrir una cita. Implementar con Jinja2, Tailwind CSS y JavaScript, sin framework adicional.
+
+Como pautas técnicas para el diseño posterior: acceso por teclado, etiquetas accesibles, cierre explícito y por Escape, devolución del foco al control de cita, gestión del foco en el modal y prevención del desplazamiento de fondo cuando corresponda. No confundir abrir un detalle con leer, valorar o registrar exposición efectiva. Renderizar el contenido jurídico como texto seguro y los enlaces desde datos verificados. El punto de corte responsive, tamaño del panel/modal, comportamiento en tabletas y medición de exposición quedan pendientes; no se cambia el contrato API ni el esquema de datos.
+
+Véase [ADR-034](../decisions/ADR-034-responsive-citation-detail.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.

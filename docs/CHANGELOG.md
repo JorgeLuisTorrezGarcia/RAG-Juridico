@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.32 — 2026-11-28
+- Aprobado detalle de citas en panel lateral para computadoras y modal para móviles, conservando artículo completo, enlace oficial y posición de lectura. Añadido ADR-034.
+- Punto de corte responsive, accesibilidad, dimensiones, medición de exposición y pruebas pendientes. Sin implementación ni cambios de esquema o API.
+
 ## 0.2.31 — 2026-11-28
 - Aprobadas citas numéricas clicables dentro de la respuesta, vinculadas con el artículo completo y enlace oficial mediante referencias verificadas por el backend. Añadido ADR-033.
 - Diseño visual concreto, contrato JSON del mapa de citas, renderizado, medición de exposición y pruebas pendientes; sin implementación ni cambios al esquema.
