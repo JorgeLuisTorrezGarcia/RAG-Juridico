@@ -25,3 +25,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [020](ADR-020-bge-m3-embeddings.md) | BGE-M3 como modelo de embeddings | Aceptado; pruebas locales pendientes |
 | [021](ADR-021-qwen3-generation.md) | Qwen3 4B como único LLM inicial | Aceptado; pruebas locales pendientes |
 | [022](ADR-022-strict-grounding.md) | Fundamentación jurídica estricta | Aceptado |
+| [023](ADR-023-source-identifiers.md) | Citación mediante identificadores temporales de fuentes | Aceptado |

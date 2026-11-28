@@ -13,7 +13,7 @@ Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y
 
 ## Separación de datos públicos y experimentales (aprobada)
 
-Consultation recibe únicamente la pregunta. Su respuesta pública contiene el identificador de la consulta, respuesta generada, hasta 10 resultados híbridos, identificación de hasta 5 artículos usados como contexto y token temporal. No se exponen puntuaciones de similitud, tiempos de procesamiento, resultados semánticos ni configuración experimental; se conservan internamente para investigación. Los esquemas públicos de Pydantic serán explícitos y separados de los modelos ORM y registros experimentales. Los nombres de campos, tipos, límites y manejo de errores quedan pendientes de aprobación.
+Consultation recibe únicamente la pregunta. Su respuesta pública contiene el identificador de la consulta, respuesta generada, hasta 10 resultados híbridos, identificación de hasta 5 artículos usados como contexto y token temporal. No se exponen puntuaciones de similitud, tiempos de procesamiento, resultados semánticos ni configuración experimental; se conservan internamente para investigación. Los esquemas públicos de Pydantic serán explícitos y separados de los modelos ORM y registros experimentales. Los nombres de campos, tipos, límites y manejo de errores quedan pendientes de aprobación. La citación mediante identificadores temporales verificados por el backend se aprobó en [ADR-023](../decisions/ADR-023-source-identifiers.md); su representación pública se concretará en el contrato detallado, sin nuevos endpoints aprobados.
 
 ## Autorización anónima
 

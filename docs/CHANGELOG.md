@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.21 — 2026-11-28
+- Aprobada citación mediante identificadores temporales F1–F5 asignados a fuentes efectivamente enviadas a Qwen3 y verificados por el backend; resolución de referencias y enlaces desde registros del corpus. Añadido ADR-023 y actualizado el borrador del prompt.
+- Notación, persistencia de correspondencia, representación pública y manejo de referencias inválidas requieren concreción; sin implementación, cambios de esquema ni pruebas.
+
 ## 0.2.20 — 2026-11-28
 - Aprobada fundamentación jurídica exclusiva en el contexto recuperado y reconocimiento explícito de evidencia insuficiente; no completar con conocimientos jurídicos del entrenamiento. ADR-022 y borrador documental del prompt añadidos.
 - Citación, estructura, construcción del contexto, seguridad y validación de salida pendientes de diseño; sin implementación ni pruebas.
