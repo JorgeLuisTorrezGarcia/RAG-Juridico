@@ -4,8 +4,9 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | ADR | Decisión | Estado |
 |---|---|---|
 | [001](ADR-001-monolith.md) | Monolito modular | Aceptado |
-| [002](ADR-002-retrieval.md) | Doble recuperación y respuesta única | Aceptado |
+| [002](ADR-002-retrieval.md) | Doble recuperación y respuesta única | Aceptado; límites actualizados por ADR-007 |
 | [003](ADR-003-ingestion.md) | Ingestión manual versionada | Aceptado |
 | [004](ADR-004-privacy-feedback.md) | Acceso anónimo, privacidad y feedback | Aceptado |
 | [005](ADR-005-local-inference.md) | Inferencia local | Aceptado |
 | [006](ADR-006-query-traceability.md) | Estados y versiones de prompt | Aceptado |
+| [007](ADR-007-retrieval-limits.md) | Top 10 por estrategia, top 5 de contexto | Aceptado |

@@ -1,5 +1,5 @@
 # ADR-002 — Doble recuperación
-Estado: aceptado · 2026-11-28.
+Estado: aceptado · 2026-11-28. Límites iniciales de recuperación sustituidos por [ADR-007](ADR-007-retrieval-limits.md); el resto de la decisión permanece vigente.
 
 Contexto: comparar relevancia sobre las mismas preguntas.
 

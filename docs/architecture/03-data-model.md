@@ -1,5 +1,5 @@
 # Modelo de datos
-Versión 0.1.1 — esquema preliminar; prompt_version y status aprobados.
+Versión 0.2.0 — modelo de datos aprobado para el MVP; DDL definitivo pendiente.
 
 ```mermaid
 erDiagram
@@ -82,7 +82,7 @@ erDiagram
  }
 ```
 ## Reglas
-- Una consulta completada normalmente tiene dos ejecuciones; hasta 20 resultados por estrategia. Pueden repetirse artículos entre estrategias.
+- Una consulta completada normalmente tiene dos ejecuciones; hasta 10 resultados por estrategia (20 registros totales como máximo en la configuración inicial; top_k configurable). Pueden repetirse artículos entre estrategias.
 - Una versión activa como máximo por artículo; activo no significa jurídicamente vigente. Conservar versiones referenciadas.
 - prompt_version identifica una plantilla inmutable versionada en Git; no requiere tabla propia.
 - status solo COMPLETED o FAILED (decisión aprobada). Persistir al finalizar o capturar error, sin PROCESSING. Fallos abruptos pueden no quedar registrados; answer y tiempos parciales admiten ausencia cuando corresponda (propuesta).
@@ -90,4 +90,4 @@ erDiagram
 - Ausencia de fila de feedback significa no evaluado; no equivale a irrelevante. Registrar qué resultados se usaron como contexto y cuáles se mostraron.
 - Pregunta y respuesta persistidas filtradas; no historial público.
 
-Pendientes: revisión tabla por tabla, nulabilidad, unicidad, índices, dimensiones vectoriales, política de borrado/retención, autorización de feedback anónimo, evaluación experta y estrategia de cambio de modelo de embeddings. No es DDL definitivo.
+Pendientes de diseño físico: nulabilidad, unicidad, índices, dimensiones vectoriales, política de borrado/retención, autorización de feedback anónimo, evaluación experta y estrategia de cambio de modelo de embeddings. No es DDL definitivo.

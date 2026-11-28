@@ -1,5 +1,10 @@
 # Cambios de documentación
 
+## 0.2.0 — 2026-11-28
+- Aprobados el modelo de datos de ocho tablas, los diagramas de secuencia y el despliegue inicial local.
+- Top 10 por estrategia, hasta 20 registros totales por consulta, top 5 híbrido para generación y visualización inicial, hasta 10 híbridos evaluables; top_k configurable. ADR-007 actualiza los límites de ADR-002.
+- DDL, índices, restricciones, modelos definitivos, API, privacidad/retención, pruebas y publicación segura siguen pendientes.
+
 ## 0.1.1 — 2026-11-28
 - Aprobado conservar prompt_version y limitar status a COMPLETED/FAILED; persistencia al finalizar o capturar error.
 - Modelo de datos actualizado; revisión detallada aún pendiente.

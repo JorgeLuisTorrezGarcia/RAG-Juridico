@@ -1,5 +1,5 @@
 # Despliegue inicial
-Versión 0.1.0 — desarrollo local acordado; publicación pendiente.
+Versión 0.2.0 — diagrama de despliegue inicial local aprobado; publicación pendiente.
 
 ```mermaid
 flowchart TD

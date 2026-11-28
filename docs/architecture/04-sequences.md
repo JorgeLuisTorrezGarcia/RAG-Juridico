@@ -1,5 +1,5 @@
 # Flujos principales
-Versión 0.1.0 — propuesta de secuencias de alto nivel basada en el alcance acordado.
+Versión 0.2.0 — secuencias de alto nivel aprobadas para el MVP.
 
 ```mermaid
 sequenceDiagram
@@ -13,11 +13,11 @@ sequenceDiagram
  C->>R: Recuperar artículos
  R->>O: Embedding de consulta (una vez)
  R->>DB: Búsqueda semántica y textual
- R-->>C: Top 20 semántico y top 20 híbrido
+ R-->>C: Top 10 semántico y top 10 híbrido
  C->>O: Generar con top 5 híbrido
  O-->>C: Respuesta
  C->>DB: Persistir consulta filtrada y trazabilidad
- C-->>U: Respuesta y 5 artículos, desplegable hasta 20
+ C-->>U: Respuesta y 5 artículos, desplegable hasta 10
  opt Feedback voluntario
  U->>F: Valoración de respuesta o artículo
  F->>DB: Registrar valoración
