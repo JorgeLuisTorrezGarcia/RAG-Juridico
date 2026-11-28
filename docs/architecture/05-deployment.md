@@ -13,3 +13,5 @@ flowchart TD
  D[Dataset Markdown] --> I
 ```
 Tres componentes de infraestructura locales: aplicación web, PostgreSQL y Ollama; CLI ejecutada aparte bajo demanda. Modelos configurables y pendientes de pruebas. No requiere Docker inicialmente. Separar procesos no elimina competencia de CPU, RAM, GPU y DB; limitar lotes y concurrencia, cargar inicialmente antes de publicar. Pendientes: pruebas de capacidad, copias de seguridad, límites de solicitudes, HTTPS y mecanismo de publicación segura. No exponer directamente PostgreSQL ni Ollama a Internet.
+
+ADR-046: desplegar inicialmente un único worker/proceso web para garantizar que la cola FIFO en memoria y límites sean globales para la aplicación. Antes de escalar a múltiples workers, incorporar coordinación global y probar cancelación, latidos, buffering y disponibilidad de feedback. No exponer Ollama ni PostgreSQL directamente.

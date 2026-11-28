@@ -1,5 +1,5 @@
 # Configuración centralizada
-Versión 0.1.0 — 2026-11-28. Diseño aprobado; implementación pendiente.
+Versión 0.1.1 — 2026-11-28. Diseño aprobado; implementación pendiente.
 
 ## Organización
 Pydantic Settings en src/rag_juridico/core/config.py. Una instancia validada por proceso, accesible mediante inyección de dependencias o composición; los módulos no leen el entorno directamente. Prefijo RAG_. En desarrollo, .env local excluido de Git; en producción, variables suministradas por el entorno, con prioridad sobre .env. Versionar .env.example sin credenciales. Evitar secretos en logs, errores y representaciones de configuración; SecretStr reduce exposición accidental, no cifra ni sustituye gestión de secretos.
@@ -41,6 +41,12 @@ RAG_HYBRID_CANDIDATE_K=20
 # CONSULTATION
 RAG_PROMPT_VERSION=legal_answer_v1
 RAG_MAX_CONCURRENT_GENERATIONS=1
+RAG_GENERATION_QUEUE_CAPACITY=3
+RAG_GENERATION_QUEUE_TIMEOUT_SECONDS=120
+RAG_MAX_INFLIGHT_CONSULTATIONS=8
+RAG_MAX_QUESTION_CHARS=2000
+RAG_MAX_REQUEST_BODY_BYTES=16384
+RAG_SSE_HEARTBEAT_SECONDS=15
 RAG_EMBEDDING_TIMEOUT_SECONDS=60
 RAG_GENERATION_TIMEOUT_SECONDS=300
 
@@ -52,7 +58,7 @@ RAG_FEEDBACK_TOKEN_SECRET=
 RAG_CORPUS_PATH=./data/corpus
 ```
 
-Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. BGE-M3 queda aprobado como modelo inicial y 1024 como dimensión nominal del diseño, pendiente de verificar en Ollama local. Qwen3 4B cuantizado vía Ollama es el modelo generativo inicial aprobado (RAG_GENERATION_MODEL=qwen3:4b); verificar digest, cuantización y parámetros efectivos. Gemini queda fuera del MVP. Los parámetros iniciales de generación de ADR-030 son configurables y deben mapearse explícitamente a Ollama; think es un campo superior de la solicitud, no parte de options. Una generación simultánea es el valor inicial aprobado en ADR-045 (nombre de variable ilustrativo RAG_MAX_CONCURRENT_GENERATIONS, que sustituye la propuesta RAG_MAX_CONCURRENT_CONSULTATIONS para distinguir consulta y generación); capacidad de cola y tiempo máximo de espera serán configurables, con nombres y valores aún pendientes. Timeouts de 60/300 segundos siguen provisionales, no resultados medidos. Ver [diseño de generación](14-generation-model.md). Ver [diseño de embeddings](13-embedding-model.md). RRF sin ponderaciones y constante 60 aprobados; profundidad interna inicial propuesta de 20 por ranking, configurable y pendiente de pruebas. Validar RRF_K > 0 y HYBRID_CANDIDATE_K >= RETRIEVAL_TOP_K. Ver [diseño de recuperación](11-hybrid-retrieval.md). La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
+Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. BGE-M3 queda aprobado como modelo inicial y 1024 como dimensión nominal del diseño, pendiente de verificar en Ollama local. Qwen3 4B cuantizado vía Ollama es el modelo generativo inicial aprobado (RAG_GENERATION_MODEL=qwen3:4b); verificar digest, cuantización y parámetros efectivos. Gemini queda fuera del MVP. Los parámetros iniciales de generación de ADR-030 son configurables y deben mapearse explícitamente a Ollama; think es un campo superior de la solicitud, no parte de options. Una generación simultánea es el valor inicial aprobado en ADR-045 (nombre de variable ilustrativo RAG_MAX_CONCURRENT_GENERATIONS, que sustituye la propuesta RAG_MAX_CONCURRENT_CONSULTATIONS para distinguir consulta y generación); ADR-046 y ADR-047 fijan capacidad de cola 3, espera acumulada 120 s, máximo 8 consultas en curso, timeouts de 60/300 s (generación por intento), pregunta de hasta 2000 caracteres, cuerpo 16 KiB y latidos SSE cada 15 s. Son valores iniciales de diseño, no resultados medidos. Ver [diseño de generación](14-generation-model.md). Ver [diseño de embeddings](13-embedding-model.md). RRF sin ponderaciones y constante 60 aprobados; profundidad interna inicial propuesta de 20 por ranking, configurable y pendiente de pruebas. Validar RRF_K > 0 y HYBRID_CANDIDATE_K >= RETRIEVAL_TOP_K. Ver [diseño de recuperación](11-hybrid-retrieval.md). La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
 
 ## Validación
 - URL de base de datos obligatoria para la aplicación, válida y con credenciales protegidas; clave de firma obligatoria, aleatoria y de alta entropía para el proceso web. No valores secretos predeterminados. Definir requisitos por proceso para que ingestión no necesite la clave de feedback.
@@ -67,3 +73,5 @@ Persistir parámetros no secretos efectivamente utilizados: modelo de embeddings
 Referencias: [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), [Secret types](https://docs.pydantic.dev/latest/api/types/#pydantic.types.SecretStr).
 
 Pendientes: implementación, pruebas, parámetros definitivos de recuperación, firma y rotación de claves, gestión de secretos en producción y límites de concurrencia medidos.
+
+Validar capacidad de cola no negativa, máximo de consultas en curso al menos igual a generaciones simultáneas, límites de tamaño y tiempos positivos. Ver ADR-046 y ADR-047.

@@ -48,3 +48,5 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [043](ADR-043-sse-json-payloads.md) | Organización JSON de datos de eventos SSE | Aceptado |
 | [044](ADR-044-sse-disconnection-cancellation.md) | Cancelación de consultas abandonadas y desconexiones SSE | Aceptado |
 | [045](ADR-045-generation-concurrency-queue.md) | Cola limitada y concurrencia de generación | Aceptado |
+| [046](ADR-046-generation-queue-limits.md) | Límites operativos de cola y generación | Aceptado |
+| [047](ADR-047-consultation-api-contract.md) | Contrato de Consultation y eventos SSE | Aceptado |

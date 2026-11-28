@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.44 — 2026-11-28
+- Por delegación de diseño, ADR-046 fija cola FIFO local, una generación, tres en espera, máximo 120 s acumulados y ocho consultas en curso.
+- ADR-047 define contrato Consultation, siete eventos SSE, errores, mapa de citas, límites de entrada y corrección 201/204 de feedback. Valores iniciales no medidos; implementación, validación y seguridad pendientes.
+
 ## 0.2.43 — 2026-11-28
 - Aprobada cola de espera limitada y configurable para Qwen3, con una generación simultánea inicial y comunicación real de espera por SSE. Añadido ADR-045; se distingue de un intermediario externo de mensajería.
 - Capacidad, tiempo máximo, disciplina, retirada de solicitudes abandonadas, saturación, contrato SSE de espera y mecanismo de coordinación pendientes. Sin implementación, pruebas ni cambios de esquema o endpoints.

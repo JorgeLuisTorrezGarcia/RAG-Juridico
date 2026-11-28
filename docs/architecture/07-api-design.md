@@ -1,6 +1,6 @@
 # Diseño de la API REST
 
-Versión 0.1.3 — alcance, rutas, separación de datos públicos y experimentales, vigencia del token y contratos de Feedback aprobados el 2026-11-28; contrato detallado de Consultation pendiente.
+Versión 0.1.4 — alcance, rutas, separación de datos públicos y experimentales, vigencia del token y contratos de Feedback aprobados el 2026-11-28; contrato detallado de Consultation definido en ADR-047.
 
 | Método | Ruta | Módulo | Responsabilidad |
 |---|---|---|---|
@@ -13,10 +13,10 @@ Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y
 
 ## Separación de datos públicos y experimentales (aprobada)
 
-Consultation recibe únicamente la pregunta. Su respuesta pública contiene el identificador de la consulta, respuesta generada, hasta 10 resultados híbridos, identificación de hasta 5 artículos usados como contexto y token temporal. No se exponen puntuaciones de similitud, tiempos de procesamiento, resultados semánticos ni configuración experimental; se conservan internamente para investigación. Los esquemas públicos de Pydantic serán explícitos y separados de los modelos ORM y registros experimentales. La respuesta generada se representará como texto Markdown dentro de la respuesta JSON de la API ([ADR-032](../decisions/ADR-032-markdown-output.md)); la vista la convertirá de forma segura a HTML. Los nombres de campos, tipos, límites y manejo de errores quedan pendientes de aprobación. La citación mediante identificadores temporales verificados por el backend se aprobó en [ADR-023](../decisions/ADR-023-source-identifiers.md); la presentación de citas numéricas clicables está aprobada en [ADR-033](../decisions/ADR-033-interactive-citations.md). El contrato detallado deberá transportar la correspondencia verificable entre cita y resultado híbrido exacto, sin nuevos endpoints aprobados.
+Consultation recibe únicamente la pregunta. Su respuesta pública contiene el identificador de la consulta, respuesta generada, hasta 10 resultados híbridos, identificación de hasta 5 artículos usados como contexto y token temporal. No se exponen puntuaciones de similitud, tiempos de procesamiento, resultados semánticos ni configuración experimental; se conservan internamente para investigación. Los esquemas públicos de Pydantic serán explícitos y separados de los modelos ORM y registros experimentales. La respuesta generada se representará como texto Markdown dentro de la respuesta JSON de la API ([ADR-032](../decisions/ADR-032-markdown-output.md)); la vista la convertirá de forma segura a HTML. Los campos, tipos, límites y errores se definen en ADR-047, más abajo. La citación mediante identificadores temporales verificados por el backend se aprobó en [ADR-023](../decisions/ADR-023-source-identifiers.md); la presentación de citas numéricas clicables está aprobada en [ADR-033](../decisions/ADR-033-interactive-citations.md). El contrato detallado deberá transportar la correspondencia verificable entre cita y resultado híbrido exacto, sin nuevos endpoints aprobados.
 
 ## Progreso de consulta
-La interfaz debe recibir transiciones reales de búsqueda, generación y verificación, conforme a [ADR-040](../decisions/ADR-040-consultation-progress.md). No entregar contenido no validado. SSE (text/event-stream) es el transporte aprobado conforme a [ADR-041](../decisions/ADR-041-sse-consultation-progress.md). Los eventos transportarán estados reales y un resultado final validado con datos JSON. Se aprueba utilizar fetch sobre el POST existente en vez de EventSource GET y los eventos searching, generating, validating, retrying, completed y error ([ADR-042](../decisions/ADR-042-sse-event-types.md)); organización lógica de payloads JSON aprobada en [ADR-043](../decisions/ADR-043-sse-json-payloads.md): progreso con identificador y etapa, completed con resultado público validado y token, error con código y mensaje seguro. Ante desconexión se prioriza detener búsqueda o generación cuando sea posible; conservar resultados completos ya persistidos y registrar únicamente datos mínimos de interrupción, sin almacenar respuestas parciales ni reanudar SSE ([ADR-044](../decisions/ADR-044-sse-disconnection-cancellation.md)). Esquemas exactos, negociación de contenido, catálogo de errores y mecanismo técnico de cancelación siguen pendientes. Se aprueba una cola limitada y configurable para generación, inicialmente una generación simultánea; informar espera real mediante SSE. Contrato del estado de espera, saturación, vencimiento y retirada de solicitudes abandonadas pendientes ([ADR-045](../decisions/ADR-045-generation-concurrency-queue.md)). El alcance actual de cuatro endpoints se mantiene.
+La interfaz debe recibir transiciones reales de búsqueda, generación y verificación, conforme a [ADR-040](../decisions/ADR-040-consultation-progress.md). No entregar contenido no validado. SSE (text/event-stream) es el transporte aprobado conforme a [ADR-041](../decisions/ADR-041-sse-consultation-progress.md). Los eventos transportarán estados reales y un resultado final validado con datos JSON. Se aprueba utilizar fetch sobre el POST existente en vez de EventSource GET y los eventos searching, generating, validating, retrying, completed y error ([ADR-042](../decisions/ADR-042-sse-event-types.md)); organización lógica de payloads JSON aprobada en [ADR-043](../decisions/ADR-043-sse-json-payloads.md): progreso con identificador y etapa, completed con resultado público validado y token, error con código y mensaje seguro. Ante desconexión se prioriza detener búsqueda o generación cuando sea posible; conservar resultados completos ya persistidos y registrar únicamente datos mínimos de interrupción, sin almacenar respuestas parciales ni reanudar SSE ([ADR-044](../decisions/ADR-044-sse-disconnection-cancellation.md)). Esquemas, negociación y errores definidos en ADR-047; mecanismo técnico de cancelación pendiente. Se aprueba una cola limitada y configurable para generación, inicialmente una generación simultánea; informar espera real mediante SSE. Política inicial de espera, saturación y vencimiento definida en ADR-046 y contrato de estado queued en ADR-047; mecanismo técnico de retirada pendiente ([ADR-045](../decisions/ADR-045-generation-concurrency-queue.md)). El alcance actual de cuatro endpoints se mantiene.
 
 ## Autorización anónima
 
@@ -58,7 +58,8 @@ La interfaz informa automáticamente de los resultados visibles en pantalla, no 
 
 | Código | Significado |
 |---|---|
-| 204 | Operación exitosa sin cuerpo (para los PUT, véase nota de compatibilidad HTTP). |
+| 201 | PUT crea una valoración por primera vez, sin cuerpo. |
+| 204 | PUT modifica/repite una valoración o POST registra impresiones, sin cuerpo. |
 | 401 | Token ausente, inválido o expirado. |
 | 403 | Token no autorizado para la consulta. |
 | 404 | Recurso inexistente o resultado ajeno a la consulta autorizada. |
@@ -66,6 +67,48 @@ La interfaz informa automáticamente de los resultados visibles en pantalla, no 
 | 429 | Límite de solicitudes superado. |
 | 500 | Error interno. |
 
-Nota de compatibilidad HTTP pendiente de revisión: si el PUT crea por primera vez el recurso de valoración, la semántica HTTP prescribe 201 Created; el contrato aprobado inicialmente propone 204 uniforme. Resolver esta distinción antes de implementar, sin alterar la regla de unicidad.
+Compatibilidad HTTP resuelta en ADR-047: 201 al crear, 204 al modificar o repetir.
 
-Pendientes: contrato JSON detallado de Consultation, formato y gestión de claves del token, detalle de medición de exposición, restricciones SQL de unicidad y transacciones, límites de solicitudes y acceso a documentación de infraestructura en producción. No se ha implementado la API.
+Pendientes: formato y gestión de claves del token, detalle de medición de exposición, restricciones SQL de unicidad y transacciones, límites de solicitudes y acceso a documentación de infraestructura en producción. No se ha implementado la API.
+
+## Contrato definitivo de diseño de Consultation (ADR-047)
+
+POST /api/v1/consultations con Content-Type: application/json y Accept: text/event-stream (se acepta también */* o ausencia de Accept; un tipo explícitamente incompatible devuelve 406). Solo respuesta SSE de éxito, sin variante JSON convencional. La interfaz usa fetch, no EventSource. El objeto de entrada contiene únicamente question, string estricto, recortado, de 1 a 2000 caracteres Unicode; rechazar campos extra y texto vacío. Límite inicial de cuerpo 16 KiB aplicado antes de deserializar, configurable. Ejemplo:
+
+```json
+{"question":"¿Qué establece la normativa sobre esta consulta?"}
+```
+
+Respuesta HTTP 200 con Content-Type: text/event-stream; charset=utf-8, Cache-Control: no-store y sin buffering del proxy. Cada evento se separa por línea vacía; serializar JSON UTF-8. Emitir comentario SSE de mantenimiento cada 15 segundos de inactividad mientras la conexión permanezca abierta; no representa avance. No emitir id para reanudación ni retry automático. El adaptador debe detectar desconexión y mantener los servicios de negocio síncronos; validar latidos, cancelación, protección del pool de hilos y buffering con pruebas.
+
+Eventos de progreso: searching, queued, generating, validating, retrying. Cada data contiene query_id (UUID) y stage (igual al nombre del evento). queued solo si debe esperar por cupo; no enviar posición o ETA. No emitir etapas no ejecutadas. completed y error son terminales; una desconexión puede impedir su entrega. Si faltan fuentes, completed entrega abstención controlada sin generar; citas inválidas permiten un solo reintento, y si persisten se descarta el contenido y se emite error. No emitir tokens provisionales.
+
+```text
+event: queued
+data: {"query_id":"00000000-0000-4000-8000-000000000001","stage":"queued"}
+
+```
+
+completed contiene query_id (UUID), answer (Markdown validado y filtrado), articles (lista de hasta diez resultados híbridos en orden original), citations (lista de hasta cinco correspondencias efectivamente citadas, sin duplicados) y feedback_token (cadena opaca para el cliente, vigente una hora desde emisión, salvo configuración). Cada artículo contiene result_id (entero positivo seguro para JavaScript), document_name, article_number (string), title (string o null), content (texto íntegro), source_url (HTTP/HTTPS validada del corpus), used_as_context (booleano). El número visible de cita se deriva de source_id F1…F5, no del rank original; F1…Fn se asignan en orden híbrido de los artículos efectivamente incluidos. Mantener marcadores [F1] en Markdown y convertir únicamente marcadores validados a controles [1] mediante renderizado seguro, sin interpretar código ni HTML arbitrario. El mapa usa source_id, number y result_id; cada referencia debe corresponder a una versión exacta incluida en contexto, y el mismo identificador repetido conserva destino. No exponer métricas, embeddings, estrategias experimentales ni URLs creadas por el modelo. Los IDs BIGINT públicos se comprueban contra el máximo entero seguro de JavaScript (9007199254740991); si se supera, no emitir un ID redondeado y revisar el contrato. Los IDs se conservan como enteros también en Feedback. Ejemplo ficticio:
+
+```json
+{"query_id":"00000000-0000-4000-8000-000000000001","answer":"La fuente consultada establece lo siguiente [F1].","articles":[{"result_id":101,"document_name":"Norma de ejemplo","article_number":"1","title":null,"content":"Texto ilustrativo, no normativo.","source_url":"https://example.org/norma.pdf","used_as_context":true}],"citations":[{"source_id":"F1","number":1,"result_id":101}],"feedback_token":"token-ilustrativo"}
+```
+
+Persistir el resultado validado antes de completed y emitir token únicamente al éxito. Para abstención, answer contiene el mensaje controlado y citations puede ser vacío. La cancelación mantiene la política ADR-044: resultados completos persistidos se conservan; interrupciones registran métricas operativas mínimas (identificador, etapa, motivo y duración, sin texto ni token) en registro operativo estructurado, sin forzar la inserción de una pregunta en queries. No añadir estados de BD por esta decisión.
+
+Antes de iniciar el flujo, error HTTP JSON {"code":"...","message":"...","query_id":null} (query_id puede ser UUID si ya está asignado). Después de iniciar SSE, error con el mismo objeto, sin cambiar HTTP 200. No devolver trazas, excepciones crudas, entrada sensible ni errores Pydantic con datos de entrada. Catálogo inicial:
+
+| HTTP previo al flujo | code | Uso |
+|---|---|---|
+| 406 | NOT_ACCEPTABLE | Accept incompatible |
+| 413 | REQUEST_TOO_LARGE | Cuerpo supera límite |
+| 415 | UNSUPPORTED_MEDIA_TYPE | Formato no JSON |
+| 422 | INVALID_QUESTION | Entrada inválida |
+| 429 | RATE_LIMITED | Límite de solicitudes (política pendiente) |
+| 503 | SERVER_BUSY | Admisión saturada |
+| 500 | PROCESSING_ERROR | Fallo inesperado |
+
+En el flujo SSE: QUEUE_FULL, QUEUE_TIMEOUT, EMBEDDING_TIMEOUT, GENERATION_TIMEOUT, RETRIEVAL_ERROR, GENERATION_ERROR, INVALID_CITATIONS, PROCESSING_ERROR. Mensajes breves, seguros y en español; los timeouts de inferencia y búsqueda no son el tiempo máximo total de consulta. No reintentar el POST automáticamente. Mantener los cuatro endpoints públicos acordados. Contratos Pydantic separados de ORM; documentar la respuesta SSE y los errores en OpenAPI y probar secuencias y tipos.
+
+Ajuste de compatibilidad HTTP de Feedback: PUT devuelve 201 Created sin cuerpo si crea por primera vez la valoración, 204 si reemplaza o repite; POST de impresiones devuelve 204. El frontend acepta ambos éxitos y confirma solo después de respuesta exitosa. No cambia autorización, unicidad ni posibilidad de modificar feedback.
