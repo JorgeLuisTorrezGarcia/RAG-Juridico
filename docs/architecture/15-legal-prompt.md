@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.15 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.16 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -205,6 +205,16 @@ Enviar la selección inmediatamente mediante PUT /api/v1/consultations/{id}/feed
 La utilidad percibida no demuestra corrección jurídica, fidelidad ni pertinencia de cada artículo; analizar ambas valoraciones por separado y complementar con evaluación experta. El manejo de respuestas de abstención y errores técnicos en las métricas de utilidad, los detalles de accesibilidad y pruebas quedan pendientes. No se añaden tablas, endpoints ni historial de cambios.
 
 Véase [ADR-038](../decisions/ADR-038-answer-utility-feedback.md). Sin implementación ni pruebas.
+
+## Organización de la página principal (aprobada)
+
+El MVP es un buscador jurídico, no un chatbot. Adoptar una interfaz minimalista centrada en la consulta, con Jinja2, Tailwind CSS y JavaScript. La vista inicial presenta el logotipo y nombre del sistema, un campo central para formular la pregunta y un botón de búsqueda. No introducir una barra lateral de conversaciones, cuentas de usuario ni historial público.
+
+La vista de resultados conserva el acceso a la búsqueda y presenta, en este orden, la respuesta jurídica fundamentada con citas interactivas, la valoración voluntaria de utilidad y las tarjetas de artículos recuperados con controles de relevancia. Mantener el orden híbrido y la invitación a revisar artículos adicionales. El panel de fuentes de ADR-034 es un detalle de cita, no una barra de conversaciones. Cada búsqueda es independiente; no trasladar preguntas anteriores al contexto del LLM ni exponer el historial interno de investigación.
+
+El nombre y logotipo específicos, colores, tipografía, textos iniciales, diseño responsive detallado y estados de carga, abstención y error quedan pendientes. No se ha creado una maqueta ni implementado componentes; no se modifican tablas ni endpoints.
+
+Véase [ADR-039](../decisions/ADR-039-minimal-search-interface.md).
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.

@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.37 — 2026-11-28
+- Aprobada interfaz principal minimalista de búsqueda jurídica: identidad, campo central y botón de búsqueda, respuesta con citas, valoración de utilidad y tarjetas de resultados con feedback. Sin cuentas, barra de conversaciones ni historial público. Añadido ADR-039.
+- Identidad visual, estados de la vista, maqueta, implementación y pruebas pendientes; sin cambios al esquema o endpoints.
+
 ## 0.2.36 — 2026-11-28
 - Aprobada valoración binaria voluntaria de la utilidad de la respuesta mediante dos controles al final de la respuesta, con guardado automático y posibilidad de modificación durante vigencia del token. Añadido ADR-038.
 - Evaluar utilidad de respuesta de forma independiente de relevancia de artículos; detalles de métricas de abstenciones y errores, accesibilidad y pruebas pendientes. Sin implementación ni cambios al esquema o endpoints.

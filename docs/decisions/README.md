@@ -41,3 +41,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [036](ADR-036-impressions-and-feedback-invitation.md) | Medición de exposición e invitación a feedback | Aceptado |
 | [037](ADR-037-autosave-article-feedback.md) | Guardado automático de valoración de artículos | Aceptado |
 | [038](ADR-038-answer-utility-feedback.md) | Valoración de utilidad de la respuesta | Aceptado |
+| [039](ADR-039-minimal-search-interface.md) | Interfaz principal de búsqueda minimalista | Aceptado |
