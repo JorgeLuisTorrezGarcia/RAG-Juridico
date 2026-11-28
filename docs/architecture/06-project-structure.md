@@ -139,3 +139,5 @@ Endpoints de negocio, servicios, repositorios, clientes de IA y CLI de ingestió
 - [Pytest: Good Integration Practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html)
 
 Pendiente: validar la versión de Python y resolver/instalar dependencias conjuntamente, configuración concreta de Ruff/Pytest, contratos HTTP, sesiones y transacciones, empaquetado de recursos y migraciones SQL. Este documento no fija todavía esos detalles.
+
+ADR-053: estrategia de cinco niveles y aceptación documentada en [plan de pruebas](16-testing-acceptance.md). Pytest para lógica crítica, integración aislada y smoke con modelos reales; pruebas manuales, carga/seguridad y piloto jurídico. Configuración de marcadores y CI pendiente.

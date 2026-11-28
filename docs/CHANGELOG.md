@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.47 — 2026-11-28
+- ADR-053: cinco niveles de pruebas, casos y responsables, piloto jurídico de 3–5 personas, registro de defectos y criterios de aceptación por etapas.
+- Sin implementación, ejecución ni resultados; reclutamiento, entorno y objetivos de rendimiento medidos pendientes. No se añaden tablas ni endpoints.
+
 ## 0.2.46 — 2026-11-28
 - ADR-051: protocolo comparativo offline, muestra piloto y objetivo de prueba, relevancia experta, nDCG@10 principal, métricas secundarias y evaluación de respuesta separada.
 - ADR-052: feedback observacional, señales de exposición/utilidad, límites y condiciones para reranker futuro; se conserva ADR-050. Sin implementación, datos, experimentos ni cambios de esquema o endpoints.

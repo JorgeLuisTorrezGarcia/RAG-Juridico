@@ -55,3 +55,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [050](ADR-050-privacy-retention.md) | Privacidad, minimización y retención | Aceptado |
 | [051](ADR-051-retrieval-evaluation-protocol.md) | Protocolo comparativo de recuperación | Aceptado |
 | [052](ADR-052-feedback-research-reranker.md) | Feedback de investigación y futuro reranker | Aceptado |
+| [053](ADR-053-mvp-testing-acceptance.md) | Estrategia de pruebas y aceptación del MVP | Aceptado |
