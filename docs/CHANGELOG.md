@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.34 — 2026-11-28
+- Aprobado criterio inicial de exposición: 50 % de la tarjeta visible durante un segundo continuo mediante IntersectionObserver. Se solicita sustituir el botón genérico de expansión por una invitación a revisar y valorar más artículos; texto concreto propuesto, sujeto a revisión. Añadido ADR-036.
+- Se mantiene feedback voluntario y neutral; agrupación de impresiones, exposición del detalle, redacción final, implementación y pruebas pendientes. Sin cambios al esquema o endpoints.
+
 ## 0.2.33 — 2026-11-28
 - Aprobadas tarjetas de artículos recuperados debajo de la respuesta, primeros cinco resultados híbridos inicialmente visibles y botón «Ver más artículos» para los restantes. Cada tarjeta incluye identificación, acceso al texto completo, enlace oficial y valoración de relevancia. Añadido ADR-035.
 - Detalles de presentación, medición de exposición y contrato público pendientes. Sin implementación, pruebas ni cambios al esquema o endpoints.

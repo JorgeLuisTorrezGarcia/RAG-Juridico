@@ -38,3 +38,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [033](ADR-033-interactive-citations.md) | Presentación de citas jurídicas interactivas | Aceptado |
 | [034](ADR-034-responsive-citation-detail.md) | Detalle adaptable de citas jurídicas | Aceptado |
 | [035](ADR-035-retrieved-article-cards.md) | Presentación de artículos recuperados | Aceptado |
+| [036](ADR-036-impressions-and-feedback-invitation.md) | Medición de exposición e invitación a feedback | Aceptado |

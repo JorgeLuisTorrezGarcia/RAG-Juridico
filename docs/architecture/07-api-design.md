@@ -9,7 +9,7 @@ Versión 0.1.3 — alcance, rutas, separación de datos públicos y experimental
 | PUT | /api/v1/consultations/{id}/articles/{result_id}/feedback | Feedback | Crear o actualizar valoración de relevancia de un resultado híbrido. |
 | POST | /api/v1/consultations/{id}/impressions | Feedback (asignación propuesta) | Registrar resultados realmente mostrados por la interfaz. |
 
-Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. La consulta devuelve hasta 10 resultados híbridos, con los primeros 5 visibles inicialmente y hasta 5 artículos utilizados como contexto según presupuesto y orden híbrido ([ADR-029](../decisions/ADR-029-dynamic-context-budget.md)); desplegar los restantes mediante «Ver más artículos» no necesita otro endpoint. Presentar los resultados en tarjetas debajo de la respuesta, con identificación de artículo, acceso a su texto íntegro, enlace oficial y valoración de relevancia ([ADR-035](../decisions/ADR-035-retrieved-article-cards.md)). No exponer resultados semánticos experimentales, historial de consultas ni administración de corpus.
+Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. La consulta devuelve hasta 10 resultados híbridos, con los primeros 5 visibles inicialmente y hasta 5 artículos utilizados como contexto según presupuesto y orden híbrido ([ADR-029](../decisions/ADR-029-dynamic-context-budget.md)); desplegar los restantes mediante una invitación a revisar y valorar más artículos no necesita otro endpoint. Presentar los resultados en tarjetas debajo de la respuesta, con identificación de artículo, acceso a su texto íntegro, enlace oficial y valoración de relevancia ([ADR-035](../decisions/ADR-035-retrieved-article-cards.md)). No exponer resultados semánticos experimentales, historial de consultas ni administración de corpus.
 
 ## Separación de datos públicos y experimentales (aprobada)
 
@@ -49,7 +49,7 @@ Booleano obligatorio: true (relevante) o false (irrelevante). Crear o actualizar
 {"result_ids": [101, 102, 103]}
 ```
 
-La interfaz informa automáticamente de los resultados visibles en pantalla, no solo recibidos o desplegados. Validar pertenencia de todos los identificadores a la consulta y recuperación híbrida. Actualizar retrieval_results.displayed_at únicamente si todavía es nulo, usando tiempo del servidor; conservar la primera fecha. No requiere tabla adicional. Una impresión es una señal de exposición reportada por el cliente, no prueba de lectura. Umbral de visibilidad, duración y agrupación de eventos se detallarán al implementar.
+La interfaz informa automáticamente de los resultados visibles en pantalla, no solo recibidos o desplegados. Validar pertenencia de todos los identificadores a la consulta y recuperación híbrida. Actualizar retrieval_results.displayed_at únicamente si todavía es nulo, usando tiempo del servidor; conservar la primera fecha. No requiere tabla adicional. Una impresión es una señal de exposición reportada por el cliente, no prueba de lectura. Umbral inicial aprobado: al menos 50 % de la tarjeta visible durante un segundo continuo mediante IntersectionObserver (ADR-036). La agrupación, reintentos y tratamiento del detalle panel/modal quedan pendientes.
 
 ### Códigos HTTP de Feedback
 

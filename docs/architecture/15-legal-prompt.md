@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.12 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.13 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -162,13 +162,29 @@ Véase [ADR-034](../decisions/ADR-034-responsive-citation-detail.md). Sin implem
 
 ## Presentación de artículos recuperados (aprobada)
 
-Debajo de la respuesta jurídica, presentar una sección de artículos recuperados mediante tarjetas individuales, en orden del ranking híbrido. Mostrar inicialmente los primeros cinco resultados disponibles; si existen más, un botón «Ver más artículos» despliega los restantes hasta diez en el perfil inicial. No mostrar tarjetas vacías ni botón si no hay más resultados. La expansión no solicita otra recuperación, generación o endpoint: los resultados ya forman parte de Consultation.
+Debajo de la respuesta jurídica, presentar una sección de artículos recuperados mediante tarjetas individuales, en orden del ranking híbrido. Mostrar inicialmente los primeros cinco resultados disponibles; si existen más, una llamada a la acción que invita a revisar y valorar los artículos restantes los despliega hasta diez en el perfil inicial. Texto propuesto, sujeto a revisión: «Revisar y valorar más artículos». No mostrar tarjetas vacías ni botón si no hay más resultados. La expansión no solicita otra recuperación, generación o endpoint: los resultados ya forman parte de Consultation.
 
 Cada tarjeta incluye nombre de normativa, número de artículo, título si existe, acceso al contenido íntegro de la versión recuperada, enlace oficial y controles voluntarios de relevancia (relevante / irrelevante). Una valoración ausente no equivale a irrelevancia. No exponer puntuaciones, tiempos, ranking semántico experimental ni embeddings. Mantener el orden original aunque el presupuesto haya omitido alguno de los primeros cinco del contexto. Diferenciar fuentes citadas, usadas como contexto y meramente recuperadas; las etiquetas concretas se definirán en la vista sin presentar esa condición como prueba de relevancia. Los textos y enlaces se presentan de forma segura.
 
-Como propuesta técnica, reutilizar el detalle adaptable de ADR-034 para leer el contenido completo desde una tarjeta. Conservar el result_id exacto para las operaciones de feedback y exposición. Entregar, desplegar y leer un resultado son eventos distintos: no marcar automáticamente todos los resultados como vistos por haberlos recibido ni convertir ausencia de feedback en valoración negativa. Los criterios de exposición, los detalles visuales, el contrato público de citas y la implementación quedan pendientes. No se añaden tablas ni endpoints.
+Como propuesta técnica, reutilizar el detalle adaptable de ADR-034 para leer el contenido completo desde una tarjeta. Conservar el result_id exacto para las operaciones de feedback y exposición. Entregar, desplegar y leer un resultado son eventos distintos: no marcar automáticamente todos los resultados como vistos por haberlos recibido ni convertir ausencia de feedback en valoración negativa. El criterio inicial de exposición se define en ADR-036; los detalles visuales, el contrato público de citas y la implementación quedan pendientes. No se añaden tablas ni endpoints.
 
 Véase [ADR-035](../decisions/ADR-035-retrieved-article-cards.md). Sin implementación ni pruebas.
+
+## Medición de exposición e invitación a participar (aprobado)
+
+Registrar una impresión de un resultado híbrido cuando al menos el 50 % de su tarjeta permanezca dentro del área visible del navegador durante un segundo continuo. Utilizar IntersectionObserver nativo de JavaScript sin dependencias adicionales. Como pautas técnicas propuestas: iniciar un temporizador al alcanzar el umbral; cancelarlo y reiniciarlo si baja del umbral, se oculta la pestaña, cambia la consulta o se retira el elemento. Revalidar el estado antes de informar la impresión. La medición es una aproximación de exposición visual, no prueba de lectura, atención, relevancia ni comprensión. La detección de oclusión y los casos de tarjetas mayores que el área visible requieren pruebas.
+
+Enviar los identificadores de resultados que cumplen el criterio al endpoint de impresiones ya aprobado, autorizado con el token de la consulta. El servidor conserva la primera fecha en displayed_at; repetir una notificación no cambia ese valor. El cliente puede evitar duplicados tras una confirmación exitosa; agrupación, reintentos y tratamiento de errores de red quedan pendientes. No marcar como vistos todos los artículos entregados o desplegados. La exposición del artículo mediante panel/modal requiere concretar una regla compatible con esta definición; abrir una cita no equivale por sí mismo a impresión.
+
+El titular solicita sustituir el botón genérico «Ver más artículos» por una invitación explícita a revisar y enviar feedback. Propuesta de microcopy, no texto definitivo:
+
+- Invitación: «Tu opinión nos ayuda a mejorar las búsquedas jurídicas. Revisa los artículos y dinos cuáles te resultan relevantes para tu consulta».
+- Botón: «Revisar y valorar más artículos».
+- Valoraciones de cada artículo: «Relevante» / «No relevante», con igual importancia visual.
+
+La invitación debe ser clara y visible, sin bloquear el acceso a la respuesta ni exigir abrir o valorar todos los resultados. No preseleccionar valoraciones, premiar opiniones positivas ni interpretar ausencia de respuesta como irrelevancia. Mostrar la invitación a valorar también cuando no haya resultados adicionales, pero omitir el botón de expansión si no existen más. Mantener el ranking y el criterio de impresión. El feedback es voluntario para reducir sesgos de respuesta forzada; documentar la posible autoselección de quienes participan y diferenciar recuperación, exposición y valoración en el análisis. Los detalles de redacción, diseño y accesibilidad quedan sujetos a revisión.
+
+Véase [ADR-036](../decisions/ADR-036-impressions-and-feedback-invitation.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.
