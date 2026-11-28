@@ -23,6 +23,15 @@ RAG_EMBEDDING_MODEL=bge-m3
 RAG_GENERATION_MODEL=qwen3:4b
 RAG_EMBEDDING_DIMENSIONS=1024
 
+# GENERATION
+RAG_GENERATION_TEMPERATURE=0.7
+RAG_GENERATION_TOP_P=0.8
+RAG_GENERATION_TOP_K=20
+RAG_GENERATION_MIN_P=0.0
+RAG_GENERATION_NUM_CTX=8192
+RAG_GENERATION_NUM_PREDICT=1024
+RAG_GENERATION_THINK=false
+
 # RETRIEVAL
 RAG_RETRIEVAL_TOP_K=10
 RAG_CONTEXT_TOP_K=5
@@ -43,11 +52,12 @@ RAG_FEEDBACK_TOKEN_SECRET=
 RAG_CORPUS_PATH=./data/corpus
 ```
 
-Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. BGE-M3 queda aprobado como modelo inicial y 1024 como dimensión nominal del diseño, pendiente de verificar en Ollama local. Qwen3 4B cuantizado vía Ollama es el modelo generativo inicial aprobado (RAG_GENERATION_MODEL=qwen3:4b); verificar digest, cuantización y parámetros efectivos. Gemini queda fuera del MVP. Concurrencia de una consulta y timeouts de 60/300 segundos siguen provisionales, no resultados medidos. Ver [diseño de generación](14-generation-model.md). Ver [diseño de embeddings](13-embedding-model.md). RRF sin ponderaciones y constante 60 aprobados; profundidad interna inicial propuesta de 20 por ranking, configurable y pendiente de pruebas. Validar RRF_K > 0 y HYBRID_CANDIDATE_K >= RETRIEVAL_TOP_K. Ver [diseño de recuperación](11-hybrid-retrieval.md). La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
+Top K=10 por estrategia, contexto=5 y vigencia de token=3600 segundos son valores iniciales aprobados y configurables. BGE-M3 queda aprobado como modelo inicial y 1024 como dimensión nominal del diseño, pendiente de verificar en Ollama local. Qwen3 4B cuantizado vía Ollama es el modelo generativo inicial aprobado (RAG_GENERATION_MODEL=qwen3:4b); verificar digest, cuantización y parámetros efectivos. Gemini queda fuera del MVP. Los parámetros iniciales de generación de ADR-030 son configurables y deben mapearse explícitamente a Ollama; think es un campo superior de la solicitud, no parte de options. Concurrencia de una consulta y timeouts de 60/300 segundos siguen provisionales, no resultados medidos. Ver [diseño de generación](14-generation-model.md). Ver [diseño de embeddings](13-embedding-model.md). RRF sin ponderaciones y constante 60 aprobados; profundidad interna inicial propuesta de 20 por ranking, configurable y pendiente de pruebas. Validar RRF_K > 0 y HYBRID_CANDIDATE_K >= RETRIEVAL_TOP_K. Ver [diseño de recuperación](11-hybrid-retrieval.md). La etiqueta del modelo no garantiza identidad inmutable ni cuantización; registrar identificador o digest y parámetros reales cuando se validen.
 
 ## Validación
 - URL de base de datos obligatoria para la aplicación, válida y con credenciales protegidas; clave de firma obligatoria, aleatoria y de alta entropía para el proceso web. No valores secretos predeterminados. Definir requisitos por proceso para que ingestión no necesite la clave de feedback.
 - top_k > 0 y 1 <= context_top_k <= top_k; TTL, dimensión, timeouts y concurrencia positivos. Los límites máximos operativos se determinarán con pruebas.
+- Validar temperature finita y no negativa; top_p en (0,1], min_p en [0,1], top_k positivo y 0 < num_predict < num_ctx para este perfil; think booleano. Verificar margen real de entrada y soporte del modelo con pruebas locales.
 - Desactivar debug en producción. Validar configuración al inicio, sin imprimir valores sensibles. Verificar conectividad y compatibilidad real de modelo, dimensión y esquema mediante comprobaciones de infraestructura; no confundir validación de tipos con disponibilidad de servicios.
 - Excluir .env real, tokens, cadenas de conexión con credenciales y consultas sin filtrar de Git y logs. No registrar el contenido completo de Settings.
 

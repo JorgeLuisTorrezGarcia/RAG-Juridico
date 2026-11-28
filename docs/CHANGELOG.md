@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.28 — 2026-11-28
+- Aprobados parámetros iniciales Qwen3: temperature 0.7, top_p 0.8, top_k 20, min_p 0.0, num_ctx 8192, num_predict 1024 y think=false; configuración centralizada con Pydantic Settings. Añadido ADR-030, explicación de parámetros y comandos de prueba Ollama.
+- Validación local, capacidad, calidad, persistencia de configuración efectiva y tratamiento de generación incompleta pendientes; sin implementación ni comandos ejecutados.
+
 ## 0.2.27 — 2026-11-28
 - Aprobada administración dinámica del contexto: contabilizar entrada, reservar generación, recorrer ranking híbrido e incluir hasta cinco artículos completos que quepan, omitiendo los demasiado extensos sin truncarlos. Registrar fuentes efectivamente enviadas. Añadido ADR-029.
 - Valores numéricos, recuento efectivo, tratamiento de límites y pruebas locales pendientes; sin implementación ni cambios al esquema físico.

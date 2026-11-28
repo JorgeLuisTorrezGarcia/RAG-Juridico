@@ -131,7 +131,7 @@ Véase [ADR-027](../decisions/ADR-027-prompt-injection-defense.md). Sin implemen
 ## Controles y decisiones siguientes
 - Concretar formato de representación pública, detección de citas ausentes, validación semántica y detalles de persistencia; política de un reintento ante citas inválidas ya aprobada.
 - Concretar estados, métricas y contrato HTTP para contexto vacío y fallos técnicos; manejo de evidencia parcial y posibles diferencias entre fuentes ya aprobado.
-- Determinar valores efectivos del presupuesto, tokenización y reserva de generación mediante pruebas; concretar serialización/delimitación y controles restantes de salida. La política de selección dinámica ya está aprobada.
+- Ventana inicial 8192 y reserva de salida 1024 aprobadas en [ADR-030](../decisions/ADR-030-generation-parameters.md); determinar capacidad efectiva, tokenización y márgenes mediante pruebas; concretar serialización/delimitación y controles restantes de salida. La política de selección dinámica ya está aprobada.
 - Evaluar citas inexistentes, afirmaciones no sustentadas, abstención, consultas ajenas al corpus, lenguaje claro y fidelidad al texto con revisión jurídica. Un prompt por sí solo no garantiza ausencia de alucinaciones.
 
 Sin implementación, pruebas ni cambios al esquema físico. Véase [ADR-022](../decisions/ADR-022-strict-grounding.md).
