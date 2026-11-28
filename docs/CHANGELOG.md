@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.33 — 2026-11-28
+- Aprobadas tarjetas de artículos recuperados debajo de la respuesta, primeros cinco resultados híbridos inicialmente visibles y botón «Ver más artículos» para los restantes. Cada tarjeta incluye identificación, acceso al texto completo, enlace oficial y valoración de relevancia. Añadido ADR-035.
+- Detalles de presentación, medición de exposición y contrato público pendientes. Sin implementación, pruebas ni cambios al esquema o endpoints.
+
 ## 0.2.32 — 2026-11-28
 - Aprobado detalle de citas en panel lateral para computadoras y modal para móviles, conservando artículo completo, enlace oficial y posición de lectura. Añadido ADR-034.
 - Punto de corte responsive, accesibilidad, dimensiones, medición de exposición y pruebas pendientes. Sin implementación ni cambios de esquema o API.

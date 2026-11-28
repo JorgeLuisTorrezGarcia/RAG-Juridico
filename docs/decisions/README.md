@@ -37,3 +37,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [032](ADR-032-markdown-output.md) | Salida Markdown y presentación segura | Aceptado |
 | [033](ADR-033-interactive-citations.md) | Presentación de citas jurídicas interactivas | Aceptado |
 | [034](ADR-034-responsive-citation-detail.md) | Detalle adaptable de citas jurídicas | Aceptado |
+| [035](ADR-035-retrieved-article-cards.md) | Presentación de artículos recuperados | Aceptado |

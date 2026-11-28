@@ -1,5 +1,5 @@
 # Diseño del prompt jurídico
-Versión documental 0.1.11 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
+Versión documental 0.1.12 — 2026-11-28. Fundamentación estricta, citación, estructura flexible, reintento, manejo de evidencia insuficiente, protección contra prompt injection, estructura RAG y selección dinámica por presupuesto aprobados; diseño completo pendiente.
 
 ## Principio aprobado
 Qwen3 actúa como asistente de información jurídica boliviana. Las afirmaciones jurídicas deben fundamentarse exclusivamente en el contexto jurídico efectivamente suministrado a la generación, no en conocimientos jurídicos memorizados ni artículos que no recibió. Si falta evidencia, reconocerlo explícitamente; puede contestar la parte sustentada y delimitar la parte no sustentada. No afirmar que una norma no existe por el solo hecho de no recuperarla. No inventar disposiciones, citas ni vigencia jurídica. El contexto no equivale a garantía de vigencia.
@@ -159,6 +159,16 @@ Al activar una cita numérica, mostrar el mismo artículo completo y enlace ofic
 Como pautas técnicas para el diseño posterior: acceso por teclado, etiquetas accesibles, cierre explícito y por Escape, devolución del foco al control de cita, gestión del foco en el modal y prevención del desplazamiento de fondo cuando corresponda. No confundir abrir un detalle con leer, valorar o registrar exposición efectiva. Renderizar el contenido jurídico como texto seguro y los enlaces desde datos verificados. El punto de corte responsive, tamaño del panel/modal, comportamiento en tabletas y medición de exposición quedan pendientes; no se cambia el contrato API ni el esquema de datos.
 
 Véase [ADR-034](../decisions/ADR-034-responsive-citation-detail.md). Sin implementación ni pruebas.
+
+## Presentación de artículos recuperados (aprobada)
+
+Debajo de la respuesta jurídica, presentar una sección de artículos recuperados mediante tarjetas individuales, en orden del ranking híbrido. Mostrar inicialmente los primeros cinco resultados disponibles; si existen más, un botón «Ver más artículos» despliega los restantes hasta diez en el perfil inicial. No mostrar tarjetas vacías ni botón si no hay más resultados. La expansión no solicita otra recuperación, generación o endpoint: los resultados ya forman parte de Consultation.
+
+Cada tarjeta incluye nombre de normativa, número de artículo, título si existe, acceso al contenido íntegro de la versión recuperada, enlace oficial y controles voluntarios de relevancia (relevante / irrelevante). Una valoración ausente no equivale a irrelevancia. No exponer puntuaciones, tiempos, ranking semántico experimental ni embeddings. Mantener el orden original aunque el presupuesto haya omitido alguno de los primeros cinco del contexto. Diferenciar fuentes citadas, usadas como contexto y meramente recuperadas; las etiquetas concretas se definirán en la vista sin presentar esa condición como prueba de relevancia. Los textos y enlaces se presentan de forma segura.
+
+Como propuesta técnica, reutilizar el detalle adaptable de ADR-034 para leer el contenido completo desde una tarjeta. Conservar el result_id exacto para las operaciones de feedback y exposición. Entregar, desplegar y leer un resultado son eventos distintos: no marcar automáticamente todos los resultados como vistos por haberlos recibido ni convertir ausencia de feedback en valoración negativa. Los criterios de exposición, los detalles visuales, el contrato público de citas y la implementación quedan pendientes. No se añaden tablas ni endpoints.
+
+Véase [ADR-035](../decisions/ADR-035-retrieved-article-cards.md). Sin implementación ni pruebas.
 
 ## Controles y decisiones siguientes
 - Concretar contrato público del mapa de citas, detección de citas ausentes, validación semántica y detalles de persistencia; presentación interactiva y política de un reintento ante citas inválidas ya aprobadas.

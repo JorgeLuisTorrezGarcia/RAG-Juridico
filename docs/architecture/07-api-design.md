@@ -9,7 +9,7 @@ Versión 0.1.3 — alcance, rutas, separación de datos públicos y experimental
 | PUT | /api/v1/consultations/{id}/articles/{result_id}/feedback | Feedback | Crear o actualizar valoración de relevancia de un resultado híbrido. |
 | POST | /api/v1/consultations/{id}/impressions | Feedback (asignación propuesta) | Registrar resultados realmente mostrados por la interfaz. |
 
-Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. La consulta devuelve hasta 10 resultados híbridos, con los primeros 5 visibles inicialmente y hasta 5 artículos utilizados como contexto según presupuesto y orden híbrido ([ADR-029](../decisions/ADR-029-dynamic-context-budget.md)); desplegar los restantes no necesita otro endpoint. No exponer resultados semánticos experimentales, historial de consultas ni administración de corpus.
+Solo Consultation y Feedback exponen endpoints públicos de negocio. Knowledge y Retrieval son internos; Ingestion se ejecuta por CLI. La consulta devuelve hasta 10 resultados híbridos, con los primeros 5 visibles inicialmente y hasta 5 artículos utilizados como contexto según presupuesto y orden híbrido ([ADR-029](../decisions/ADR-029-dynamic-context-budget.md)); desplegar los restantes mediante «Ver más artículos» no necesita otro endpoint. Presentar los resultados en tarjetas debajo de la respuesta, con identificación de artículo, acceso a su texto íntegro, enlace oficial y valoración de relevancia ([ADR-035](../decisions/ADR-035-retrieved-article-cards.md)). No exponer resultados semánticos experimentales, historial de consultas ni administración de corpus.
 
 ## Separación de datos públicos y experimentales (aprobada)
 
