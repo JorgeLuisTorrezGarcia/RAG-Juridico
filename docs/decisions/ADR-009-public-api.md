@@ -7,4 +7,4 @@ Decisión: cuatro operaciones públicas de negocio bajo /api/v1: POST consultati
 
 Alternativas descartadas inicialmente: exponer recuperación directa, historial público y endpoint adicional para desplegar artículos.
 
-Consecuencias: API pequeña, necesidad de validar pertenencia de resultados y proteger el token; contratos JSON, expiración y controles concretos pendientes. No hay código de implementación todavía.
+Consecuencias: API pequeña, necesidad de validar pertenencia de resultados y proteger el token; contratos JSON y controles concretos pendientes. Se aprueba el token firmado con duración inicial configurable de una hora desde su emisión, sin tabla adicional de tokens; verificar firma, vencimiento y consulta asociada. No hay código de implementación todavía.

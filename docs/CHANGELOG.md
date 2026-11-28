@@ -1,5 +1,8 @@
 # Cambios de documentación
 
+## 0.2.5 — 2026-11-28
+- Aprobado token de feedback firmado, con vigencia inicial configurable de una hora (3600 segundos) desde su emisión y sin tabla adicional de tokens. La validación de firma, vencimiento y consulta asociada será obligatoria. Formato y detalles técnicos pendientes; sin implementación.
+
 ## 0.2.4 — 2026-11-28
 - Aprobada la separación entre la respuesta pública de Consultation y los datos experimentales internos. La entrada contiene únicamente la pregunta; la salida contiene respuesta, identificador, resultados híbridos, identificación del contexto y token temporal. Contratos JSON detallados pendientes.
 

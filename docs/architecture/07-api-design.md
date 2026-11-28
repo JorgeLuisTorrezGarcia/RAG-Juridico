@@ -1,6 +1,6 @@
 # Diseño de la API REST
 
-Versión 0.1.1 — alcance, rutas y separación de datos públicos y experimentales aprobados el 2026-11-28; contratos detallados pendientes.
+Versión 0.1.2 — alcance, rutas, separación de datos públicos y experimentales y vigencia del token aprobados el 2026-11-28; contratos detallados pendientes.
 
 | Método | Ruta | Módulo | Responsabilidad |
 |---|---|---|---|
@@ -17,10 +17,10 @@ Consultation recibe únicamente la pregunta. Su respuesta pública contiene el i
 
 ## Autorización anónima
 
-Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. La estrategia concreta (formato, duración, transmisión, expiración y almacenamiento si procede) queda pendiente de diseño. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
+Token temporal por consulta, sin cuentas de usuario ni módulo completo de autenticación. Las tres operaciones de feedback y visualización requieren autorización vinculada a la consulta; validar también que cada result_id pertenece a dicha consulta y a su recuperación híbrida. Un UUID por sí solo no acredita autorización. No registrar tokens en logs ni incluirlos en URLs. Se aprueba un token firmado con vigencia inicial configurable de una hora (3600 segundos) desde su emisión, sin necesidad de una tabla adicional. Validar firma, expiración y asociación con la consulta en cada operación protegida. Al expirar no se aceptan nuevas valoraciones, modificaciones ni registros de visualización con ese token; se conservan las valoraciones previamente registradas conforme a la política de retención. El formato, algoritmo de firma, transmisión y detalles de gestión de claves quedan pendientes de diseño. Estos controles no impiden por sí solos el abuso o la generación automatizada de consultas; se mantienen los límites de solicitudes.
 
 ## Convenciones
 
 JSON, recursos en plural, prefijo /api/v1, validación Pydantic, documentación OpenAPI/Swagger durante desarrollo. PUT crea o reemplaza la valoración única por respuesta o resultado; repetir la misma valoración no duplica registros. Las visualizaciones deben poder repetirse sin alterar la fecha de primera exposición; el contrato y la forma de medir exposición quedan pendientes. No confundir entrega de resultados al navegador con visualización efectiva ni con lectura. La ausencia de valoración no implica irrelevancia.
 
-Pendientes: esquemas de entrada/salida, campos obligatorios, errores y códigos HTTP, formato y duración de token, reglas de exposición, validación, límites de solicitudes y política de acceso a documentación de infraestructura en producción. No se ha implementado la API.
+Pendientes: esquemas de entrada/salida, campos obligatorios, errores y códigos HTTP, formato, transmisión y gestión de claves del token, reglas de exposición, validación, límites de solicitudes y política de acceso a documentación de infraestructura en producción. No se ha implementado la API.
