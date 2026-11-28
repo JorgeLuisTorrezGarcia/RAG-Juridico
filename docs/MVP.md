@@ -1,6 +1,6 @@
 # RAG Jurídico — MVP
 
-**Versión documental:** 0.2.21 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
+**Versión documental:** 0.2.22 · 2026-11-28. Diseño lógico, modelo de datos lógico y físico, diagramas de secuencia y despliegue inicial y estructura de código aprobados; implementación pendiente.
 
 ## Objetivo
 Buscador web público de normativa boliviana con respuestas fundamentadas en fuentes oficiales. Objetivo experimental: comparar recuperación semántica e híbrida y recopilar etiquetas de relevancia para un futuro reranker. El entrenamiento queda fuera del MVP.
@@ -23,7 +23,7 @@ Modelo de ejecución inicial síncrono: endpoints de negocio con def, servicios 
 Configuración centralizada mediante Pydantic Settings en core/config.py, prefijo RAG_, validación al inicio, secretos externos a Git y parámetros experimentales registrados por consulta. Ver [configuración](architecture/10-configuration.md).
 
 ## Prompt jurídico
-Fundamentación estricta aprobada: las afirmaciones jurídicas se basan exclusivamente en los artículos suministrados al modelo; reconocer evidencia insuficiente y no completar con conocimiento jurídico del entrenamiento. Ver [diseño del prompt](architecture/15-legal-prompt.md). Citación mediante identificadores temporales F1–F5 asignados y verificados por el backend aprobada; estructura de respuesta y política completa de validación de salida pendientes.
+Fundamentación estricta aprobada: las afirmaciones jurídicas se basan exclusivamente en los artículos suministrados al modelo; reconocer evidencia insuficiente y no completar con conocimiento jurídico del entrenamiento. Ver [diseño del prompt](architecture/15-legal-prompt.md). Citación mediante identificadores temporales F1–F5 asignados y verificados por el backend aprobada; estructura de respuesta flexible, adaptada a cada consulta, aprobada; política completa de validación de salida pendiente.
 
 ## Trazabilidad
 Registrar modelo generativo, versión de prompt, modelo de embeddings, parámetros, rankings, puntuaciones, versiones de artículos, latencias y feedback. Estados de consulta aprobados: COMPLETED y FAILED, persistencia al finalizar o capturar error. Métricas propuestas: Precision@K, Recall@K, nDCG@K y latencias; requieren evaluación adecuada de relevancia de ambas estrategias.

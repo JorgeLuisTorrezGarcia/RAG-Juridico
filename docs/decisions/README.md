@@ -26,3 +26,4 @@ Cada ADR registra contexto, decisión y consecuencias. Las decisiones aceptadas 
 | [021](ADR-021-qwen3-generation.md) | Qwen3 4B como único LLM inicial | Aceptado; pruebas locales pendientes |
 | [022](ADR-022-strict-grounding.md) | Fundamentación jurídica estricta | Aceptado |
 | [023](ADR-023-source-identifiers.md) | Citación mediante identificadores temporales de fuentes | Aceptado |
+| [024](ADR-024-flexible-answer-structure.md) | Estructura flexible de respuestas jurídicas | Aceptado |

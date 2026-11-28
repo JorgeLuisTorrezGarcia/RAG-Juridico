@@ -1,5 +1,9 @@
 # Cambios de documentación
 
+## 0.2.22 — 2026-11-28
+- Aprobada estructura flexible de respuestas jurídicas según la complejidad de cada consulta, manteniendo fundamentación estricta, citas verificables y reconocimiento de limitaciones. Añadido ADR-024 y actualizado el borrador del prompt.
+- Políticas de validación de salida, presentación pública de fuentes y construcción del contexto pendientes; sin implementación ni pruebas.
+
 ## 0.2.21 — 2026-11-28
 - Aprobada citación mediante identificadores temporales F1–F5 asignados a fuentes efectivamente enviadas a Qwen3 y verificados por el backend; resolución de referencias y enlaces desde registros del corpus. Añadido ADR-023 y actualizado el borrador del prompt.
 - Notación, persistencia de correspondencia, representación pública y manejo de referencias inválidas requieren concreción; sin implementación, cambios de esquema ni pruebas.
